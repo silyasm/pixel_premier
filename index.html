@@ -714,6 +714,10 @@ tr.pl2{animation:rowLive 1.6s ease-in-out infinite}
 .cv-grid .fc,.cv-grid .fc:active{cursor:pointer}
 .cv-empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;background:var(--pn);clip-path:var(--cp);box-shadow:inset 0 0 0 2px var(--ln)}
 .cv-more{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.cv-cardwrap{display:flex;flex-direction:column;gap:5px}
+.cv-subtag{display:flex;justify-content:space-between;align-items:center;width:100%;padding:6px 9px;background:var(--pn2);color:var(--m);font:400 7px 'Press Start 2P',monospace;clip-path:var(--cp);box-shadow:inset 0 0 0 2px var(--c);cursor:pointer}
+.cv-subtag b{color:var(--y);font-weight:400}
+.cv-subtag:hover{background:#283460}
 
 /* player detail modal */
 .pdet{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start;margin-top:10px}
@@ -734,6 +738,17 @@ tr.pl2{animation:rowLive 1.6s ease-in-out infinite}
 .pdet-stats i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,#0c1121 6px 8px);pointer-events:none}
 .pdet-stats i b{display:block;height:100%}
 .pdet-stats em{font-style:normal;color:var(--t);text-align:right}
+.pdet-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:620px){.pdet-subgrid{grid-template-columns:1fr}}
+.pdet-subbox{background:var(--pn2);padding:8px 10px;clip-path:var(--cp);box-shadow:inset 0 0 0 2px var(--ln)}
+.pdet-subhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font:400 7px 'Press Start 2P',monospace;color:var(--c)}
+.pdet-subhead b{color:var(--y)}
+.pdet-subrow{display:grid;grid-template-columns:1fr auto;gap:3px 6px;align-items:center;font:400 6.5px/1.3 'Press Start 2P',monospace;color:var(--m)}
+.pdet-subrow em{font-style:normal;color:var(--t)}
+.pdet-subrow i{grid-column:1/-1;position:relative;display:block;height:6px;background:#0008;margin-bottom:5px}
+.pdet-subrow:last-child i{margin-bottom:0}
+.pdet-subrow i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 5px,#0c1121 5px 7px);pointer-events:none}
+.pdet-subrow i b{display:block;height:100%}
 .pdet-posgrid{display:flex;flex-wrap:wrap;gap:8px}
 .pdet-pos{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;clip-path:var(--cp);font:400 8px 'Press Start 2P',monospace;color:#0a0d17;background:var(--y)}
 .pdet-pos.g-DF{background:var(--c)}.pdet-pos.g-MF{background:var(--g)}.pdet-pos.g-FW{background:var(--r);color:#fff}
@@ -824,7 +839,7 @@ tr.pl2{animation:rowLive 1.6s ease-in-out infinite}
     <button id="cv-qclr" class="cv-qclr" type="button" aria-label="Clear search" hidden>×</button>
   </div>
   <div class="cv-sortwrap">
-    <select id="cv-sort" aria-label="Sort cards by"><option value="ovr">Sort: Overall</option><option value="name">Sort: Name</option><option value="spd">Sort: Speed</option><option value="dri">Sort: Dribbling</option><option value="sho">Sort: Shooting</option><option value="pas">Sort: Passing</option><option value="def">Sort: Defending</option><option value="gk">Sort: Goalkeeping</option><option value="se">Sort: Season</option><option value="cl">Sort: Club</option></select>
+    <select id="cv-sort" aria-label="Sort cards by"><option value="ovr">Sort: Overall</option><option value="name">Sort: Name</option><option value="spd">Sort: Speed</option><option value="dri">Sort: Dribbling</option><option value="sho">Sort: Shooting</option><option value="pas">Sort: Passing</option><option value="def">Sort: Defending</option><option value="gk">Sort: Goalkeeping</option><option value="se">Sort: Season</option><option value="cl">Sort: Club</option><optgroup label="Sub-attributes"><option value="bc">Sort: Ball Control</option><option value="bal">Sort: Balance</option><option value="car">Sort: Carrying</option><option value="com">Sort: Composure</option><option value="fin">Sort: Finishing</option><option value="lsh">Sort: Long Shots</option><option value="cro">Sort: Crossing</option><option value="spa">Sort: Short Passing</option><option value="vis">Sort: Vision</option><option value="hed">Sort: Heading</option><option value="tck">Sort: Tackling</option><option value="awr">Sort: Awareness</option></optgroup></select>
     <button id="cv-dir" class="swb">High→Low</button>
   </div>
 </div>
@@ -875,8 +890,26 @@ const PG={GK:'GK',CB:'DF',LB:'DF',RB:'DF',LWB:'DF',RWB:'DF',CDM:'MF',CM:'MF',CAM
 const MAPP={SW:'CB',DF:'CB',MF:'CM',FW:'ST'};
 const AL={ST:['ST','CF'],CF:['ST','CF'],LB:['LB','LWB'],LWB:['LWB','LB'],RB:['RB','RWB'],RWB:['RWB','RB']};
 const elig=(p,s)=>(AL[s]||[s]).some(x=>p.pos.includes(x));
-const W={CB:{def:.85,pas:.10,spd:.05},LB:{def:.50,pas:.10,dri:.225,spd:.20},CDM:{def:.55,pas:.35,dri:.05,spd:.05},CM:{pas:.50,dri:.25,sho:.15,def:.10},CAM:{pas:.40,dri:.35,sho:.20,spd:.05},LM:{pas:.40,dri:.35,sho:.15,spd:.10},LW:{dri:.40,sho:.25,pas:.15,spd:.20},ST:{sho:.55,dri:.25,pas:.10,spd:.10},CF:{sho:.45,dri:.30,pas:.15,spd:.10}};
-W.RB=W.LWB=W.RWB=W.LB;W.RM=W.LM;W.RW=W.LW;
+const SUB_GROUPS=[
+ ['DRI','dri',[['bc','Ball Control',.40],['bal','Balance',.20],['car','Carrying',.40]]],
+ ['SHO','sho',[['com','Composure',.25],['fin','Finishing',.45],['lsh','Long Shots',.30]]],
+ ['PAS','pas',[['cro','Crossing',.25],['spa','Short Passing',.65],['vis','Vision',.10]]],
+ ['DEF','def',[['hed','Heading',.30],['tck','Tackling',.35],['awr','Awareness',.35]]]
+];
+const calcComp=(s,key)=>Math.round(SUB_GROUPS.find(g=>g[1]===key)[2].reduce((a,[k,_,w])=>a+s[k]*w,0));
+const W={
+ CB:{tck:.30,awr:.30,hed:.25,spa:.08,vis:.02,spd:.05},
+ LB:{tck:.20,awr:.18,hed:.07,spd:.20,cro:.11,spa:.07,car:.09,bc:.05,bal:.03},
+ LWB:{tck:.15,awr:.15,hed:.05,spd:.22,cro:.14,spa:.06,vis:.03,car:.11,bc:.05,bal:.04},
+ CDM:{tck:.21,awr:.20,hed:.05,spa:.19,vis:.12,car:.07,bc:.03,com:.08,spd:.05},
+ CM:{spa:.24,vis:.16,cro:.04,car:.14,bc:.06,bal:.04,com:.08,lsh:.06,fin:.02,awr:.07,tck:.06,spd:.03},
+ CAM:{vis:.20,spa:.15,cro:.03,car:.14,bc:.11,bal:.08,com:.09,fin:.08,lsh:.07,spd:.05},
+ LM:{cro:.17,spa:.10,vis:.08,bc:.15,car:.09,bal:.08,spd:.15,fin:.05,lsh:.05,com:.04,awr:.02,tck:.02},
+ LW:{bc:.17,car:.08,bal:.09,fin:.12,com:.07,lsh:.07,spd:.20,cro:.09,vis:.06,spa:.05},
+ ST:{fin:.28,com:.16,lsh:.06,hed:.10,bc:.10,car:.06,bal:.04,spd:.12,spa:.05,vis:.03},
+ CF:{fin:.18,com:.14,lsh:.08,bc:.13,car:.08,bal:.07,vis:.09,spa:.10,spd:.10,hed:.03}
+};
+W.RB=W.LB;W.RWB=W.LWB;W.RM=W.LM;W.RW=W.LW;
 const ovr=(p,s)=>s=='GK'?p.gk:Object.entries(W[s]).reduce((a,[k,w])=>a+p[k]*w,0);
 /* formations: rows listed from goalkeeper up to the attack */
 const FORMS={
@@ -1101,11 +1134,29 @@ function rMgrMini(m,opts={}){
 function load(txt){
  const rows=txt.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(l=>l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.trim().replace(/^"|"$/g,'')));
  const h=rows[0].map(x=>x.toLowerCase()),ix=k=>h.findIndex(x=>x.startsWith(k));
- const c={fn:ix('first'),ln:ix('last'),n:ix('name'),pos:h.map((x,i)=>x.includes('pos')?i:-1).filter(i=>i>=0),spd:ix('spe'),dri:ix('dri'),sho:ix('sho'),pas:ix('pas'),def:ix('def'),gk:h.findIndex(x=>x.includes('goalkeep')||x.startsWith('gk')),st:ix('status'),se:ix('season'),cl:ix('club')};
- if((c.n<0&&c.ln<0)||!c.pos.length||[c.spd,c.dri,c.sho,c.pas,c.def,c.st,c.cl].some(v=>v<0)){$('#dmsg').innerHTML='<span class="warn">Missing a column. Needs a name (or First Name and Last Name), a position column, Status, Club, Speed, Dribbling, Shooting, Passing and Defending.</span>';return}
- P=rows.slice(1).map(r=>{const pos=[...new Set(c.pos.flatMap(i=>(r[i]||'').split(/[|\/;,\s]+/)).filter(Boolean).map(s=>s.toUpperCase()).map(s=>MAPP[s]||s).filter(s=>POS.includes(s)))],d=+r[c.def],gk=c.gk>=0&&r[c.gk]!==''?+r[c.gk]:d;
-  const n=c.n>=0?r[c.n]:(r[c.fn]+' '+r[c.ln]).trim();return{n,fn:c.fn>=0&&r[c.fn]?r[c.fn]:n.split(' ').slice(0,-1).join(' '),ln:c.ln>=0&&r[c.ln]?r[c.ln]:n.split(' ').pop(),pos,spd:+r[c.spd],dri:+r[c.dri],sho:+r[c.sho],pas:+r[c.pas],def:d,gk,st:r[c.st],se:c.se>=0?r[c.se]:'',cl:r[c.cl]}})
-  .filter(p=>p.n&&p.pos.length&&[p.spd,p.dri,p.sho,p.pas,p.def,p.gk].every(v=>v>=0));
+ const c={
+  fn:ix('first'),ln:ix('last'),n:ix('name'),
+  pos:h.map((x,i)=>x.includes('position')||x==='pos'?i:-1).filter(i=>i>=0),
+  spd:ix('spe'),
+  bc:ix('ball con'),bal:ix('bala'),car:ix('car'),
+  com:ix('comp'),fin:ix('fin'),lsh:ix('long'),
+  cro:ix('cross'),spa:ix('short'),vis:ix('vis'),
+  hed:ix('head'),tck:ix('tack'),awr:ix('aware'),
+  gk:h.findIndex(x=>x.includes('goalkeep')||x.startsWith('gk')),
+  st:ix('status'),se:ix('season'),cl:ix('club')
+ };
+ const req=[c.spd,c.bc,c.bal,c.car,c.com,c.fin,c.lsh,c.cro,c.spa,c.vis,c.hed,c.tck,c.awr,c.st,c.cl];
+ if((c.n<0&&c.ln<0)||!c.pos.length||req.some(v=>v<0)){$('#dmsg').innerHTML='<span class="warn">Missing a column. Needs Name (or First Name and Last Name), Position, Status, Club, Speed, Ball Control, Balance, Carrying, Composure, Finishing, Long Shots, Crossing, Short Passing, Vision, Heading, Tackling and Awareness.</span>';return}
+ const SUB_KEYS=['bc','bal','car','com','fin','lsh','cro','spa','vis','hed','tck','awr'];
+ P=rows.slice(1).map(r=>{
+  const pos=[...new Set(c.pos.flatMap(i=>(r[i]||'').split(/[|\/;,\s]+/)).filter(Boolean).map(s=>s.toUpperCase()).map(s=>MAPP[s]||s).filter(s=>POS.includes(s)))];
+  const sub=Object.fromEntries(SUB_KEYS.map(k=>[k,r[c[k]]!==''?+r[c[k]]:NaN]));
+  const spd=r[c.spd]!==''?+r[c.spd]:NaN;
+  const dri=calcComp(sub,'dri'),sho=calcComp(sub,'sho'),pas=calcComp(sub,'pas'),d=calcComp(sub,'def');
+  const gk=c.gk>=0&&r[c.gk]!==''?+r[c.gk]:d;
+  const n=c.n>=0?r[c.n]:(r[c.fn]+' '+r[c.ln]).trim();
+  return{n,fn:c.fn>=0&&r[c.fn]?r[c.fn]:n.split(' ').slice(0,-1).join(' '),ln:c.ln>=0&&r[c.ln]?r[c.ln]:n.split(' ').pop(),pos,spd,dri,sho,pas,def:d,gk,...sub,st:r[c.st],se:c.se>=0?r[c.se]:'',cl:r[c.cl]};
+ }).filter(p=>p.n&&p.pos.length&&[p.spd,p.dri,p.sho,p.pas,p.def,p.gk,...SUB_KEYS.map(k=>p[k])].every(v=>Number.isFinite(v)&&v>=0));
  P.forEach((p,i)=>p.i=i);
  CLUBS=[...new Set(P.filter(p=>p.st=='Current').map(p=>p.cl))].sort().map(n=>({name:n,color:col(n),q:1}));
  calcBase();$('#repl').innerHTML=CLUBS.map(c=>`<option>${c.name}</option>`).join('');$('#repl').value=CLUBS.length?CLUBS[CLUBS.length-1].name:'';
@@ -1922,10 +1973,12 @@ const assist=(l,sc,pa=.5)=>{if(Math.random()>pa)return null;const w=x=>x.p===sc?
 const lineup=t=>{const sl=SL(t.form);return t.xi.map((p,i)=>({p:P[p],g:sl[i]}))};
 const MFD={CDM:{w:1,d:.6},CM:{w:.5,d:.35},LM:{w:.2,d:.25},RM:{w:.2,d:.25},CAM:{w:.15,d:.2}};
 function str(l,q){const by=g=>l.filter(x=>PG[x.g]==g).map(x=>x.p),av=(a,f)=>a.length?a.reduce((s,p)=>s+f(p),0)/a.length:50;
- const fw=by('FW'),mf=by('MF'),df=by('DF'),gk=by('GK');
- const mfx=l.filter(x=>PG[x.g]=='MF'),mws=mfx.reduce((s,x)=>s+(MFD[x.g]?.w??.5),0);
+ const fwx=l.filter(x=>PG[x.g]=='FW'),mfx=l.filter(x=>PG[x.g]=='MF'),df=by('DF'),gk=by('GK');
+ const mws=mfx.reduce((s,x)=>s+(MFD[x.g]?.w??.5),0);
  const mfDef=mws?mfx.reduce((s,x)=>{const m=MFD[x.g]||{w:.5,d:.35};return s+m.w*(x.p.def*m.d+x.p.pas*(1-m.d))},0)/mws:50;
- return{atk:q*(.5*av(fw,p=>p.sho*.5+p.dri*.25+p.spd*.25)+.35*av(mf,p=>p.pas*.5+p.dri*.3+p.sho*.2)+.15*av(df,p=>p.pas*.5+p.spd*.5)),
+ const fwAtk=av(fwx,x=>x.p.sho*.5+(x.g=='LW'||x.g=='RW'?x.p.bc*.17+x.p.car*.08:x.p.bc*.15+x.p.car*.10)+x.p.spd*.25);
+ const mfAtk=av(mfx,x=>x.p.pas*.5+(x.g=='LM'||x.g=='RM'?x.p.bc*.18+x.p.car*.12:x.p.car*.20+x.p.bc*.10)+x.p.sho*.2);
+ return{atk:q*(.5*fwAtk+.35*mfAtk+.15*av(df,p=>p.pas*.5+p.spd*.5)),
  def:q*(.5*av(df,p=>p.def*.7+p.spd*.3)+.3*mfDef+.2*av(gk,p=>p.gk))}}
 function sim(hi,ai){
  const T=[TEAMS[hi],TEAMS[ai]],L=T.map(lineup),X0=L.map((l,k)=>str(l,T[k].q)),X=X0.map((x,k)=>styleAdj(x,L[k],T[k].style)),ev=[];
@@ -1954,7 +2007,7 @@ function sim(hi,ai){
 
 /* ---------- rival squads ---------- */
 const RB={GK:[45,35,25,50,40],DF:[58,48,32,52,62],MF:[57,60,50,60,52],FW:[62,60,60,50,36]};
-const sy=s=>{const b=RB[PG[s]],r=i=>b[i]-5+rnd(10);return{n:'Reserve '+s,ln:'Reserve '+s,pos:[s],spd:r(0),dri:r(1),sho:r(2),pas:r(3),def:r(4),gk:53+rnd(10),st:'',se:'',cl:'',syn:1}};
+const sy=s=>{const b=RB[PG[s]],r=i=>b[i]-5+rnd(10),spd=r(0),dri=r(1),sho=r(2),pas=r(3),def=r(4);return{n:'Reserve '+s,ln:'Reserve '+s,pos:[s],spd,dri,sho,pas,def,bc:dri,bal:dri,car:dri,com:sho,fin:sho,lsh:sho,cro:pas,spa:pas,vis:pas,hed:def,tck:def,awr:def,gk:53+rnd(10),st:'',se:'',cl:'',syn:1}};
 const fin=p=>{if(p.i==null){p.i=P.length;P.push(p)}return p.i};
 function pickXI(c,era){
  const pool=P.filter(p=>!p.syn&&p.cl==c.name&&(era=='all'||p.st=='Current'));let B=null;
@@ -2300,10 +2353,12 @@ function rCards(){
   ['bronze','BRONZE',counts.bronze,'t-bronze']
  ].map(([k,lbl,n,cls])=>`<button class="cv-chip ${cls}${CV.tier===k?' on':''}" data-cvtier="${k}" aria-pressed="${CV.tier===k}"><i></i>${lbl}<b>${n}</b></button>`).join('')+`<span class="cv-avg">AVG OVR <b>${avgOvr}</b></span>`;
  rActivePills();
- const hl={spd:'SP',dri:'DR',sho:'SH',pas:'PA',def:'DE',gk:'GK'}[CV.sort]||'';
+ const SUB_META=Object.fromEntries(SUB_GROUPS.flatMap(([,pKey,subs])=>subs.map(([k,label])=>[k,{label,parent:pKey,hl:{dri:'DR',sho:'SH',pas:'PA',def:'DE'}[pKey]}])));
+ const subSort=SUB_META[CV.sort];
+ const hl=subSort?subSort.hl:({spd:'SP',dri:'DR',sho:'SH',pas:'PA',def:'DE',gk:'GK'}[CV.sort]||'');
  const shown=filtered.slice(0,CV.limit);
- $('#cv-note').textContent=filtered.length?`Showing ${shown.length} of ${filtered.length} card${filtered.length===1?'':'s'} · ${CV.pos?`rated at ${CV.pos}`:'primary position'} · click any card for details`:'No cards match these filters.';
- $('#cv-grid').innerHTML=shown.length?shown.map((p,i)=>card(p,cvPosFor(p),false,i,hl,false)).join(''):'<p class="cv-empty">No player cards match these filters. Remove a filter chip above or press Reset all.</p>';
+ $('#cv-note').textContent=filtered.length?`Showing ${shown.length} of ${filtered.length} card${filtered.length===1?'':'s'} · ${CV.pos?`rated at ${CV.pos}`:'primary position'}${subSort?` · sorted by ${subSort.label}`:''} · click any card for details`:'No cards match these filters.';
+ $('#cv-grid').innerHTML=shown.length?shown.map((p,i)=>{const c=card(p,cvPosFor(p),false,i,hl,false);return subSort?`<div class="cv-cardwrap">${c}<button type="button" class="cv-subtag" data-p="${p.i}"><span>${subSort.label}</span><b>${p[CV.sort]??p[subSort.parent]}</b></button></div>`:c}).join(''):'<p class="cv-empty">No player cards match these filters. Remove a filter chip above or press Reset all.</p>';
  const rem=filtered.length-shown.length;
  $('#cv-more').hidden=rem<=0;
  $('#cv-more').innerHTML=rem>0?`<button id="cv-loadmore" class="y">Load ${Math.min(CV_STEP,rem)} more</button><button id="cv-showall" class="swb">Show all (${filtered.length})</button>`:'';
@@ -2316,6 +2371,7 @@ function rPlayerModal(){
  const isCur=String(p.st||'').trim().toLowerCase()==='current';
  const stList=[['SPD',p.spd],['DRI',p.dri],['SHO',p.sho],['PAS',p.pas],['DEF',p.def],['GK',p.gk]];
  const barCol=v=>v>=85?'var(--y)':v>=75?'var(--g)':v>=65?'var(--c)':v>=55?'var(--o)':'var(--r)';
+ const subHtml=`<div class="pdet-sec"><h3>SUB-ATTRIBUTES</h3><div class="pdet-subgrid">${SUB_GROUPS.map(([lbl,key,subs])=>`<div class="pdet-subbox"><div class="pdet-subhead"><span>${lbl}</span><b>${p[key]}</b></div>${subs.map(([k,name])=>{const v=p[k]??p[key];return`<div class="pdet-subrow"><span>${name}</span><em>${v}</em><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${barCol(v)}"></b></i></div>`}).join('')}</div>`).join('')}</div></div>`;
  const aliasSet=new Set();
  p.pos.forEach(pos=>(AL[pos]||[]).forEach(a=>{if(!p.pos.includes(a))aliasSet.add(a)}));
  const posChips=p.pos.map(pos=>`<span class="pdet-pos g-${PG[pos]}"><b>${pos}</b><em>${Math.round(ovr(p,pos))}</em></span>`).join('');
@@ -2326,6 +2382,7 @@ function rPlayerModal(){
   <div class="pdet-info">
    <div class="pdet-club">${crest({name:p.cl,color:col(p.cl)},28)}<div><strong>${esc(p.cl)}</strong><small>${isCur?'CURRENT SQUAD':`FORMER${p.se?' · '+esc(p.se):''}`}</small></div><span class="pdet-tier t-${t}">${t.toUpperCase()}</span></div>
    <div class="pdet-sec"><h3>ATTRIBUTES</h3><div class="pdet-stats">${stList.map(([k,v])=>`<span>${k}</span><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${barCol(v)}"></b></i><em>${v}</em>`).join('')}</div></div>
+   ${subHtml}
    <div class="pdet-sec"><h3>POSITION RATINGS</h3><div class="pdet-posgrid">${posChips}</div>${aliasTxt}</div>
    <div class="pdet-nav"><button class="swb" data-cvnav="-1"${CV.viewIdx<=0?' disabled':''}>← Prev</button><span>${CV.viewIdx+1} / ${CV.filtered.length}</span><button class="swb" data-cvnav="1"${CV.viewIdx>=CV.filtered.length-1?' disabled':''}>Next →</button></div>
   </div>
@@ -2356,7 +2413,7 @@ $('#cards').addEventListener('click',e=>{
  if(sb){CV.st=sb.dataset.st;CV.limit=CV_STEP;rCardFilters();rCards();return}
  const ch=e.target.closest('[data-cvtier]');
  if(ch){const t=ch.dataset.cvtier;CV.tier=(t&&CV.tier===t)?'':t;CV.limit=CV_STEP;rCards();return}
- const fc=e.target.closest('#cv-grid .fc');
+ const fc=e.target.closest('#cv-grid .fc, #cv-grid .cv-subtag');
  if(fc){const idx=CV.filtered.findIndex(p=>p.i===+fc.dataset.p);if(idx>=0){CV.viewIdx=idx;openModal('player')}}
 });
 document.addEventListener('keydown',e=>{
