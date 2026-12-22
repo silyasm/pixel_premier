@@ -627,14 +627,19 @@ tr.pl2{animation:rowLive 1.6s ease-in-out infinite}
 .goalrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px;font:400 8px/1.6 'Press Start 2P',monospace;color:var(--m)}
 .goalrow b{color:var(--y);font-weight:400}.goalrow em{font-style:normal;margin-left:auto;color:var(--m)}
 .goalrow em.ok{color:var(--g)}.goalrow em.bad{color:var(--r)}
-.strip{display:flex;align-items:center;gap:8px;margin-top:12px}
+.strip{display:flex;align-items:center;gap:10px;margin-top:12px}
 .strip .sg{flex:none;display:flex}
-.sfield{position:relative;flex:1;height:48px;overflow:hidden;background:repeating-linear-gradient(90deg,#1a6b39 0 28px,#1f7a43 28px 56px);box-shadow:inset 0 0 0 2px #ffffff44}
-.sfield::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffffff44}
-.sfield::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:2px solid #ffffff44;border-radius:50%}
-.sball{position:absolute;top:56%;left:50%;z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border-radius:50%;box-shadow:0 0 0 2px #0a0d17,0 3px 0 #0007;transition:left .55s steps(7)}
-.sev{position:absolute;left:0;right:0;top:3px;z-index:3;text-align:center;font:400 8px 'Press Start 2P',monospace;font-style:normal;color:#fff;text-shadow:2px 2px 0 #000}
-.sev.g{color:var(--y)}.sev.mine{color:var(--g)}.sev.opp{color:var(--r)}
+.ptrack{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.plbl{display:flex;justify-content:space-between;align-items:center;gap:6px;font:400 8px 'Press Start 2P',monospace;color:var(--m)}
+.plbl b{font-weight:400;font-size:10px;color:var(--tc,var(--c));text-shadow:2px 2px 0 #000}
+.pbar{position:relative;display:flex;height:20px;padding:2px;background:#080b14;clip-path:var(--cp);box-shadow:inset 0 0 0 2px var(--ln),0 3px 0 #0006;overflow:hidden}
+.pbar::before,.pbar::after{content:"";position:absolute;left:50%;width:2px;height:3px;margin-left:-1px;background:#ffffff88;pointer-events:none;z-index:3}
+.pbar::before{top:0}
+.pbar::after{bottom:0}
+.pbar i{position:relative;display:block;height:100%;background-color:var(--tc,var(--c));background-image:linear-gradient(180deg,rgba(255,255,255,.45) 0 2px,rgba(255,255,255,.18) 2px 5px,transparent 5px 10px,rgba(0,0,0,.20) 10px 13px,rgba(0,0,0,.42) 13px 100%),conic-gradient(rgba(0,0,0,.08) 0 25%,transparent 0 50%,rgba(0,0,0,.08) 0 75%,transparent 0);background-size:100% 100%,4px 4px;image-rendering:pixelated}
+.pbar .pb-h{flex:none;width:50%;border-right:1px solid #080b14;box-shadow:inset -2px 0 0 rgba(0,0,0,.22);transition:width .45s ease}
+.pbar .pb-a{flex:1;min-width:0;border-left:1px solid #080b14;box-shadow:inset 2px 0 0 rgba(255,255,255,.22)}
+.pbar .pb-a.clash{filter:brightness(.70) saturate(.88)}
 .review{text-align:center}.review h2{justify-content:center}.review h2::before{display:none}
 .rvhead .trophy{font-size:50px;animation:bounce 1.4s ease-in-out infinite;filter:drop-shadow(0 6px 0 #0006)}
 .rvhead p{margin:6px 0 4px;font-size:15px}
@@ -916,18 +921,101 @@ const FORMS={
  '4-4-2':[['GK'],['LB','CB','CB','RB'],['LW','CM','CM','RW'],['ST','ST']],
  '4-3-3':[['GK'],['LB','CB','CB','RB'],['CM','CDM','CM'],['LW','ST','RW']],
  '4-2-3-1':[['GK'],['LB','CB','CB','RB'],['CDM','CDM'],['LW','CAM','RW'],['ST']],
- '4-1-4-1':[['GK'],['LB','CB','CB','RB'],['CDM'],['LW','CM','CM','RW'],['ST']],
+ '4-2-2-2':[['GK'],['LB','CB','CB','RB'],['CDM','CDM'],['CAM','CAM'],['ST','ST']],
  '4-1-2-1-2':[['GK'],['LB','CB','CB','RB'],['CDM'],['CM','CM'],['CAM'],['ST','ST']],
  '4-3-2-1':[['GK'],['LB','CB','CB','RB'],['CM','CDM','CM'],['CAM','CAM'],['ST']],
  '4-4-1-1':[['GK'],['LB','CB','CB','RB'],['LW','CM','CM','RW'],['CF'],['ST']],
  '3-4-3':[['GK'],['CB','CB','CB'],['LWB','CM','CM','RWB'],['LW','ST','RW']],
+ '3-4-2-1':[['GK'],['CB','CB','CB'],['LWB','CM','CM','RWB'],['CAM','CAM'],['ST']],
  '3-4-1-2':[['GK'],['CB','CB','CB'],['LWB','CM','CM','RWB'],['CAM'],['ST','ST']],
- '5-3-2':[['GK'],['LWB','CB','CB','CB','RWB'],['CM','CDM','CM'],['ST','ST']],
- '5-4-1':[['GK'],['LWB','CB','CB','CB','RWB'],['LW','CM','CM','RW'],['ST']]};
+ '5-3-2':[['GK'],['LWB','CB','CB','CB','RWB'],['CM','CDM','CM'],['ST','ST']]};
 const SL=f=>FORMS[f].flat();
 const nk=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'');
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return`hsl(${h},70%,55%)`};
+/* Approximate home-kit colors, slightly tuned so dark clubs (claret, navy, black/white) stay readable on the dark UI. */
+const CLUB_COLORS={
+ // Current / recent Premier League & clubs listed in CODES
+ 'AFC Bournemouth':'#d71920',
+ 'Arsenal':'#ef0107',
+ 'Aston Villa':'#ad3160',
+ 'Brentford':'#e30613',
+ 'Brighton & Hove Albion':'#1a73e8',
+ 'Burnley':'#9e2d54',
+ 'Chelsea':'#1d63dc',
+ 'Coventry City':'#6bc5e8',
+ 'Crystal Palace':'#246bce',
+ 'Everton':'#2563eb',
+ 'Fulham':'#eaedf2',
+ 'Hull City':'#f5a123',
+ 'Ipswich Town':'#2b6fe0',
+ 'Leeds United':'#f5f2e6',
+ 'Leicester City':'#2b68d6',
+ 'Liverpool':'#c8102e',
+ 'Manchester City':'#6cabdd',
+ 'Manchester United':'#da291c',
+ 'Newcastle United':'#cbd5e1',
+ 'Nottingham Forest':'#e53233',
+ 'Southampton':'#d71920',
+ 'Sunderland':'#eb172b',
+ 'Tottenham Hotspur':'#e6ebf5',
+ 'West Ham United':'#a83254',
+ 'Wolverhampton Wanderers':'#fdb913',
+ // Classic / other Premier League clubs
+ 'Barnsley':'#dc2626',
+ 'Birmingham City':'#2460c9',
+ 'Blackburn Rovers':'#168ad8',
+ 'Blackpool':'#f48120',
+ 'Bolton Wanderers':'#e8eef5',
+ 'Bradford City':'#a83250',
+ 'Cardiff City':'#1f6cd1',
+ 'Charlton Athletic':'#d62828',
+ 'Derby County':'#e9eef2',
+ 'Huddersfield Town':'#3d9be9',
+ 'Luton Town':'#f78f1e',
+ 'Middlesbrough':'#d92b33',
+ 'Norwich City':'#f5d90a',
+ 'Oldham Athletic':'#2b6bd6',
+ 'Portsmouth':'#2764c8',
+ 'Queens Park Rangers':'#2573d9',
+ 'Reading':'#2668c7',
+ 'Sheffield United':'#ee2737',
+ 'Sheffield Wednesday':'#2c6ee0',
+ 'Stoke City':'#e03a3e',
+ 'Swansea City':'#eef2f6',
+ 'Swindon Town':'#d6292e',
+ 'Watford':'#f4d01e',
+ 'West Bromwich Albion':'#3b5ba5',
+ 'Wigan Athletic':'#2e74d4',
+ 'Wimbledon':'#2c58b8',
+ // Common short CSV name aliases
+ 'Bournemouth':'#d71920',
+ 'Brighton':'#1a73e8',
+ 'Coventry':'#6bc5e8',
+ 'Hull':'#f5a123',
+ 'Ipswich':'#2b6fe0',
+ 'Leeds':'#f5f2e6',
+ 'Leicester':'#2b68d6',
+ 'Man City':'#6cabdd',
+ 'Man United':'#da291c',
+ 'Man Utd':'#da291c',
+ 'Newcastle':'#cbd5e1',
+ 'Nottm Forest':'#e53233',
+ 'QPR':'#2573d9',
+ 'Sheff Utd':'#ee2737',
+ 'Sheff Wed':'#2c6ee0',
+ 'Spurs':'#e6ebf5',
+ 'Tottenham':'#e6ebf5',
+ 'West Brom':'#3b5ba5',
+ 'West Ham':'#a83254',
+ 'Wolves':'#fdb913'
+};
+const CLUB_COLORS_NK=Object.fromEntries(Object.entries(CLUB_COLORS).map(([k,v])=>[nk(k),v]));
+const col=s=>{
+ const k=nk(s||'');
+ if(CLUB_COLORS_NK[k])return CLUB_COLORS_NK[k];
+ let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))%360;
+ return`hsl(${h},70%,55%)`;
+};
 const CODES={'Manchester City':'MCI','Manchester United':'MUN','Tottenham Hotspur':'TOT','Newcastle United':'NEW','Leeds United':'LEE','Brighton & Hove Albion':'BHA','AFC Bournemouth':'BOU','Nottingham Forest':'NFO','Crystal Palace':'CRY','Aston Villa':'AVL','Coventry City':'COV','Hull City':'HUL','Ipswich Town':'IPS','West Ham United':'WHU'};
 const cd=t=>CODES[t.name]||t.name.slice(0,3).toUpperCase();
 
@@ -949,23 +1037,23 @@ const MANAGERS=[
  {id:'benitez',    name:'Rafael Benitez',      short:'Benitez',    img:'rafael_benitez.png',      club:'LIV', era:'2004–2022', form:'4-2-3-1',   style:'balanced', accent:'#f43f5e', skin:'#ecc0a2', hair:'#736d68', suit:'#1d2433', tie:'#e11d48', glasses:true},
  {id:'mancini',    name:'Roberto Mancini',     short:'Mancini',    img:'roberto_mancini.png',     club:'MCI', era:'2009–2013', form:'4-2-3-1',   style:'jogo',     accent:'#58c4ff', skin:'#e6b490', hair:'#5a524d', suit:'#1a2438', tie:'#38bdf8', scarf:'#6cc8ff'},
  {id:'slot',       name:'Arne Slot',           short:'Slot',       img:'arne_slot.png',           club:'LIV', era:'2024–Pres', form:'4-2-3-1',   style:'gegen',    accent:'#e11d48', skin:'#f2c4a4', hair:'bald',    suit:'#1a1e2e', tie:'#e11d48'},
- {id:'tuchel',     name:'Thomas Tuchel',       short:'Tuchel',     img:'thomas_tuchel.png',       club:'CHE', era:'2021–2022', form:'3-4-3',     style:'counter',    accent:'#3b82f6', skin:'#f0c2a2', hair:'#5c4a3d', suit:'#172033', tie:'#3b82f6', cap:'#1d4ed8'},
- {id:'bielsa',     name:'Marcelo Bielsa',      short:'Bielsa',     img:'marcelo_bielsa.png',      club:'LEE', era:'2018–2022', form:'4-1-4-1',   style:'gegen',    accent:'#facc15', skin:'#eabba0', hair:'#cbd5e1', suit:'#1e293b', tie:'#facc15', glasses:true},
+ {id:'tuchel',     name:'Thomas Tuchel',       short:'Tuchel',     img:'thomas_tuchel.png',       club:'CHE', era:'2021–2022', form:'3-4-2-1',   style:'counter',    accent:'#3b82f6', skin:'#f0c2a2', hair:'#5c4a3d', suit:'#172033', tie:'#3b82f6', cap:'#1d4ed8'},
+ {id:'bielsa',     name:'Marcelo Bielsa',      short:'Bielsa',     img:'marcelo_bielsa.png',      club:'LEE', era:'2018–2022', form:'4-3-3',     style:'gegen',    accent:'#facc15', skin:'#eabba0', hair:'#cbd5e1', suit:'#1e293b', tie:'#facc15', glasses:true},
  {id:'howe',       name:'Eddie Howe',          short:'Howe',       img:'eddie_howe.png',          club:'NEW', era:'2012–Pres', form:'4-3-3',     style:'gegen',    accent:'#e2e8f0', skin:'#f3c6a8', hair:'#c29b6b', suit:'#161822', tie:'#e2e8f0'},
  {id:'de_zerbi',   name:'Roberto De Zerbi',    short:'De Zerbi',   img:'roberto_de_zerbi.png',    club:'BHA', era:'2022–2024', form:'4-2-3-1',   style:'tiki',     accent:'#38bdf8', skin:'#e8b896', hair:'#3b2e26', suit:'#182236', tie:'#38bdf8', beard:'#473930'},
  {id:'rodgers',    name:'Brendan Rodgers',     short:'Rodgers',    img:'brendan_rodgers.png',     club:'LIV', era:'2011–2023', form:'4-1-2-1-2', style:'tiki',     accent:'#f87171', skin:'#efbda0', hair:'#6e6a67', suit:'#1b2234', tie:'#ef4444'},
- {id:'maresca',    name:'Enzo Maresca',        short:'Maresca',    img:'enzo_maresca.png',        club:'CHE', era:'2024–Pres', form:'4-1-4-1',   style:'tiki',     accent:'#60a5fa', skin:'#e6b694', hair:'bald',    suit:'#172033', tie:'#2563eb', beard:'#4b4542'},
+ {id:'maresca',    name:'Enzo Maresca',        short:'Maresca',    img:'enzo_maresca.png',        club:'CHE', era:'2024–Pres', form:'4-2-3-1',   style:'tiki',     accent:'#60a5fa', skin:'#e6b694', hair:'bald',    suit:'#172033', tie:'#2563eb', beard:'#4b4542'},
  {id:'sarri',      name:'Maurizio Sarri',      short:'Sarri',      img:'maurizio_sarri.png',      club:'CHE', era:'2018–2019', form:'4-3-3',     style:'tiki',     accent:'#93c5fd', skin:'#eabaa0', hair:'#94a3b8', suit:'#1e293b', tie:'#3b82f6', glasses:true},
  {id:'robson',     name:'Sir Bobby Robson',    short:'Robson',     img:'sir_bobby_robson.png',    club:'NEW', era:'1999–2004', form:'4-4-2',     style:'jogo',     accent:'#f8fafc', skin:'#f0c2a4', hair:'#e2e8f0', suit:'#181a24', tie:'#94a3b8'},
- {id:'pellegrini', name:'Manuel Pellegrini',   short:'Pellegrini', img:'manuel_pellegrini.png',   club:'MCI', era:'2013–2020', form:'4-4-2',     style:'jogo',     accent:'#7dd3fc', skin:'#e8b898', hair:'#cbd5e1', suit:'#1a2438', tie:'#38bdf8'},
+ {id:'pellegrini', name:'Manuel Pellegrini',   short:'Pellegrini', img:'manuel_pellegrini.png',   club:'MCI', era:'2013–2020', form:'4-2-2-2',   style:'jogo',     accent:'#7dd3fc', skin:'#e8b898', hair:'#cbd5e1', suit:'#1a2438', tie:'#38bdf8'},
  {id:'keegan',     name:'Kevin Keegan',        short:'Keegan',     img:'kevin_keegan.png',        club:'NEW', era:'1992–2008', form:'4-3-2-1',   style:'jogo',     accent:'#cbd5e1', skin:'#f0c0a0', hair:'#6b4b34', suit:'#161922', tie:'#cbd5e1'},
  {id:'redknapp',   name:'Harry Redknapp',      short:'Redknapp',   img:'harry_redknapp.png',      club:'TOT', era:'1994–2015', form:'4-4-1-1',   style:'jogo',     accent:'#a5b4fc', skin:'#edbca0', hair:'#a8b0bc', suit:'#1b2236', tie:'#6366f1'},
- {id:'emery',      name:'Unai Emery',          short:'Emery',      img:'unai_emery.png',          club:'AVL', era:'2018–Pres', form:'4-4-1-1',   style:'counter',  accent:'#a855f7', skin:'#e5b492', hair:'#1f1c1a', suit:'#1c192b', tie:'#9333ea'},
+ {id:'emery',      name:'Unai Emery',          short:'Emery',      img:'unai_emery.png',          club:'AVL', era:'2018–Pres', form:'4-2-2-2',   style:'counter',  accent:'#a855f7', skin:'#e5b492', hair:'#1f1c1a', suit:'#1c192b', tie:'#9333ea'},
  {id:'nuno',       name:'Nuno Espirito Santo', short:'Nuno',       img:'nuno_espirito_santo.png', club:'WOL', era:'2017–2021', form:'5-3-2',     style:'counter',  accent:'#f59e0b', skin:'#dba783', hair:'bald',    suit:'#18181b', tie:'#f59e0b', beard:'#64615e'},
- {id:'frank',      name:'Sam Allardyce',       short:'Allardyce',  img:'sam_allardyce.png',       club:'WHU', era:'1999-2023', form:'4-1-4-1',   style:'counter',  accent:'#ef4444', skin:'#f2c4a6', hair:'#7c6b5a', suit:'#1d202b', tie:'#ef4444'},
+ {id:'frank',      name:'Sam Allardyce',       short:'Allardyce',  img:'sam_allardyce.png',       club:'WHU', era:'1999-2023', form:'4-4-1-1',   style:'counter',  accent:'#ef4444', skin:'#f2c4a6', hair:'#7c6b5a', suit:'#1d202b', tie:'#ef4444'},
  {id:'dalglish',   name:'Kenny Dalglish',      short:'Dalglish',   img:'kenny_dalglish.png',      club:'BLA', era:'1992–2012', form:'4-4-2',     style:'balanced', accent:'#38bdf8', skin:'#f2c2a2', hair:'#d1d5db', suit:'#1a2234', tie:'#2563eb'},
- {id:'moyes',      name:'David Moyes',         short:'Moyes',      img:'david_moyes.png',         club:'EVE', era:'2002–Pres', form:'4-1-4-1',   style:'balanced', accent:'#60a5fa', skin:'#f1c2a4', hair:'#c27d4e', suit:'#192235', tie:'#3b82f6'},
- {id:'dyche',      name:'Sean Dyche',          short:'Dyche',      img:'sean_dyche.png',          club:'BUR', era:'2012–Pres', form:'5-4-1',     style:'counter', accent:'#c084fc', skin:'#f0c0a0', hair:'bald',    suit:'#1d192b', tie:'#9333ea', beard:'#b86b3a'}
+ {id:'moyes',      name:'David Moyes',         short:'Moyes',      img:'david_moyes.png',         club:'EVE', era:'2002–Pres', form:'4-4-1-1',   style:'balanced', accent:'#60a5fa', skin:'#f1c2a4', hair:'#c27d4e', suit:'#192235', tie:'#3b82f6'},
+ {id:'dyche',      name:'Sean Dyche',          short:'Dyche',      img:'sean_dyche.png',          club:'BUR', era:'2012–Pres', form:'4-4-2',     style:'counter', accent:'#c084fc', skin:'#f0c0a0', hair:'bald',    suit:'#1d192b', tie:'#9333ea', beard:'#b86b3a'}
 ];
 const MGR_BY_ID=Object.fromEntries(MANAGERS.map(m=>[m.id,m]));
 
@@ -1866,14 +1954,16 @@ window.addEventListener('resize',()=>{if(MODE==='roulette'){sizeReel();if(!RL.sp
 
 /* ---------- play styles ---------- */
 const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:50;
-const GP=(l,g)=>l.filter(x=>PG[x.g]==g).map(x=>x.p),OUT=l=>l.filter(x=>x.g!='GK').map(x=>x.p);
-/* raw = how well the XI suits the style. a0/d0 = fixed trade-offs. ka/kd = attack/defence gained per standard deviation of fit. ast = share of goals that are assisted. */
+const mn=a=>a.length?Math.min(...a):50;
+const mx=a=>a.length?Math.max(...a):50;
+const GP=(l,g)=>l.filter(x=>PG[x.g]==g).map(x=>x.p),BY=(l,ps)=>l.filter(x=>ps.includes(x.g)).map(x=>x.p),OUT=l=>l.filter(x=>x.g!='GK').map(x=>x.p);
+/* raw = XI fit. a0/d0 = fixed trade-offs (all sum to 0). ka/kd = fit scaling (all specialists sum to 2.0). tempo/vol/starMod/poss/ast/sw/aw = match-style identity. */
 const STY={
- tiki:{name:'Tiki-Taka',code:'TIK',tag:'Short passing and possession.',desc:'Keep the ball and pass teams to death. Needs high passing from every outfield player, not just the midfield. A weak passer still hurts the chain.',keys:['PA: all outfield','Weakest passer counts'],raw:l=>{const o=OUT(l).map(p=>p.pas);return o.length?.75*av(o)+.25*Math.min(...o):50},a0:0,d0:0,ka:1.2,kd:.8,ast:.65},
- gegen:{name:'Gegenpress',code:'GEG',tag:'Press high, hunt in packs, sprint both ways.',desc:'Relentless high pressing across the pitch. Rewards pace in both attack and defence, and penalises slow defenders or forwards with low defending.',keys:['SP: attackers & defenders','No slow defenders','DE: forwards'],raw:l=>{const a=l.filter(x=>PG[x.g]=='FW'||x.g=='LM'||x.g=='RM').map(x=>x.p.spd),ds=GP(l,'DF').map(p=>p.spd),fd=GP(l,'FW').map(p=>p.def);return .25*av(a)+.3*av(ds)+.15*(ds.length?Math.min(...ds):50)+.2*av(fd)+.1*(fd.length?Math.min(...fd):50)},a0:0,d0:0,ka:1.1,kd:.9,ast:.58},
- balanced:{name:'Balanced',code:'BAL',tag:'No special demands, no trade-offs.',desc:'No special demands and no trade-offs. A steady, all-round approach that works with any squad and never punishes you for missing attributes.',keys:['Nothing special needed'],raw:()=>0,a0:0,d0:0,ka:0,kd:0,ast:.5},
- jogo:{name:'Jogo Bonito',code:'JOG',tag:'Star attackers, flair and silky dribbling.',desc:'Built around talismanic attackers and technical flair. Rewards high-rated stars in attack and strong dribbling across the outfield, with balanced upside and weak-link penalties.',keys:['OVR: attackers','Star forward upside','DR: all outfield'],raw:l=>{const att=l.filter(x=>PG[x.g]=='FW'||x.g=='CAM'),ar=att.map(x=>ovr(x.p,x.g)),dr=OUT(l).map(p=>p.dri);return .45*av(ar)+.1*(ar.length?Math.max(...ar):50)+.1*(ar.length?Math.min(...ar):50)+.27*av(dr)+.08*(dr.length?Math.min(...dr):50)},a0:.2,d0:-.2,ka:1.3,kd:.7,ast:.6},
- counter:{name:'Counter-Attack',code:'CTR',tag:'Sit deep, then break at speed.',desc:'Sit deep, then break at speed. Needs a solid back line and quick forwards and wingers, scored on squad fit regardless of opponent strength.',keys:['DE: defenders','SP: attackers'],raw:l=>{const a=l.filter(x=>PG[x.g]=='FW'||x.g=='LM'||x.g=='RM').map(x=>x.p.spd);return .5*av(a)+.5*av(GP(l,'DF').map(p=>p.def))},a0:-.2,d0:.2,ka:1,kd:1,ast:.55}};
+ tiki:{name:'Tiki-Taka',code:'TIK',tag:'High possession, spread goals, lots of assists.',desc:'Keep the ball from goalkeeper to striker. Prioritises short passing and composure in every position (even GK), high vision in midfield, and ball control plus balance in attack. Dominates possession with spread-out goals and heavy assist numbers.',keys:['SPA, COM: All (incl. GK)','VIS: MF / BC, BAL: FW','High possession','Spread goals + high assists'],raw:l=>{const all=l.map(x=>x.p),sp=all.map(p=>p.spa),mf=GP(l,'MF'),fw=GP(l,'FW');return .30*(.75*av(sp)+.25*mn(sp))+.25*av(all.map(p=>p.com))+.20*av(mf.map(p=>p.vis))+.15*av(fw.map(p=>p.bc))+.10*av(fw.map(p=>p.bal))},a0:0,d0:0,ka:1,kd:1,tempo:.99,vol:0,poss:61,ast:.80,astStat:'tiki',shoExp:1,sw:{ST:1.25,CF:1.25,LW:1.2,RW:1.2,CAM:1.25,LM:1.05,RM:1.05,CM:1.05,CDM:.6,LWB:.45,RWB:.45,LB:.4,RB:.4,CB:.3,GK:0},aw:{CAM:3.2,CM:3,CDM:2.2,LM:2.5,RM:2.5,LW:2.3,RW:2.3,CF:2.2,ST:1.8,LWB:1.8,RWB:1.8,LB:1.5,RB:1.5,CB:.7,GK:.1}},
+ gegen:{name:'Gegenpress',code:'GEG',tag:'High press, open games, more goals both ways.',desc:'Relentless pressing and vertical carries. Prioritises speed in forwards and centre-backs, tackling and defensive awareness from forwards, and carrying from midfielders and wingers. Produces chaotic, higher-scoring games with more goals conceded and less consistency.',keys:['SPD: FW, CB','TCK, AWR: FW','CAR: MF, Wingers','More goals + volatile'],raw:l=>{const fw=GP(l,'FW'),cb=BY(l,['CB']),cs=cb.map(p=>p.spd),mw=BY(l,['CDM','CM','CAM','LM','RM','LW','RW']);return .20*av(fw.map(p=>p.spd))+.20*(.75*av(cs)+.25*mn(cs))+.15*av(fw.map(p=>p.tck))+.15*av(fw.map(p=>p.awr))+.30*av(mw.map(p=>p.car))},a0:1.5,d0:-1.5,ka:1.1,kd:.9,tempo:1.06,vol:2.8,poss:51,ast:.56},
+ balanced:{name:'Balanced',code:'BAL',tag:'No special demands, standard match style.',desc:'No attribute demands and no match-style trade-offs. A steady, all-round approach that works with any squad and never penalises missing attributes.',keys:['No attribute demands','Standard match style'],raw:()=>0,a0:0,d0:0,ka:0,kd:0,tempo:1,vol:0,poss:50,ast:.52},
+ jogo:{name:'Jogo Bonito',code:'JOG',tag:'Star-reliant attack with swingy match form.',desc:'Built around talismanic attackers. Prioritises high-rated individuals in attack, forwards with ball control and composure, and aware defenders to cover behind them. Heavily reliant on star players, leading to explosive highs and less consistency.',keys:['Top OVR: Attack','BC, COM: FW / AWR: DF','Star-reliant','Less consistent'],raw:l=>{const att=l.filter(x=>PG[x.g]=='FW'||x.g=='CAM'),ar=att.map(x=>ovr(x.p,x.g)),fw=GP(l,'FW'),df=GP(l,'DF');return .40*(.55*mx(ar)+.45*av(ar))+.22*av(fw.map(p=>p.bc))+.18*av(fw.map(p=>p.com))+.20*av(df.map(p=>p.awr))},a0:.3,d0:-.3,ka:1.3,kd:.7,tempo:1.02,vol:0,starMod:1,poss:52,ast:.45},
+ counter:{name:'Counter-Attack',code:'CTR',tag:'Low scoring, striker finishes, wide assists.',desc:'Absorb pressure and break fast down the flanks. Prioritises quick, strong-heading forwards, high tackling across all outfield positions (especially defenders), and crossing from wingers (or wingbacks/fullbacks in wingless shapes). Tight games where strikers finish and wingers or fullbacks assist.',keys:['SPD, HED: FW','TCK: All (esp. DF)','CRO: Wingers','Low goals / ST + wide'],raw:l=>{const fw=GP(l,'FW'),df=GP(l,'DF'),w0=BY(l,['LW','RW','LM','RM']),wg=w0.length?w0:BY(l,['LWB','RWB','LB','RB']);return .25*av(fw.map(p=>p.spd))+.22*av(df.map(p=>p.tck))+.13*av(OUT(l).map(p=>p.tck))+.20*av(wg.map(p=>p.cro))+.20*av(fw.map(p=>p.hed))},a0:-1.5,d0:1.5,ka:.9,kd:1.1,tempo:.92,vol:0,poss:39,ast:.62,astStat:'cro',sw:{ST:3.1,CF:2.5,LW:1,RW:1,CAM:.7,LM:.65,RM:.65,CM:.4,CDM:.25,LWB:.25,RWB:.25,LB:.18,RB:.18,CB:.22,GK:0},aw:{LW:4.2,RW:4.2,LM:4,RM:4,LWB:3.8,RWB:3.8,LB:3.4,RB:3.4,CAM:1.2,CM:.9,CDM:.6,CF:.8,ST:.5,CB:.25,GK:.05}}};
 const sz=(id,l)=>{const s=STY[id];if(!s||!s.sd||!l.length)return 0;const q=av(l.map(x=>ovr(x.p,x.g))),sd=s.sb!=null?Math.max(1.5,Math.max(s.sd*.6,Math.min(s.sd*1.6,(s.sa+s.sb*q)*1.2533))):s.sd;return Math.max(-2,Math.min(2,(s.raw(l)-(s.a+s.b*q))/sd))};
 function styleAdj(x,l,id){
  if(!id||!STY[id])return x;
@@ -1969,7 +2059,21 @@ $('#sort').onchange=rPick;
 
 /* ---------- match engine ---------- */
 const SW={ST:1.5,CF:1.4,LW:1.3,RW:1.3,CAM:1.2,LM:1.1,RM:1.1,CM:.9,CDM:.6,LWB:.45,RWB:.45,LB:.4,RB:.4,CB:.35,GK:0};
-const assist=(l,sc,pa=.5)=>{if(Math.random()>pa)return null;const w=x=>x.p===sc?0:x.p.pas*({FW:2,MF:3,DF:1.2,GK:.05})[PG[x.g]];let r=Math.random()*l.reduce((a,x)=>a+w(x),0);for(const x of l){r-=w(x);if(r<=0&&w(x)>0)return x.p}return null};
+const assist=(l,sc,sty)=>{
+ const pa=sty.ast??.52;
+ if(Math.random()>pa)return null;
+ const w=x=>{
+  if(x.p===sc)return 0;
+  const pw=sty.aw?(sty.aw[x.g]??.5):({FW:2,MF:3,DF:1.2,GK:.05})[PG[x.g]];
+  const st=sty.astStat==='cro'?(x.p.cro*.65+x.p.pas*.35):sty.astStat==='tiki'?(x.p.spa*.5+x.p.vis*.5):x.p.pas;
+  return Math.max(0,pw*Math.max(1,st));
+ };
+ const tot=l.reduce((a,x)=>a+w(x),0);
+ if(tot<=0)return null;
+ let r=Math.random()*tot;
+ for(const x of l){r-=w(x);if(r<=0&&w(x)>0)return x.p}
+ return null;
+};
 const lineup=t=>{const sl=SL(t.form);return t.xi.map((p,i)=>({p:P[p],g:sl[i]}))};
 const MFD={CDM:{w:1,d:.6},CM:{w:.5,d:.35},LM:{w:.2,d:.25},RM:{w:.2,d:.25},CAM:{w:.15,d:.2}};
 function str(l,q){const by=g=>l.filter(x=>PG[x.g]==g).map(x=>x.p),av=(a,f)=>a.length?a.reduce((s,p)=>s+f(p),0)/a.length:50;
@@ -1980,10 +2084,60 @@ function str(l,q){const by=g=>l.filter(x=>PG[x.g]==g).map(x=>x.p),av=(a,f)=>a.le
  const mfAtk=av(mfx,x=>x.p.pas*.5+(x.g=='LM'||x.g=='RM'?x.p.bc*.18+x.p.car*.12:x.p.car*.20+x.p.bc*.10)+x.p.sho*.2);
  return{atk:q*(.5*fwAtk+.35*mfAtk+.15*av(df,p=>p.pas*.5+p.spd*.5)),
  def:q*(.5*av(df,p=>p.def*.7+p.spd*.3)+.3*mfDef+.2*av(gk,p=>p.gk))}}
+const rNorm=()=>((Math.random()+Math.random()+Math.random()+Math.random())-2)*1.7320508;
 function sim(hi,ai){
- const T=[TEAMS[hi],TEAMS[ai]],L=T.map(lineup),X0=L.map((l,k)=>str(l,T[k].q)),X=X0.map((x,k)=>styleAdj(x,L[k],T[k].style)),ev=[];
- const lams=[0,1].map(s=>Math.min(3.8,1.18*Math.exp(.065*(X[s].atk-X[1-s].def))*(s?.91:1.10)));
- const whos=[0,1].map(s=>{const w=x=>SW[x.g]*x.p.sho;return()=>{let r=Math.random()*L[s].reduce((a,x)=>a+w(x),0);for(const x of L[s]){r-=w(x);if(r<=0)return x.p}return L[s][10].p}});
+ const T=[TEAMS[hi],TEAMS[ai]],L=T.map(lineup),S=T.map(t=>STY[t.style||'jogo']);
+ const X0=L.map((l,k)=>str(l,T[k].q)),X=X0.map((x,k)=>styleAdj(x,L[k],T[k].style)),ev=[];
+ const pDiff=.40*(S[0].poss-S[1].poss)+.18*(av(L[0].map(x=>x.p.spa))-av(L[1].map(x=>x.p.spa)))+.10*(av(L[0].map(x=>x.p.com))-av(L[1].map(x=>x.p.com)));
+ const possH=Math.round(Math.max(34,Math.min(66,50+13*Math.tanh(pDiff/13)+rNorm()*1.8))),poss=[possH,100-possH];
+ const sw=S.map((sty,s)=>{
+  let asd=sty.vol||0,dsd=sty.vol||0,a=0,d=0;
+  if(sty.starMod){
+   const att=L[s].filter(x=>PG[x.g]=='FW'||x.g=='CAM'),allO=L[s].map(x=>ovr(x.p,x.g));
+   const topO=att.length?Math.max(...att.map(x=>ovr(x.p,x.g))):Math.max(...allO);
+   const gap=Math.max(0,topO-av(allO));
+   const sSd=Math.max(1.6,Math.min(3.2,1.2+gap*.16));
+   const z=rNorm();
+   asd=sSd*1.25;dsd=sSd*.50;
+   a=z*asd;d=z*dsd;
+  }else if(sty.vol){
+   const z=rNorm();
+   a=z*asd;d=z*dsd;
+  }
+  return{a,d,asd,dsd,z:asd?a/asd:0};
+ });
+ const tempo=Math.sqrt((S[0].tempo||1)*(S[1].tempo||1));
+ const lams=[0,1].map(s=>{
+  const r=(X[s].atk+sw[s].a)-(X[1-s].def+sw[1-s].d);
+  const drift=.5*.065*.065*(sw[s].asd**2+sw[1-s].dsd**2);
+  return Math.min(3.8,1.18*tempo*Math.exp(.065*r-drift)*(s?.91:1.10));
+ });
+ const whos=[0,1].map(s=>{
+  const sty=S[s],posW=sty.sw||SW;
+  let starId=-1;
+  if(sty.starMod){
+   const att=L[s].filter(x=>PG[x.g]=='FW'||x.g=='CAM');
+   const pool=att.length?att:L[s];
+   starId=pool.reduce((b,x)=>ovr(x.p,x.g)>ovr(b.p,b.g)?x:b,pool[0]).p.i;
+  }
+  const w=x=>{
+   const baseW=posW[x.g]??SW[x.g]??0;
+   if(baseW<=0)return 0;
+   if(sty.starMod){
+    const o=ovr(x.p,x.g);
+    const starBoost=x.p.i===starId?(sw[s].z>0?1+.45*Math.min(2,sw[s].z):Math.max(.55,1+.2*sw[s].z)):1;
+    return baseW*Math.pow(Math.max(1,o)/70,4)*Math.max(1,x.p.sho)*starBoost;
+   }
+   return baseW*Math.pow(Math.max(1,x.p.sho),sty.shoExp??1);
+  };
+  const tot=L[s].reduce((a,x)=>a+w(x),0);
+  if(tot<=0)return()=>L[s].find(x=>x.g!=='GK')?.p||L[s][10].p;
+  return()=>{
+   let r=Math.random()*tot;
+   for(const x of L[s]){r-=w(x);if(r<=0&&w(x)>0)return x.p}
+   return L[s].find(x=>x.g!=='GK')?.p||L[s][10].p;
+  };
+ });
  const cur=[0,0];
  for(let min=1;min<=90;min++){
   [0,1].forEach(s=>{
@@ -1991,7 +2145,7 @@ function sim(hi,ai){
    const damp=lead>=4?.30:lead>=3?.55:1;
    if(Math.random()<(lams[s]/90)*damp){
     cur[s]++;
-    const sc=whos[s](),as=assist(L[s],sc,STY[T[s].style||'jogo'].ast);
+    const sc=whos[s](),as=assist(L[s],sc,S[s]);
     ev.push({min,t:'G',s,sc:sc.i,as:as?as.i:null,txt:`GOAL! ${sc.n} scores for ${T[s].name}!${as?` Assist: ${as.n}.`:''}`});
    }
   });
@@ -2002,7 +2156,7 @@ function sim(hi,ai){
    ev.push({min:1+rnd(90),t:'C',s,pl:ch.i,txt:`${ch.n} ${pick(['fires wide','is denied by the keeper','hits the post','blazes over','sees it cleared off the line'])}`});
   }
  });
- return{h:hi,a:ai,ev:ev.sort((a,b)=>a.min-b.min),hs:0,as:0};
+ return{h:hi,a:ai,ev:ev.sort((a,b)=>a.min-b.min),hs:0,as:0,poss};
 }
 
 /* ---------- rival squads ---------- */
@@ -2197,21 +2351,54 @@ function setTarget(){
  TARGET={label:`${rk}${suf}`,pos:rk,rank:rk};
 }
 const topOf=k=>{const o=k=='g'?'a':'g';return Object.values(STAT).filter(x=>x[k]).sort((x,y)=>y[k]-x[k]||y[o]-x[o]||x.n.localeCompare(y.n))[0]};
+const rgbOf=c=>{
+ const s=String(c||'').trim();
+ const m=s.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+ if(m)return[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];
+ const hm=s.match(/hsl\(\s*([\d.]+)\s*,\s*([\d.]+)%\s*,\s*([\d.]+)%/i);
+ if(hm){
+  const h=((+hm[1])%360+360)%360,sat=+hm[2]/100,l=+hm[3]/100;
+  const k=(1-Math.abs(2*l-1))*sat,x=k*(1-Math.abs((h/60)%2-1)),o=l-k/2;
+  const [r,g,b]=h<60?[k,x,0]:h<120?[x,k,0]:h<180?[0,k,x]:h<240?[0,x,k]:h<300?[x,0,k]:[k,0,x];
+  return[(r+o)*255,(g+o)*255,(b+o)*255];
+ }
+ return[108,200,255];
+};
+const rgbDist=(a,b)=>{const x=rgbOf(a),y=rgbOf(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
 function rStrip(){
  const el=$('#strip');if(!el)return;
  const md=LV?LV.ms.find(m=>m.h==0||m.a==0):null;
  if(!md||R>=ROUNDS.length){el.hidden=true;STRIPKEY='';return}
  el.hidden=false;
- if(STRIPKEY!==LV.id){STRIPKEY=LV.id;el.innerHTML=`<span class="sg">${crest(TEAMS[md.h],22)}</span><div class="sfield"><i class="sball" id="sball"></i><em class="sev" id="sev"></em></div><span class="sg">${crest(TEAMS[md.a],22)}</span>`}
+ if(STRIPKEY!==LV.id){
+  STRIPKEY=LV.id;
+  const hc=TEAMS[md.h].color||'#39ff88',ac=TEAMS[md.a].color||'#6cc8ff';
+  const clash=rgbDist(hc,ac)<95?' clash':'';
+  el.innerHTML=`<span class="sg">${crest(TEAMS[md.h],22)}</span><div class="ptrack"><div class="plbl"><b id="pph" style="--tc:${hc}">50%</b><span id="ptxt">POSSESSION</span><b id="ppa" style="--tc:${ac}">50%</b></div><div class="pbar"><i id="pbh" class="pb-h" style="width:50%;--tc:${hc}"></i><i id="pba" class="pb-a${clash}" style="--tc:${ac}"></i></div></div><span class="sg">${crest(TEAMS[md.a],22)}</span>`;
+ }
+ moveBall(md);
 }
 function moveBall(um){
- const b=$('#sball'),ev=$('#sev');if(!b||!ev)return;
- const hits=um.ev.filter(e=>e.min==LV.min);
- let x=50+16*Math.sin(LV.min/2.7)+((LV.min*7)%5-2)*2;
- if(LV.done){x=50;ev.textContent='FULL TIME';ev.className='sev'}
- else if(hits.length){const e=hits[hits.length-1],mine=(e.s==0)==(um.h==0);x=e.s?10:90;ev.textContent=e.t==='G'?'GOAL!':'SHOT';ev.className='sev'+(e.t==='G'?' g':'')+(mine?' mine':' opp');LV.evt=3}
- else if((LV.evt|0)>0){LV.evt--;if(!LV.evt)ev.textContent=''}
- b.style.left=x+'%';
+ const phEl=$('#pph'),paEl=$('#ppa'),bh=$('#pbh'),tx=$('#ptxt');
+ if(!phEl||!paEl||!bh||!tx)return;
+ const [fh]=um.poss||[50,50];
+ let ph=50;
+ if(LV.done||LV.min>=90){ph=fh}
+ else if(LV.min>0){
+  const u=LV.min/90;
+  const drift=50+(fh-50)*Math.pow(u,.75);
+  const wave=Math.sin(LV.min/4.2+(LV.id||0))*2.5+Math.cos(LV.min/2.3)*1.1;
+  let mom=0;
+  for(const e of um.ev){
+   const dt=LV.min-e.min;
+   if(dt>=0&&dt<=6)mom+=(e.s?-1:1)*(e.t==='G'?1.8:.7)*(1-dt/7);
+  }
+  ph=Math.round(Math.max(30,Math.min(70,drift+(wave+mom)*Math.min(1,LV.min/8)*(1-u))));
+ }
+ const pa=100-ph;
+ phEl.textContent=ph+'%';paEl.textContent=pa+'%';
+ bh.style.width=ph+'%';
+ tx.textContent=LV.done?'FULL TIME':'POSSESSION';
 }
 function fullTime(m){
  const side=m.h==0?0:1,f=side?m.as:m.hs,a=side?m.hs:m.as,res=f>a?'W':f<a?'L':'D';
