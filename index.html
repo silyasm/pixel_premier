@@ -991,6 +991,130 @@ table{font-size:11.5px}td,th{padding:5px 2px}
 @media (max-width:700px) and (hover:none){
 .fc:not(.used):hover,.slot:hover{transform:none;filter:none}
 }
+
+/* ===== MOBILE: action first (roulette and draft) ===== */
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+.top{gap:5px;padding:5px 0}.logo{font-size:10px}.logo .ball{font-size:14px}
+nav button{min-height:36px;padding:4px 0}
+.smute{padding:6px 8px}
+h2{margin-bottom:8px}
+
+/* squad: quick buttons and pitch before the setup fields */
+#squad .cols>div:first-child>.card:first-child{display:flex;flex-direction:column}
+#squad .cols>div:first-child>.card:first-child>h2{order:-3}
+#squad .cols>div:first-child>.card:first-child>.tools{order:-2;margin:0 0 8px}
+#squad .cols>div:first-child>.card:first-child>.pitch{order:-1;flex:none;margin-bottom:10px}
+
+/* roulette: wheel, spin, choices, then pitch */
+#roulette-panel{order:-1;display:flex;flex-direction:column;padding:8px}
+#roulette-panel>.tools{order:1;margin:8px 0 0}
+.rhead,.rdots{margin-bottom:5px}
+.rcab{margin:0 0 6px;padding:5px 0}
+.rwin-wrap{margin:4px 3px}
+#rspin{padding:12px;margin:0 0 6px}
+.rstage{padding:6px}
+.rpick-head{margin-bottom:6px}.rpick-head span{display:none}
+.pchoices>*{zoom:.68}
+.mchoices{gap:6px}
+.mchoice-hd{flex-direction:row;text-align:left}
+.mchoice-hd .mpix{width:44px;height:44px}
+.mchoice-keys{display:none}
+
+/* draft: compact status, players, then your squad */
+.dr-tabs{flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px}.dr-tabs button{flex:none}
+.dr-clock{padding:8px;gap:6px}
+.dr-clock-l .mpix{width:32px;height:32px}
+.dr-clock-l em{display:none}
+.dr-clock-r{width:100%;flex-wrap:nowrap;overflow-x:auto}
+.dr-clock-r button{flex:1 0 auto;padding:8px}
+.dr-strip{margin:6px 0 0;padding:0}
+.dr-side{order:2}
+#dr-board .cv-head-top{margin-bottom:6px}
+#dr-board .cv-note{display:none}
+#dr-board input,#dr-board select{min-height:38px;padding-top:6px;padding-bottom:6px}
+#dr-board .cv-row1{gap:5px}
+#dr-board .cv-search{flex:1 1 100%}
+#dr-board .cv-sortwrap{flex:1}#dr-board .cv-sortwrap select{flex:1;min-width:0}
+#dr-board .cv-row2{gap:5px;margin-top:5px;padding-top:0;border:0}
+#dr-grps{width:100%;flex-wrap:nowrap}#dr-grps button{flex:1;min-height:36px}
+#dr-board .cv-row2 select{flex:1;min-width:0}
+.dr-cgrid{max-height:62vh;overflow:auto;margin-top:6px;padding-top:4px}
+}
+
+/* ===== MOBILE: tap to open ===== */
+.mtog{display:none}
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+.mtog{display:inline-block;flex:none;min-height:38px;padding:8px 12px;background:var(--pn2);color:var(--c)}
+.mtog[aria-expanded="true"]{background:var(--c);color:#041a29}
+body:not(.x-pf) #custom-panel .tools>select,
+body:not(.x-ro) #roulette-panel>.tools>:not(.mtog),
+body:not(.x-dm) :is(#dr-ai-toggle,#dr-sim-draft,#dr-restart),
+body:not(.x-df) #dr-board :is(.cv-row2,.cv-sortwrap),
+body:not(.x-cf) #cards :is(.cv-row2,.cv-row3,.cv-subpos,.cv-sum,.cv-sortwrap),
+body:not(.x-si):not(.x-sq) .dr-side>:not(h2),
+body:not(.x-ls) #squad .settings,
+body:not(.x-m0) .dr-mpgrid>:nth-child(1)>:not(.dr-mphead),
+body:not(.x-m1) .dr-mpgrid>:nth-child(2)>:not(.dr-mphead){display:none!important}
+#dr-board .cv-search,#cards .cv-search{flex:1 1 0;min-width:0}
+.dr-side>h2,#squad h2:has(+.settings),.dr-mphead{cursor:pointer;min-height:40px}
+.dr-side>h2,#squad h2:has(+.settings){margin:0}
+.dr-side>h2::after,#squad h2:has(+.settings)::after,.dr-mphead::after{content:"▾";margin-left:auto;color:var(--c)}
+}
+
+/* ===== MOBILE: menu row follows the mode, fewer instructions ===== */
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+/* home: the mode cards are the menu */
+body:has(#home.sec.on) nav{display:none}
+/* inside a mode: one row with Menu, where you are, the next step, sound */
+body:not(:has(#home.sec.on)) .logo{display:none}
+body:not(:has(#home.sec.on)) nav{order:0;width:auto;flex:1;min-width:0;display:flex}
+nav button{flex:1;font-size:12px}
+nav button[data-t="home"]{flex:0 0 auto;padding:4px 12px}
+nav button[data-t="home"]::before{content:"‹"}
+nav button:not([data-t="home"]):not(.on){display:none}
+body:has(#squad.sec.on) nav button[data-t="season"]:not(:disabled),
+body:has(#season.sec.on):has(#roulette-panel[hidden]) nav button[data-t="squad"],
+body:has(#season.sec.on):has(#roulette-panel:not([hidden])) nav button[data-t="roulette"]{display:flex}
+
+/* instructions and labels the screen already makes obvious */
+.hsub,.hpress,.how,.dr-info,.cv-note,.rhead,.rpick-head,.rhint,
+.rrules p:not(:first-child),
+body:not(:has(#swapbtn.on)) #ptip{display:none!important}
+#custom-panel>h2{display:none}
+}
+
+/* ===== MOBILE: top-row actions and pop-up warnings ===== */
+#mctx,#mtoast{display:none}
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+#mctx{display:flex;gap:4px}
+#mctx button{min-height:36px;padding:4px 10px;background:var(--c);color:#041a29;font-size:12px}
+#mtoast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:90;background:#2d2a14;color:var(--y);box-shadow:inset 0 0 0 2px var(--y);padding:12px;text-align:center;font-weight:600;pointer-events:none}
+#mtoast.on{display:block}
+.top{position:sticky;top:0;background:var(--bg)}
+#pitch,#custom-panel{scroll-margin-top:56px}
+/* these now live in the top row */
+#dr-tacbtn,#dr-back-lu{display:none}
+/* roulette: wheel and squad are two views */
+body:not(.x-pv) #squad:has(#roulette-panel:not([hidden])) .cols>div:first-child,
+body.x-pv #roulette-panel{display:none!important}
+/* draft: your squad pops out over the player list */
+body:not(.x-sq) .dr-side{display:none}
+body.x-sq .dr-side{position:fixed;top:56px;left:8px;right:8px;bottom:8px;max-height:none;margin:0;z-index:60;overflow:auto}
+}
+
+/* ===== MOBILE: one tidy top row, Menu + three buttons ===== */
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+#status,.mhide{display:none!important}
+.top{flex-wrap:nowrap;gap:4px}
+.logo{margin-right:auto}
+body:not(:has(#home.sec.on)) nav{flex:0 0 auto}
+nav button:not([data-t="home"]){display:none!important}
+#mctx{flex:1;min-width:0}
+#mctx button{flex:1 1 0;min-width:0;padding:4px 2px;font-size:11px;line-height:1.15}
+.smute{flex:none;font-size:0;padding:0;width:36px;height:36px}
+.smute::after{content:"🔊";font-size:16px}.smute.off::after{content:"🔇"}
+#auto,#swapbtn,#roulette-panel .mtog,#dr-board .mtog,#cards .mtog{display:none}
+}
 </style></head><body><div class="wrap">
 <header class="top"><div class="logo" id="logo" role="button" tabindex="0" title="Main menu"><span class="ball">⚽</span>PIXEL <span>PREMIER</span></div>
 <nav id="nav"><button data-t="home"><b>M</b>Menu</button><button data-t="squad"><b>1</b>Squad</button><button data-t="roulette"><b>2</b>Roulette</button><button data-t="season"><b>3</b>Season</button><button data-t="cards"><b>4</b>Cards</button><button data-t="draft"><b>5</b>Draft</button></nav>
@@ -1563,8 +1687,8 @@ function getRoulettePool(forGK){
 function sizeReel(){
  const wrap=$('#rwin-wrap'),win=$('#rwin');if(!wrap||!win)return;
  const avail=wrap.clientWidth;if(!avail)return;
- const s=Math.min(1,avail/R_WIN_W);
- win.style.transform=s<1?`scale(${s})`:'';
+ const s=matchMedia('(max-width:700px)').matches?Math.min(1.15,avail/326):Math.min(1,avail/R_WIN_W);
+ win.style.transform=s!==1?`scale(${s})`:'';
  wrap.style.height=Math.ceil(R_WIN_H*s)+'px';
 }
 function reelXFor(idx){
@@ -1713,7 +1837,7 @@ function finishRouletteSpin(silent=false){
    const maxOvr=Math.max(...ps.map(p=>Math.round(ovr(p,p.pos[0]))));
    sfx(hasDia||maxOvr>=85?'jackpot':'win');
    if(RL.winPhase==='gk')banner('PICK 1 OF 3 GKS!','y');
-   else if(hasDia)banner('DIAMOND IN VIEW!','y');
+   else if(hasDia)banner('LEGEND IN VIEW!','y');
    else if(maxOvr>=85)banner(`${maxOvr} OVR IN VIEW!`,'g');
   }
  }
@@ -2682,7 +2806,7 @@ const cvPosFor=p=>(CV.pos&&p.pos.includes(CV.pos))?CV.pos:p.pos[0];
 const cvMatchesQuery=(p,tokens)=>{
  if(!tokens.length)return true;
  const t=tier(Math.round(ovr(p,cvPosFor(p))),p);
- const hay=nk([p.n,p.cl,cd({name:p.cl}),p.se,p.st,t,...p.pos,...p.pos.map(x=>PG[x])].join(' '));
+ const hay=nk([p.n,p.cl,cd({name:p.cl}),p.se,p.st,t,t==='diamond'?'legend':'',...p.pos,...p.pos.map(x=>PG[x])].join(' '));
  return tokens.every(tok=>hay.includes(tok));
 };
 
@@ -2702,7 +2826,7 @@ function rHomeCards(){
    <h3>PLAYER CARDS</h3>
    <p>Browse, search, and filter all ${all.length} cards across ${clubCnt} clubs by position, tier, season, and stats.</p>
    <div class="vc-chips">
-    <span class="t-diamond"><i></i>${c.diamond} Diamond</span>
+    <span class="t-diamond"><i></i>${c.diamond} Legend</span>
     <span class="t-gold"><i></i>${c.gold} Gold</span>
     <span class="t-silver"><i></i>${c.silver} Silver</span>
     <span class="t-bronze"><i></i>${c.bronze} Bronze</span>
@@ -2748,7 +2872,7 @@ function rActivePills(){
  if(CV.grp)pills.push(['grp',`Group: ${CV.grp}`]);
  if(CV.pos)pills.push(['pos',`Pos: ${CV.pos}`]);
  if(CV.st)pills.push(['st',CV.st]);
- if(CV.tier)pills.push(['tier',CV.tier.toUpperCase()]);
+ if(CV.tier)pills.push(['tier',(CV.tier==='diamond'?'LEGEND':CV.tier.toUpperCase())]);
  if(CV.club)pills.push(['club',CV.club]);
  if(CV.se)pills.push(['se',CV.se]);
  if(CV.minOvr)pills.push(['minOvr',`${CV.minOvr}+ OVR`]);
@@ -2794,7 +2918,7 @@ function rCards(){
  const avgOvr=filtered.length?Math.round(filtered.reduce((acc,p)=>acc+Math.round(ovr(p,cvPosFor(p))),0)/filtered.length):'--';
  $('#cv-sum').innerHTML=[
   ['','ALL',counts.all,''],
-  ['diamond','DIAMOND',counts.diamond,'t-diamond'],
+  ['diamond','LEGEND',counts.diamond,'t-diamond'],
   ['gold','GOLD',counts.gold,'t-gold'],
   ['silver','SILVER',counts.silver,'t-silver'],
   ['bronze','BRONZE',counts.bronze,'t-bronze']
@@ -2827,7 +2951,7 @@ function rPlayerModal(){
  $('#mbody').innerHTML=`<div class="pdet">
   <div class="pdet-card">${card(p,s,false,0,'',false)}</div>
   <div class="pdet-info">
-   <div class="pdet-club">${crest({name:p.cl,color:col(p.cl)},28)}<div><strong>${esc(p.cl)}</strong><small>${isCur?'CURRENT SQUAD':`FORMER${p.se?' · '+esc(p.se):''}`}</small></div><span class="pdet-tier t-${t}">${t.toUpperCase()}</span></div>
+   <div class="pdet-club">${crest({name:p.cl,color:col(p.cl)},28)}<div><strong>${esc(p.cl)}</strong><small>${isCur?'CURRENT SQUAD':`FORMER${p.se?' · '+esc(p.se):''}`}</small></div><span class="pdet-tier t-${t}">${t==='diamond'?'LEGEND':t.toUpperCase()}</span></div>
    <div class="pdet-sec"><h3>ATTRIBUTES</h3><div class="pdet-stats">${stList.map(([k,v])=>`<span>${k}</span><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${barCol(v)}"></b></i><em>${v}</em>`).join('')}</div></div>
    ${subHtml}
    <div class="pdet-sec"><h3>POSITION RATINGS</h3><div class="pdet-posgrid">${posChips}</div>${aliasTxt}</div>
@@ -3784,7 +3908,7 @@ function drPoolMatches(){
   if(F.club&&p.cl!==F.club)return false;
   if(tokens.length){
    const t=tier(Math.round(ovr(p,posFor(p))),p);
-   const hay=nk([p.n,p.cl,cd({name:p.cl}),p.se,p.st,t,...p.pos,...p.pos.map(x=>PG[x])].join(' '));
+   const hay=nk([p.n,p.cl,cd({name:p.cl}),p.se,p.st,t,t==='diamond'?'legend':'',...p.pos,...p.pos.map(x=>PG[x])].join(' '));
    if(!tokens.every(tok=>hay.includes(tok)))return false;
   }
   return true;
@@ -3989,7 +4113,7 @@ function rDrTourn(){
   const extraTxt=m&&m.done&&m.penH!=null?`PEN ${m.penH}-${m.penA}`:m&&m.done&&m.aet?'AET':'';
   const hasLiveUser=!!(m&&(!h.isAI||!a.isAI));
   const pill=liveOpen?`<span class="pill${lv.paused?' dr-pause-pill':''}" id="dr-lpill">${lv.paused?`PAUSED ${lv.min}'`:`LIVE ${lv.min}'`}</span>`:lv&&lv.done?'<span class="pill ft">FT</span>':'<span class="pill next">NEXT</span>';
-  const logHtml=lv?lv.log.slice(0,10).map(e=>`<p class="${e.c}">${e.min}' ${esc(e.txt)}</p>`).join(''):'<p>Click Play Next Match, Sim Round, or Sim Tournament.</p>';
+  const logHtml=lv?lv.log.slice(0,10).map(e=>`<p class="${e.c}">${e.min}' ${esc(e.txt)}</p>`).join(''):'<p class="mhide">Click Play Next Match, Sim Round, or Sim Tournament.</p>';
   const livePH=lv?(lv.done?m.poss[0]:Math.round(Math.max(30,Math.min(70,lv.min>0?m.possAcc/lv.min:(m.curSegPossH||50))))):50;
   const pBar=lv?`<div class="strip"><span class="sg">${crest(h,20)}</span><div class="ptrack"><div class="plbl"><b id="dr-lph" style="--tc:${h.color}">${livePH}%</b><span>${lv.done?'FULL TIME':'POSSESSION'}</span><b id="dr-lpa" style="--tc:${a.color}">${100-livePH}%</b></div><div class="pbar"><i id="dr-lbh" class="pb-h" style="width:${livePH}%;--tc:${h.color}"></i><i class="pb-a" style="--tc:${a.color}"></i></div></div><span class="sg">${crest(a,20)}</span></div>`:'';
   topCard=`<div class="mdbar"><span>${m?drRoundName(m.r):'TOURNAMENT'}${extraTxt?' · '+extraTxt:''}</span>${pill}</div>
@@ -4062,7 +4186,7 @@ function rDrPlayerModal(){
  $('#mbody').innerHTML=`<div class="pdet">
   <div class="pdet-card">${card(p,s,false,0,'',false)}<button class="y" data-drdraft-modal="${p.i}" style="width:100%;margin-top:10px;font:400 8px 'Press Start 2P',monospace;padding:12px"${block?' disabled':''}>${block||'DRAFT PLAYER'}</button></div>
   <div class="pdet-info">
-   <div class="pdet-club">${crest({name:p.cl,color:col(p.cl)},28)}<div><strong>${esc(p.cl)}</strong><small>${isCur?'CURRENT SQUAD':`FORMER${p.se?' · '+esc(p.se):''}`}</small></div><span class="pdet-tier t-${t}">${t.toUpperCase()}</span></div>
+   <div class="pdet-club">${crest({name:p.cl,color:col(p.cl)},28)}<div><strong>${esc(p.cl)}</strong><small>${isCur?'CURRENT SQUAD':`FORMER${p.se?' · '+esc(p.se):''}`}</small></div><span class="pdet-tier t-${t}">${t==='diamond'?'LEGEND':t.toUpperCase()}</span></div>
    <div class="pdet-sec"><h3>ATTRIBUTES</h3><div class="pdet-stats">${stList.map(([k,v])=>`<span>${k}</span><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${barCol(v)}"></b></i><em>${v}</em>`).join('')}</div></div>
    ${subHtml}
    <div class="pdet-sec"><h3>POSITION RATINGS</h3><div class="pdet-posgrid">${posChips}</div></div>
@@ -4371,15 +4495,118 @@ $('#draft').addEventListener('change',e=>{
 nav();show('data');
 fetch('players.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{load(t);if(P.length>=11)show(location.hash==='#cards'?'cards':'home')}).catch(()=>{$('.ldbar').hidden=true;$('#dmsg').innerHTML='<span class="warn">Could not read players.csv. Put it in the same folder as this HTML file and open the page through a local server: run python3 -m http.server in that folder, then visit http://localhost:8000/pixel-premier.html. Browsers block file access when you double-click the HTML.</span>'});
 </script><script>
-/* Mobile only: tap a position to jump to the cards, pick one to jump back */
-document.addEventListener('click',e=>{
- if(!matchMedia('(max-width:700px)').matches||MODE!=='custom')return;
- const slot=e.target.closest('#pitch .slot'),card=e.target.closest('#plist .fc');
- if(!slot&&!card)return;
- setTimeout(()=>{
-  if(SWAP)return;
-  document.getElementById(slot?'custom-panel':'pitch').scrollIntoView({behavior:'smooth',block:'start'});
- },0);
-},true);
+/* Mobile only: top-row actions, view switching and pop-up warnings */
+(()=>{
+ const mq=matchMedia('(max-width:700px),(max-height:500px) and (pointer:coarse)'),B=document.body,$id=i=>document.getElementById(i);
+ const toast=document.createElement('div');toast.id='mtoast';toast.setAttribute('role','status');B.appendChild(toast);
+ const ctx=document.createElement('div');ctx.id='mctx';$id('smute').before(ctx);
+ let timer;
+ const tip0=tip;
+ tip=function(msg,ms){
+  tip0(msg,ms);
+  if(!msg||!mq.matches)return;
+  toast.textContent=msg;toast.className='on';
+  clearTimeout(timer);timer=setTimeout(()=>toast.className='',2600);
+ };
+ const view=on=>{
+  B.classList.toggle('x-pv',on);
+  scrollTo(0,0);
+  if(!on)requestAnimationFrame(()=>dispatchEvent(new Event('resize')));
+ };
+ const active=id=>$id(id).classList.contains('on');
+ const q=x=>document.querySelector(x),has=c=>B.classList.contains(c);
+ const go=x=>q(x)?.scrollIntoView({behavior:'smooth',block:'start'});
+ const press=x=>q(x)?.click();
+ const flip=(c,at)=>{if(B.classList.toggle(c)&&at)go(at)};
+ /* a button that stands in for one already on the page */
+ const proxy=(label,x)=>[label,()=>press(x),!q(x)||q(x).disabled];
+ function buttons(){
+  if(active('squad')){
+   if($id('roulette-panel').hidden)return[
+    ['Players',()=>go('#custom-panel')],
+    proxy('Auto-fill','#auto'),
+    [SWAP?'✕ Swap':'Swap',()=>{press('#swapbtn');go('#pitch')}]];
+   return[
+    [has('x-pv')?'Wheel':'Squad',()=>view(!has('x-pv'))],
+    [SWAP?'✕ Swap':'Swap',()=>{view(true);press('#swapbtn')}],
+    ['Options',()=>{if(has('x-pv'))view(false);flip('x-ro','#roulette-panel>.tools')}]];
+  }
+  if(active('season')){
+   const tab=(label,k)=>[label,()=>{press(`#stabs [data-s="${k}"]`);go('#stabs')}];
+   return[proxy('Edit lineup',`#nav [data-t="${$id('roulette-panel').hidden?'squad':'roulette'}"]`),tab('Table','tbl'),tab('Scorers','ts')];
+  }
+  if(active('cards'))return[
+   ['Search',()=>{go('#cv-q');$id('cv-q').focus({preventScroll:true})}],
+   ['Filters',()=>flip('x-cf','#cv-q')],
+   proxy($id('cv-dir').textContent,'#cv-dir')];
+  if(active('draft')){
+   const on=i=>!$id(i).hidden;
+   if(on('dr-board'))return[
+    [has('x-sq')?'✕ Squad':'Squad',()=>flip('x-sq')],
+    ['Filters',()=>{B.classList.remove('x-sq');flip('x-df','#dr-board .cv-row1')}],
+    ['More',()=>{B.classList.remove('x-sq');flip('x-dm','#dr-board .dr-clock')}]];
+   if(on('dr-tourn'))return[
+    proxy('Edit lineup','#dr-tacbtn:not(:disabled),#dr-back-lu'),
+    ['Teams',()=>go('#dr-tourn .dr-mpgrid')],
+    ['Bracket',()=>go('#dr-tourn>.card:last-of-type')]];
+   if(on('dr-lineup'))return[proxy('Formation','#dr-formbtn'),proxy('Style','#dr-stylebtn'),proxy('Best XI','#dr-autoxi')];
+   if(on('dr-preview'))return[proxy('Setup','#dr-prev-back'),proxy('Reroll AI','#dr-prev-reroll'),proxy('Start','#dr-prev-go')];
+   return[['Settings',()=>go('#dr-setup')],['Names',()=>go('#dr-setup .dr-names')],proxy('Start','#dr-start')];
+  }
+  return[];
+ }
+ let acts=[];
+ function update(){
+  if(has('x-sq')&&!(active('draft')&&!$id('dr-board').hidden))B.classList.remove('x-sq');
+  acts=buttons();
+  const html=acts.map(([label,,off],i)=>`<button type="button" data-i="${i}"${off?' disabled':''}>${label}</button>`).join('');
+  if(ctx.dataset.h!==html){ctx.dataset.h=html;ctx.innerHTML=html}
+ }
+ new MutationObserver(update).observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','disabled']});
+ ctx.onclick=e=>{const b=e.target.closest('button');if(b){acts[b.dataset.i][1]();update()}};
+ document.addEventListener('click',e=>{
+  if(!mq.matches)return;
+  const t=e.target;
+  if(t.closest('#nav,#logo,#hmodes,#hcont,#rnew,[data-act="rreset"]')){B.classList.remove('x-pv','x-sq');return}
+  const slot=t.closest('#pitch .slot'),card=t.closest('#plist .fc'),
+   choice=t.closest('#roulette-panel .pchoice, #roulette-panel .rcard.winner');
+  if(!slot&&!card&&!choice)return;
+  const had=MODE==='roulette'&&RL.pending!=null;
+  setTimeout(()=>{
+   if(MODE==='custom'){if(!SWAP&&(slot||card))$id(slot?'custom-panel':'pitch').scrollIntoView({behavior:'smooth',block:'start'})}
+   else if(choice&&RL.pending!=null){view(true);tip('Tap a glowing slot to place '+P[RL.pending].ln)}
+   else if(slot&&had&&RL.pending==null)view(false);
+  },0);
+ },true);
+ update();
+})();
+</script>
+<script>
+/* Tap-to-open panels. The classes only have an effect in the mobile styles */
+(()=>{
+ const spots=[['#custom-panel .tools','pf','Filters'],['#roulette-panel>.tools','ro','Options'],
+  ['#dr-board .dr-clock-r','dm','More'],['#dr-board .cv-row1','df','Filters'],['#cards .cv-row1','cf','Filters']];
+ const add=()=>spots.forEach(([sel,k,label])=>{
+  const el=document.querySelector(sel);
+  if(!el||el.querySelector(':scope>.mtog'))return;
+  const b=document.createElement('button');
+  b.type='button';b.className='mtog';b.dataset.x=k;b.textContent=label;
+  b.setAttribute('aria-expanded',document.body.classList.contains('x-'+k));
+  el.appendChild(b);
+ });
+ new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+ add();
+ document.addEventListener('click',e=>{
+  const t=e.target,b=t.closest('.mtog'),head=t.closest('.dr-mphead'),h=t.closest('h2');
+  let k=null;
+  if(b)k=b.dataset.x;
+  else if(head&&head.closest('.dr-mpgrid')){const w=head.parentElement;k='m'+[...w.parentElement.children].indexOf(w)}
+  else if(h&&h.closest('.dr-side'))k='si';
+  else if(h&&h.nextElementSibling?.matches('.settings'))k='ls';
+  if(!k)return;
+  const open=document.body.classList.toggle('x-'+k);
+  if(b)b.setAttribute('aria-expanded',open);
+ },true);
+})();
 </script>
 </body></html>
