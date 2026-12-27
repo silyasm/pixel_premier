@@ -551,7 +551,7 @@ nav button{display:flex;align-items:center;gap:7px}nav button.on b{background:#0
 .hsub{font:400 clamp(8px,2vw,11px)/1.8 'Press Start 2P',monospace;color:var(--t);margin:0}
 .hpress{font:400 9px 'Press Start 2P',monospace;color:var(--c);margin-top:16px;animation:blink 1.1s steps(2) infinite}
 .dchip{display:inline-block;margin-top:14px;font:400 8px 'Press Start 2P',monospace;color:var(--m);background:#0007;padding:7px 9px;clip-path:var(--cp)}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:6px 0 18px}@media(max-width:980px){.modes{grid-template-columns:1fr}}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:6px 0 18px}@media(max-width:980px){.modes{grid-template-columns:1fr}}
 .mode{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--pn);padding:20px 18px 18px;clip-path:var(--cp);box-shadow:inset 0 0 0 3px var(--ln);cursor:pointer;transition:transform .2s cubic-bezier(.22,.9,.35,1),box-shadow .2s;animation:cardIn .5s cubic-bezier(.22,.85,.35,1) backwards}
 .mode:nth-child(2){animation-delay:.12s}
 .mode:hover,.mode:focus-visible{transform:translateY(-7px);box-shadow:inset 0 0 0 3px var(--y);outline:0}
@@ -1115,6 +1115,18 @@ nav button:not([data-t="home"]){display:none!important}
 .smute::after{content:"🔊";font-size:16px}.smute.off::after{content:"🔇"}
 #auto,#swapbtn,#roulette-panel .mtog,#dr-board .mtog,#cards .mtog{display:none}
 }
+.au-lot{display:flex;gap:18px;flex-wrap:wrap}.au-lot>div:first-child{width:200px}.au-info{flex:1;min-width:250px}
+.au-price{font:400 28px 'Press Start 2P',monospace;color:var(--y);margin:8px 0}
+.au-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--ln)}.au-row span{flex:1;color:var(--m);font-size:12px}
+.au-list{max-height:380px;overflow:auto}.au-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.au-row .ph{width:36px;height:36px}.au-row input.au-bid{width:96px}.au-bids{color:var(--m);font-size:12px;margin:4px 0 10px}.au-hud{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0;padding:10px 12px;background:var(--pn2);box-shadow:inset 4px 0 0 var(--tc)}.au-hud small,.au-track small{display:block;color:var(--m);font-size:11px}.au-gaps i{display:inline-block;margin:0 3px 3px 0;padding:2px 5px;background:var(--y);color:#2a1d00;font:400 8px 'Press Start 2P',monospace}
+.au-track{display:flex;gap:6px;overflow:auto;margin-top:10px}.au-track span{flex:none;padding:6px 10px;box-shadow:inset 0 0 0 2px var(--ln)}.au-track .now{box-shadow:inset 0 0 0 2px var(--y)}.au-track .done{background:var(--pn2)}
+#au .au-open{max-height:none;overflow:visible;align-items:start}.au-tile{display:flex;flex-direction:column;gap:6px;width:200px}.au-tag{display:flex;justify-content:space-between;gap:6px;font-size:12px}.au-tag em{color:var(--g);font-style:normal}
+.au-step{display:flex;gap:4px}.au-step input{flex:1;min-width:0;text-align:center}.au-chips{display:flex;gap:4px}.au-chips button{flex:1;padding:6px 2px;font-size:11px}
+.au-bar{position:sticky;bottom:0;z-index:8;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px;background:var(--pn);box-shadow:0 -3px 0 var(--y)}.au-bar em{color:var(--r)}
+.au-sold{text-align:center;padding:8px;background:var(--tc);color:#0b1020;font:400 10px/1.6 'Press Start 2P',monospace}.au-sold small{display:block}
+.au-lad{position:relative;display:flex;justify-content:space-between;gap:6px;padding:3px 5px;font-size:11.5px}.au-lad i{position:absolute;left:0;top:0;bottom:0;background:var(--tc);opacity:.22}.au-lad span,.au-lad b{position:relative}.au-lad.win{box-shadow:inset 0 0 0 1px var(--tc)}
+.au-in{animation:popIn .35s both}.au-meter{display:block;height:5px;background:var(--ln);margin-top:4px}.au-meter i{display:block;height:100%;background:var(--tc,var(--g))}.au-pass{text-align:center;padding:40px 10px}
+#au summary{cursor:pointer;padding:6px 0}
 </style></head><body><div class="wrap">
 <header class="top"><div class="logo" id="logo" role="button" tabindex="0" title="Main menu"><span class="ball">⚽</span>PIXEL <span>PREMIER</span></div>
 <nav id="nav"><button data-t="home"><b>M</b>Menu</button><button data-t="squad"><b>1</b>Squad</button><button data-t="roulette"><b>2</b>Roulette</button><button data-t="season"><b>3</b>Season</button><button data-t="cards"><b>4</b>Cards</button><button data-t="draft"><b>5</b>Draft</button></nav>
@@ -1255,7 +1267,7 @@ const pois=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);ret
 const POS='GK CB LB RB LWB RWB CDM CM CAM LM RM LW RW ST CF'.split(' ');
 const PG={GK:'GK',CB:'DF',LB:'DF',RB:'DF',LWB:'DF',RWB:'DF',CDM:'MF',CM:'MF',CAM:'MF',LM:'MF',RM:'MF',LW:'FW',RW:'FW',ST:'FW',CF:'FW'};
 const MAPP={SW:'CB',DF:'CB',MF:'CM',FW:'ST'};
-const AL={ST:['ST','CF'],CF:['ST','CF'],LB:['LB','LWB'],LWB:['LWB','LB'],RB:['RB','RWB'],RWB:['RWB','RB']};
+const AL={ST:['ST','CF'],CF:['ST','CF'],LB:['LB','LWB'],LWB:['LWB','LB'],RB:['RB','RWB'],RWB:['RWB','RB'],LW:['LW','LM'],LM:['LM','LW'],RW:['RW','RM'],RM:['RM','RW']};
 const elig=(p,s)=>(AL[s]||[s]).some(x=>p.pos.includes(x));
 const SUB_GROUPS=[
  ['DRI','dri',[['bc','Ball Control',.40],['bal','Balance',.20],['car','Carrying',.40]]],
@@ -1280,13 +1292,13 @@ W.RB=W.LB;W.RWB=W.LWB;W.RM=W.LM;W.RW=W.LW;
 const ovr=(p,s)=>s=='GK'?p.gk:Object.entries(W[s]).reduce((a,[k,w])=>a+p[k]*w,0);
 /* formations: rows listed from goalkeeper up to the attack */
 const FORMS={
- '4-4-2':[['GK'],['LB','CB','CB','RB'],['LW','CM','CM','RW'],['ST','ST']],
+ '4-4-2':[['GK'],['LB','CB','CB','RB'],['LM','CM','CM','RM'],['ST','ST']],
  '4-3-3':[['GK'],['LB','CB','CB','RB'],['CM','CDM','CM'],['LW','ST','RW']],
- '4-2-3-1':[['GK'],['LB','CB','CB','RB'],['CDM','CDM'],['LW','CAM','RW'],['ST']],
+ '4-2-3-1':[['GK'],['LB','CB','CB','RB'],['CDM','CDM'],['LM','CAM','RM'],['ST']],
  '4-2-2-2':[['GK'],['LB','CB','CB','RB'],['CDM','CDM'],['CAM','CAM'],['ST','ST']],
  '4-1-2-1-2':[['GK'],['LB','CB','CB','RB'],['CDM'],['CM','CM'],['CAM'],['ST','ST']],
  '4-3-2-1':[['GK'],['LB','CB','CB','RB'],['CM','CDM','CM'],['CAM','CAM'],['ST']],
- '4-4-1-1':[['GK'],['LB','CB','CB','RB'],['LW','CM','CM','RW'],['CF'],['ST']],
+ '4-4-1-1':[['GK'],['LB','CB','CB','RB'],['LM','CM','CM','RM'],['CF'],['ST']],
  '3-4-3':[['GK'],['CB','CB','CB'],['LWB','CM','CM','RWB'],['LW','ST','RW']],
  '3-4-2-1':[['GK'],['CB','CB','CB'],['LWB','CM','CM','RWB'],['CAM','CAM'],['ST']],
  '3-4-1-2':[['GK'],['CB','CB','CB'],['LWB','CM','CM','RWB'],['CAM'],['ST','ST']],
@@ -2690,15 +2702,18 @@ function rHome(){
  const vp=dots.map((d,k)=>`<i class="g-${PG[d.p]}" style="left:${d.x}%;top:${d.y}%;--k:${k}">${d.p}</i>`).join('');
  const tr=['gold','diamond','silver','bronze','gold','silver','diamond','bronze'],nm=[88,94,76,68,91,79,96,71];
  const vr=Array.from({length:16},(_,k)=>`<b class="${tr[k%8]}">${nm[k%8]}</b>`).join('');
- const drProg=(DR.phase==='setup'||DR.phase==='preview')?0:DR.phase==='draft'?DR.pickIdx:DR.order.length;
- const drTotal=DR.order.length||1;
- const drLabel=DR.phase==='setup'?'NEW BRACKET':DR.phase==='preview'?'TEAM PREVIEW':DR.phase==='draft'?`${DR.pickIdx}/${drTotal} PICKS`:DR.phase==='lineup'?'SET LINEUPS':DR.tournDone?'COMPLETE':'BRACKET LIVE';
+ const SN=DR.type==='snake'?DR:DR.stash.snake||{phase:'setup',order:[],pickIdx:0},AU=DR.type==='auction'?DR:DR.stash.auction||{phase:'setup',order:[],pickIdx:0};
+ const auTot=AU.order.length||1,auProg=AU.phase==='draft'?AU.pickIdx:AU.phase==='lineup'||AU.phase==='tourn'?auTot:0;
+ const drProg=(SN.phase==='setup'||SN.phase==='preview')?0:SN.phase==='draft'?SN.pickIdx:SN.order.length;
+ const drTotal=SN.order.length||1;
+ const drLabel=SN.phase==='setup'?'NEW BRACKET':SN.phase==='preview'?'TEAM PREVIEW':SN.phase==='draft'?`${SN.pickIdx}/${drTotal} PICKS`:SN.phase==='lineup'?'SET LINEUPS':SN.tournDone?'COMPLETE':'BRACKET LIVE';
  const vsnake=`<div class="vsnake"><div class="vsnake-row"><b class="u">P1</b><span>→</span><b>AI</b><span>→</span><b>AI</b><span>→</span><b class="u">P2</b></div><div class="vsnake-row"><b class="u">P1</b><span>←</span><b>AI</b><span>←</span><b>AI</b><span>←</span><b class="u">P2</b></div><div class="vsnake-cap">18 ROUNDS · 4 / 8 / 16 KNOCKOUT</div></div>`;
  const mode=(cls,tag,title,viz,items,ctl,lux,done,total,go,reset,customLbl)=>`<div class="mode ${cls}" data-go="${go}" role="button" tabindex="0" aria-label="${title}"><div class="tag">${tag}</div><h3>${title}</h3><div class="viz">${viz}</div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul><div class="mm"><span>CONTROL</span>${pips(ctl)}<span>LUCK</span>${pips(lux)}</div><div class="mfoot"><div class="mprog"><small>${customLbl||(done?`${done}/${total} ${go==='squad'?'PICKED':'DRAFTED'}`:'NEW GAME')}</small><i><b style="width:${done/total*100}%"></b></i></div>${done?`<button class="swb" data-reset="${reset}">Reset</button>`:''}<button class="cta ${done?'':'y'}">${done?'CONTINUE':'PLAY'} ▶</button></div></div>`;
  $('#hmodes').innerHTML=
   mode('mc-c','MODE 1','BUILD YOUR XI',`<div class="vpitch">${vp}</div>`,['Hand-pick any player for every position','Choose your formation and play style','Full control, no luck needed'],5,0,cs,11,'squad','custom')+
   mode('mc-r','MODE 2','ROULETTE DRAFT',`<div class="vreel">${vr}</div><div class="vframe"></div>`,['Spin for 3 managers and pick one','Your manager locks formation and style','Spin to draft all 11 players','Out-of-position picks allowed'],2,5,rf,12,'roulette','roulette')+
-  mode('mc-d','MODE 3','SNAKE DRAFT',vsnake,['4, 8, or 16-team knockout bracket','Set any number of user teams + AI managers','18-round serpentine draft with full card stats','AI managers draft to fit their preset style'],4,2,drProg,drTotal,'draft','draft',drLabel);
+  mode('mc-d','MODE 3','SNAKE DRAFT',vsnake,['4, 8, or 16-team knockout bracket','Set any number of user teams + AI managers','18-round serpentine draft with full card stats','AI managers draft to fit their preset style'],4,2,drProg,drTotal,'draft','draft',drLabel)+
+  mode('mc-d','MODE 4','AUCTION DRAFT','<div class="vsnake"><div class="au-price">£120M</div><div class="vsnake-cap">BID · SIGN · KNOCKOUT</div></div>',['Set a budget for every team','Everyone nominates each round','Secret bids, revealed together','4, 8, or 16-team knockout bracket'],5,1,auProg,auTot,'auction','auction',AU.phase==='setup'?'NEW AUCTION':AU.phase==='draft'?`${AU.pickIdx}/${auTot} SOLD`:'IN PROGRESS');
  let c='';
  if(TEAMS.length){const rows=table(),pos=rows.findIndex(r=>r.i==0),NR=ROUNDS.length,dn=R>=NR;
   c=`<div class="cont"><div class="ci">${dn?'🏆':'⚽'}</div><div class="ct"><small>${dn?'SEASON COMPLETE':'SEASON IN PROGRESS'}</small><b>${esc(ME.name)} · ${pos+1}${ordSuf(pos)} · ${rows[pos].Pts} PTS</b><em>Matchday ${Math.min(R,NR)}/${NR}</em></div><button class="y" data-go="season">${dn?'VIEW RESULTS':'CONTINUE SEASON'} ▶</button></div>`}
@@ -2707,8 +2722,8 @@ function rHome(){
 }
 $('#home').addEventListener('click',e=>{
  const rs=e.target.closest('[data-reset]');
- if(rs){e.stopPropagation();if(rs.dataset.reset==='roulette')resetRouletteState(true);else if(rs.dataset.reset==='draft')drReset(false);else{SQUADS.custom.xi.fill(null);SEL=null}rHome();return}
- const g=e.target.closest('[data-go]');if(g&&P.length>=11)show(g.dataset.go);
+ if(rs){e.stopPropagation();if(rs.dataset.reset==='roulette')resetRouletteState(true);else if(rs.dataset.reset==='draft'){drSwitch('snake');drReset(false)}else if(rs.dataset.reset==='auction'){drSwitch('auction');drReset(false)}else{SQUADS.custom.xi.fill(null);SEL=null}rHome();return}
+ const g=e.target.closest('[data-go]');if(g&&P.length>=11){let to=g.dataset.go;if(to==='draft')drSwitch('snake');if(to==='auction'){drSwitch('auction');to='draft'}show(to)}
 });
 $('#home').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('mode')||e.target.classList.contains('vault-card'))){e.preventDefault();e.target.click()}});
 $('#logo').onclick=()=>{if(P.length>=11)show('home')};
@@ -2994,9 +3009,10 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- snake draft tournament mode ---------- */
-const DR_SQUAD_SIZE=18,DR_POOL_STEP=48;
+const DR_SQUAD_SIZE=18,drSize=()=>DR.type==='auction'?DR.squadSize:DR_SQUAD_SIZE,DR_POOL_STEP=48;
 const DR_USER_COLORS=['#3ddc84','#ffc83d','#6cc8ff','#ff5d73','#ff9f43','#c084fc','#2dd4bf','#f472b6','#a3e635','#38bdf8','#fb7185','#fbbf24','#818cf8','#34d399','#e879f9','#f87171'];
 const DR={
+ type:'snake',stash:{},budget:1000,squadSize:14,ar:null,
  phase:'setup',totalTeams:8,userCount:1,poolFilter:'',shuffleOrder:true,
  userNames:Array.from({length:16},(_,i)=>'Team '+(i+1)),
  teams:[],baseOrder:[],pool:[],taken:new Set(),order:[],pickIdx:0,log:[],aiBase:{},
@@ -3093,7 +3109,7 @@ function drGkCount(t){return t.squad.filter(x=>PG[x.draftedAs]==='GK').length}
 function drAvailGkCount(){return DR.pool.filter(p=>!DR.taken.has(p.i)&&p.pos.includes('GK')).length}
 function drOtherNeedGK(teamIdx){return DR.teams.reduce((sum,tm)=>tm.idx===teamIdx?sum:sum+Math.max(0,2-drGkCount(tm)),0)}
 function drMustPickGK(t){
- const rem=DR_SQUAD_SIZE-t.squad.length,need=Math.max(0,2-drGkCount(t));
+ const rem=drSize()-t.squad.length,need=Math.max(0,2-drGkCount(t));
  return need>=rem&&drAvailGkCount()>0;
 }
 function drPickBlockReason(p,t){
@@ -3104,7 +3120,7 @@ function drPickBlockReason(p,t){
 }
 
 function drPreviewTeams(){
- const pool=drEligiblePool(),need=DR.totalTeams*DR_SQUAD_SIZE,gkNeed=DR.totalTeams*2;
+ const pool=drEligiblePool(),need=DR.totalTeams*drSize(),gkNeed=DR.totalTeams*2;
  if(pool.length<need||pool.filter(p=>p.pos.includes('GK')).length<gkNeed)return;
  drStopTimers();
  DR.pool=pool;DR.taken=new Set();DR.log=[];DR.rounds=[];DR.stats={};DR.live=null;DR.champion=null;DR.tournDone=false;
@@ -3162,7 +3178,7 @@ function drShufflePreviewOrder(){
 }
 
 function drLaunchDraft(){
- const pool=drEligiblePool(),need=DR.totalTeams*DR_SQUAD_SIZE,gkNeed=DR.totalTeams*2;
+ const pool=drEligiblePool(),need=DR.totalTeams*drSize(),gkNeed=DR.totalTeams*2;
  if(pool.length<need||pool.filter(p=>p.pos.includes('GK')).length<gkNeed)return;
  drStopTimers();
  DR.pool=pool;DR.taken=new Set();DR.log=[];DR.rounds=[];DR.stats={};DR.live=null;DR.champion=null;DR.tournDone=false;
@@ -3172,7 +3188,7 @@ function drLaunchDraft(){
   t.benchNeeds=t.isAI?['DF','DF','MF','MF','FW','FW']:[];
  });
  const order=[];
- for(let rd=0;rd<DR_SQUAD_SIZE;rd++){
+ for(let rd=0;rd<drSize();rd++){
   const seq=DR.baseOrder.slice();
   if(rd%2===1)seq.reverse();
   order.push(...seq);
@@ -3180,10 +3196,11 @@ function drLaunchDraft(){
  DR.order=order;DR.pickIdx=0;DR.inspectTeam=order[0];
  DR.flt={q:'',grp:'',pos:'',st:'',club:'',sort:'ovr',dir:'desc',limit:DR_POOL_STEP};
  drBuildAIBase();
+ if(DR.type==='auction')auStart();
  DR.phase='draft';
  sfx('whistle');
  rDraft();
- drScheduleAI();
+ if(DR.type==='snake')drScheduleAI();
 }
 
 function drCurTeam(){return DR.order.length&&DR.pickIdx<DR.order.length?DR.teams[DR.order[DR.pickIdx]]:null}
@@ -3315,7 +3332,7 @@ function drSimRestOfDraft(){
   if(t.isAI){drAIPickOne();continue}
   const avail=DR.pool.filter(p=>!DR.taken.has(p.i));
   if(!avail.length)break;
-  const remPicks=DR_SQUAD_SIZE-t.squad.length,gkCnt=drGkCount(t),needGK=Math.max(0,2-gkCnt);
+  const remPicks=drSize()-t.squad.length,gkCnt=drGkCount(t),needGK=Math.max(0,2-gkCnt);
   let src=avail;
   if(needGK>=remPicks&&avail.some(p=>p.pos.includes('GK'))){
    src=avail.filter(p=>p.pos.includes('GK'));
@@ -3796,7 +3813,7 @@ function rDraft(){
  $('#dr-tourn').hidden=DR.phase!=='tourn';
  if(DR.phase==='setup')rDrSetup();
  else if(DR.phase==='preview')rDrPreview();
- else if(DR.phase==='draft')rDrBoard();
+ else if(DR.phase==='draft'){if(DR.type==='auction')rAuction();else rDrBoard()}
  else if(DR.phase==='lineup')rDrLineup();
  else rDrTourn();
 }
@@ -3815,14 +3832,14 @@ function rDrPreview(){
   const t=DR.teams[ti],r2=N-pos;
   if(!t.isAI){
    return`<div class="dr-prev-card is-user" style="--mc:${t.color}">
-    <div class="dr-prev-top"><span>R1 #${pos+1} · R2 #${r2}</span><b class="u">USER P${t.idx+1}</b></div>
+    <div class="dr-prev-top"><span>${DR.type==='auction'?`Nominates #${pos+1}`:`R1 #${pos+1} · R2 #${r2}`}</span><b class="u">USER P${t.idx+1}</b></div>
     <div class="dr-prev-hd">${crest(t,46)}<div class="dr-prev-title"><b>${esc(t.name)}</b><small>Custom Manager · Formation &amp; style set after draft</small></div></div>
-    <div class="dr-prev-userbody">Draft 18 players across the serpentine draft, then pick your formation, play style, and starting XI before kickoff.</div>
+    <div class="dr-prev-userbody">${DR.type==='auction'?'Win your squad at auction':'Draft 18 players across the serpentine draft'}, then pick your formation, play style, and starting XI before kickoff.</div>
    </div>`;
   }
   const m=MGR_BY_ID[t.manager],sty=STY[t.style];
   return`<div class="dr-prev-card" style="--mc:${m.accent}">
-   <div class="dr-prev-top"><span>R1 #${pos+1} · R2 #${r2}</span><b>AI · ${sty.code}</b></div>
+   <div class="dr-prev-top"><span>${DR.type==='auction'?`Nominates #${pos+1}`:`R1 #${pos+1} · R2 #${r2}`}</span><b>AI · ${sty.code}</b></div>
    <div class="dr-prev-hd">${mgrPhoto(m,'mpix')}<div class="dr-prev-title"><b>${esc(t.name)}</b><small>${esc(m.name)} · ${m.club} (${m.era})</small></div></div>
    <div class="dr-prev-ai">
     ${drMiniPitch(m.form)}
@@ -3854,10 +3871,11 @@ function rDrPreview(){
 }
 
 function rDrSetup(){
- const pool=drEligiblePool(),need=DR.totalTeams*DR_SQUAD_SIZE,gkAvail=pool.filter(p=>p.pos.includes('GK')).length,gkNeed=DR.totalTeams*2,aiCnt=DR.totalTeams-DR.userCount,ok=pool.length>=need&&gkAvail>=gkNeed;
+ const pool=drEligiblePool(),need=DR.totalTeams*drSize(),gkAvail=pool.filter(p=>p.pos.includes('GK')).length,gkNeed=DR.totalTeams*2,aiCnt=DR.totalTeams-DR.userCount,ok=pool.length>=need&&gkAvail>=gkNeed;
  const nameInputs=DR.userCount>0?`<div class="dr-names">${Array.from({length:DR.userCount},(_,i)=>`<div class="dr-namebox"><i style="background:${DR_USER_COLORS[i%DR_USER_COLORS.length]}"></i><small>P${i+1}</small><input data-drname="${i}" maxlength="18" value="${esc(DR.userNames[i]||('Team '+(i+1)))}" aria-label="User team ${i+1} name"></div>`).join('')}</div>`:`<p style="color:var(--m);margin:8px 0 0">All ${DR.totalTeams} teams will be controlled by random preset managers in an AI battle royale!</p>`;
  $('#dr-setup').innerHTML=`<div class="card">
-  <h2>Snake Draft Setup</h2>
+  <h2>${DR.type==='auction'?'Auction':'Snake'} Draft Setup</h2>
+  ${DR.type==='auction'?`<div class="dr-setup-grid"><div><label class="dr-lbl" for="au-budget">Budget per team</label><select id="au-budget" style="width:100%">${[500,1000,1500].map(v=>`<option value="${v}"${DR.budget===v?' selected':''}>£${v}M</option>`).join('')}</select></div><div><label class="dr-lbl" for="au-size">Squad size</label><select id="au-size" style="width:100%">${[11,14,18].map(v=>`<option value="${v}"${DR.squadSize===v?' selected':''}>${v} players</option>`).join('')}</select></div></div>`:''}
   <div class="dr-setup-grid">
    <div>
     <label class="dr-lbl">1. Total Teams in Bracket</label>
@@ -3884,11 +3902,11 @@ function rDrSetup(){
     </select>
    </div>
    <div style="display:flex;align-items:flex-end;gap:10px;padding-bottom:6px">
-    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--t)"><input type="checkbox" id="dr-shuf"${DR.shuffleOrder?' checked':''}> Randomize serpentine draft order</label>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--t)"><input type="checkbox" id="dr-shuf"${DR.shuffleOrder?' checked':''}> Randomize draft order</label>
    </div>
   </div>
-  <div class="dr-info">Serpentine Draft: Round 1 picks 1 → ${DR.totalTeams}, Round 2 reverses ${DR.totalTeams} → 1, continuing for 18 rounds (${need} total unique players). Every team must draft 2 goalkeepers; AI managers save their backup GK for round 18.</div>
-  ${ok?'':pool.length<need?`<div class="dr-warn">Need ${need} players for ${DR.totalTeams} teams × 18, but this pool only has ${pool.length}. Choose Current + Former or fewer teams.</div>`:`<div class="dr-warn">Need ${gkNeed} goalkeepers for ${DR.totalTeams} teams × 2, but this pool only has ${gkAvail}. Choose Current + Former or fewer teams.</div>`}
+  ${DR.type==='auction'?`<div class="dr-info">Each round every manager nominates a player, then all teams bid in secret and the bids are revealed together. Each squad needs 2 goalkeepers.</div>`:`<div class="dr-info">Serpentine Draft: Round 1 picks 1 → ${DR.totalTeams}, Round 2 reverses ${DR.totalTeams} → 1, continuing for 18 rounds (${need} total unique players). Every team must draft 2 goalkeepers; AI managers save their backup GK for round 18.</div>`}
+  ${ok?'':pool.length<need?`<div class="dr-warn">Need ${need} players for ${DR.totalTeams} teams × ${drSize()}, but this pool only has ${pool.length}. Choose Current + Former or fewer teams.</div>`:`<div class="dr-warn">Need ${gkNeed} goalkeepers for ${DR.totalTeams} teams × 2, but this pool only has ${gkAvail}. Choose Current + Former or fewer teams.</div>`}
   <h2 style="margin-top:16px">User Team Names (${DR.userCount})</h2>
   ${nameInputs}
   <div class="tools" style="margin-top:18px">
@@ -3936,7 +3954,7 @@ function rDrBoard(){
   <div class="dr-clock-l">
    ${mgr?mgrPhoto(mgr,'mpix'):crest(t,42)}
    <div>
-    <small>ROUND ${rd}/${DR_SQUAD_SIZE} · PICK ${posInRd}/${N} (${DR.pickIdx+1}/${DR.order.length}) · ${t.isAI?'AI MANAGER':'YOUR TURN'}</small>
+    <small>ROUND ${rd}/${drSize()} · PICK ${posInRd}/${N} (${DR.pickIdx+1}/${DR.order.length}) · ${t.isAI?'AI MANAGER':'YOUR TURN'}</small>
     <b>${esc(t.name)}${mgr?` (${esc(mgr.short)})`:''}</b>
     <em>${t.isAI?`${t.form} · ${sty.name} — prioritizes ${sty.keys[0]}`:`Draft #${t.squad.length+1}/18 · GKs: ${drGkCount(t)}/2 · Click a card for full stats or press DRAFT`}</em>
    </div>
@@ -3956,7 +3974,7 @@ function rDrBoard(){
   const p=P[x.pid];
   return`<div class="dr-sqrow"><small class="g-${PG[x.draftedAs]}">${x.draftedAs}</small><b title="${esc(p.n)}">${esc(p.n)}</b><em>${Math.round(ovr(p,x.draftedAs))}</em></div>`;
  }).join('');
- const emptyRows=Array.from({length:Math.max(0,DR_SQUAD_SIZE-insp.squad.length)},(_,k)=>`<div class="dr-sqrow empty"><small>--</small><b>Slot #${insp.squad.length+k+1}</b><em>--</em></div>`).join('');
+ const emptyRows=Array.from({length:Math.max(0,drSize()-insp.squad.length)},(_,k)=>`<div class="dr-sqrow empty"><small>--</small><b>Slot #${insp.squad.length+k+1}</b><em>--</em></div>`).join('');
  const logHtml=DR.log.slice(0,25).map(e=>`<div><b>R${e.rd}#${e.pick}</b> ${esc(DR.teams[e.teamIdx].name)} → <em>${esc(P[e.pid].ln)}</em> (${e.slot}${e.natural?'':' OOP'})</div>`).join('');
 
  const{list,posFor}=drPoolMatches();
@@ -3968,7 +3986,7 @@ function rDrBoard(){
  const hl=subSort?subSort.hl:({spd:'SP',dri:'DR',sho:'SH',pas:'PA',def:'DE',gk:'GK'}[F.sort]||'');
  const shown=list.slice(0,F.limit),canPick=drIsUserTurn();
  const mustGK=canPick&&drMustPickGK(t);
- const gkWarnHtml=mustGK?`<div class="dr-gk-warn"><span>MUST PICK GK — Draft ${Math.max(0,2-drGkCount(t))} more GK (${DR_SQUAD_SIZE-t.squad.length} pick${DR_SQUAD_SIZE-t.squad.length===1?'':'s'} left).</span>${F.pos==='GK'?'':'<button id="dr-show-gks" class="swb">Show GKs</button>'}</div>`:'';
+ const gkWarnHtml=mustGK?`<div class="dr-gk-warn"><span>MUST PICK GK — Draft ${Math.max(0,2-drGkCount(t))} more GK (${drSize()-t.squad.length} pick${drSize()-t.squad.length===1?'':'s'} left).</span>${F.pos==='GK'?'':'<button id="dr-show-gks" class="swb">Show GKs</button>'}</div>`:'';
  const cardsHtml=shown.length?shown.map((p,i)=>{
   const s=posFor(p),c=card(p,s,false,i,hl,false);
   const block=canPick?drPickBlockReason(p,t):'AI TURN';
@@ -4068,7 +4086,7 @@ function rDrLineup(){
   return`<button class="dr-bcard${DR.selBench===pid?' on':''}" data-drbench="${pid}"><small>${p.pos.join('/')}</small>${ph(p)}<b>${esc(p.ln)}</b><i>${Math.round(ovr(p,s))}</i></button>`;
  }).join('');
  $('#dr-lineup').innerHTML=`<div class="card">
-  <div class="cv-head-top"><h2>${inTourn?'Edit Lineups (Bracket Active)':'Set Starting XI (11 + 7 Bench)'}</h2><div class="tools" style="margin:0"><button id="dr-begin-tourn" class="y" style="font:400 10px 'Press Start 2P',monospace;padding:12px 16px">${inTourn?'SAVE &amp; BACK TO BRACKET ▶':'START TOURNAMENT ▶'}</button></div></div>
+  <div class="cv-head-top"><h2>${inTourn?'Edit Lineups (Bracket Active)':'Set Starting XI (11 + ${t.squad.length-11} Bench)'}</h2><div class="tools" style="margin:0"><button id="dr-begin-tourn" class="y" style="font:400 10px 'Press Start 2P',monospace;padding:12px 16px">${inTourn?'SAVE &amp; BACK TO BRACKET ▶':'START TOURNAMENT ▶'}</button></div></div>
   <div class="dr-tabs">${tabs}</div>
   ${isElim?'<div class="dr-warn" style="margin:0 0 10px">This team has been eliminated from the bracket.</div>':''}
   <div class="cols">
@@ -4184,7 +4202,7 @@ function rDrPlayerModal(){
  const block=canTurn?drPickBlockReason(p,curT):(DR.taken.has(p.i)?'TAKEN':'AI TURN');
  $('#mtitle').textContent=p.n;
  $('#mbody').innerHTML=`<div class="pdet">
-  <div class="pdet-card">${card(p,s,false,0,'',false)}<button class="y" data-drdraft-modal="${p.i}" style="width:100%;margin-top:10px;font:400 8px 'Press Start 2P',monospace;padding:12px"${block?' disabled':''}>${block||'DRAFT PLAYER'}</button></div>
+  <div class="pdet-card">${card(p,s,false,0,'',false)}${DR.type==='auction'?'':`<button class="y" data-drdraft-modal="${p.i}" style="width:100%;margin-top:10px;font:400 8px 'Press Start 2P',monospace;padding:12px"${block?' disabled':''}>${block||'DRAFT PLAYER'}</button>`}</div>
   <div class="pdet-info">
    <div class="pdet-club">${crest({name:p.cl,color:col(p.cl)},28)}<div><strong>${esc(p.cl)}</strong><small>${isCur?'CURRENT SQUAD':`FORMER${p.se?' · '+esc(p.se):''}`}</small></div><span class="pdet-tier t-${t}">${t==='diamond'?'LEGEND':t.toUpperCase()}</span></div>
    <div class="pdet-sec"><h3>ATTRIBUTES</h3><div class="pdet-stats">${stList.map(([k,v])=>`<span>${k}</span><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${barCol(v)}"></b></i><em>${v}</em>`).join('')}</div></div>
@@ -4492,6 +4510,190 @@ $('#draft').addEventListener('change',e=>{
  if(el.id==='dr-autom'){DR.autoMatch=el.checked;if(DR.autoMatch&&(!DR.live||DR.live.done)&&!DR.tournDone)drPlayMatch();return}
 });
 
+/* ---------- auction draft ---------- */
+const auMoney=n=>'£'+n+'M',auBest=p=>Math.max(...p.pos.map(x=>ovr(p,x)));
+const auTeams=()=>DR.teams,auFull=t=>t.squad.length>=drSize();
+const auMaxBid=t=>t.budget-(drSize()-t.squad.length-1);
+function drSwitch(type){
+ if(DR.type===type)return;
+ drStopTimers();
+ const{stash,...cur}=DR;stash[DR.type]=cur;
+ if(stash[type])Object.assign(DR,stash[type]);else{DR.type=type;drReset(false)}
+}
+function auEligible(t,p){
+ if(auFull(t)||DR.taken.has(p.i))return false;
+ const gk=p.pos.includes('GK');
+ if(drMustPickGK(t)&&!gk)return false;
+ return!(gk&&drGkCount(t)>=2&&drAvailGkCount()-1<drOtherNeedGK(t.idx));
+}
+/* market value: all the money in the room, shared out by rating */
+function auStart(){
+ const n=DR.totalTeams*drSize(),top=DR.pool.map(auBest).sort((a,b)=>b-a),floor=top[n-1];
+ const w=o=>Math.pow(Math.max(0,o-floor)+1,1.5),sum=top.slice(0,n).reduce((a,o)=>a+w(o),0);
+ DR.val=new Map(DR.pool.map(p=>[p.i,Math.max(1,Math.round((DR.budget-drSize())*DR.totalTeams*w(auBest(p))/sum))]));
+ DR.teams.forEach(t=>t.budget=DR.budget);
+ DR.order=Array(n).fill(0);DR.ar=null;DR.auQ='';DR.auPos='';auNewRound();
+}
+/* the starting spot this player would fill, or null if they'd only be cover */
+function auNeed(t,p){
+ const open=SL(t.form).slice();
+ t.squad.forEach(x=>{const i=open.findIndex(s=>elig(P[x.pid],s));if(i>=0)open.splice(i,1)});
+ return open.find(s=>elig(p,s))||null;
+}
+function auLimit(t,p){
+ const need=auNeed(t,p),slots=drSize()-t.squad.length;
+ const rich=Math.max(.6,Math.min(2,(t.budget/slots)/(DR.budget/drSize())));
+ let v=DR.val.get(p.i)*(.8+Math.random()*.45)*(need?1.15:.6)*rich;
+ if(t.isAI){const sp=need||p.pos[0];v*=1+Math.max(-.2,Math.min(.25,drStyleBonus(p,sp,t.style,SL(t.form).some(x=>['LW','RW','LM','RM'].includes(x)))*.04))}
+ return Math.max(1,Math.min(auMaxBid(t),Math.round(v)));
+}
+const auGone=p=>DR.ar.lots.some(l=>l.pid===p.i);
+function auAIChoice(t){
+ const l=DR.pool.filter(p=>!auGone(p)&&auEligible(t,p)).map(p=>[p,DR.val.get(p.i)*(auNeed(t,p)?1.4:1)]).sort((a,b)=>b[1]-a[1]);
+ return l.length?pick(l.slice(0,6))[0]:null;
+}
+/* each round: everyone nominates (snake order), then sealed bids, then one reveal */
+function auNewRound(manual){
+ const n=DR.ar?DR.ar.n+1:1,order=DR.baseOrder.slice();
+ if(n%2===0)order.reverse();
+ DR.ar={n,queue:order.filter(i=>!auFull(DR.teams[i])),lots:[],stage:'nom',bids:{},cap:{},users:[],u:0,shown:false,draft:{}};
+ if(!manual)auStep();
+}
+function auNom(p){const i=DR.ar.queue.shift();if(p)DR.ar.lots.push({pid:p.i,by:i})}
+function auStep(){
+ const A=DR.ar;
+ while(A.queue.length&&DR.teams[A.queue[0]].isAI)auNom(auAIChoice(DR.teams[A.queue[0]]));
+ if(A.queue.length)return;
+ A.users=DR.teams.filter(t=>!t.isAI&&!auFull(t)).map(t=>t.idx);
+ if(A.users.length)A.stage='bid';else auReveal();
+}
+function auReveal(sim){
+ const A=DR.ar;
+ DR.teams.filter(t=>(sim||t.isAI)&&!auFull(t)).forEach(t=>{
+  const b=A.bids[t.idx]={};A.cap[t.idx]=2;
+  A.lots.forEach(l=>{const p=P[l.pid];if(auEligible(t,p))b[p.i]=Math.max(1,Math.round(auLimit(t,p)*(.8+Math.random()*.2)))});
+ });
+ const all=[],won={},sold={};
+ A.lots.forEach(l=>DR.teams.forEach(t=>{const v=A.bids[t.idx]?.[l.pid];if(v)all.push({pid:l.pid,t,v,tie:t.budget+Math.random()})}));
+ all.sort((a,b)=>b.v-a.v||b.tie-a.tie);
+ all.forEach(x=>{
+  const t=x.t,p=P[x.pid];
+  if(sold[x.pid])return;
+  if((won[t.idx]||0)>=(A.cap[t.idx]||99))x.why='win limit';
+  else if(!auEligible(t,p))x.why=auFull(t)?'squad full':'GK rule';
+  else if(x.v>auMaxBid(t))x.why="can't afford";
+  else{
+   const slot=p.pos.includes('GK')&&drGkCount(t)<2?'GK':auNeed(t,p)||p.pos[0];
+   t.budget-=x.v;t.squad.push({pid:p.i,draftedAs:slot,natural:true});DR.taken.add(p.i);
+   sold[p.i]=x;x.win=true;won[t.idx]=(won[t.idx]||0)+1;
+   DR.log.unshift({teamIdx:t.idx,pid:p.i,price:x.v});DR.pickIdx++;
+  }
+ });
+ A.all=all;A.stage='reveal';
+}
+function auSimRest(){
+ for(let g=0;g<999;g++){
+  if(DR.ar.stage==='reveal'){if(DR.teams.every(auFull))break;auNewRound(true)}
+  while(DR.ar.queue.length)auNom(auAIChoice(DR.teams[DR.ar.queue[0]]));
+  auReveal(true);
+ }
+ drFinishDraft();rDraft();
+}
+const AU_SORT={ovr:'Overall',spd:'Speed',dri:'Dribbling',sho:'Shooting',pas:'Passing',def:'Defending',gk:'Goalkeeping',cheap:'Cheapest'};
+let AU_SHOWN=[];
+const auGaps=t=>{const open=SL(t.form).slice();t.squad.forEach(x=>{const i=open.findIndex(s=>elig(P[x.pid],s));if(i>=0)open.splice(i,1)});return open};
+const auName=i=>`<b style="color:${DR.teams[i].color}">${esc(DR.teams[i].name)}</b>`;
+const auTile=(p,i,body,cls='',style='')=>`<div class="au-tile ${cls}" style="${style}">${card(p,p.pos[0],false,i,{spd:'SP',dri:'DR',sho:'SH',pas:'PA',def:'DE',gk:'GK'}[DR.auSort],false)}${body}</div>`;
+function auList(t){
+ const q=nk(DR.auQ),k=DR.auSort||'ovr';
+ const list=DR.pool.filter(p=>!auGone(p)&&auEligible(t,p)&&nk(p.n).includes(q)&&(!DR.auPos||p.pos.some(x=>PG[x]===DR.auPos)))
+  .sort((a,b)=>k==='cheap'?DR.val.get(a.i)-DR.val.get(b.i):k==='ovr'?auBest(b)-auBest(a):b[k]-a[k]).slice(0,24);
+ AU_SHOWN=list;
+ return list.map((p,i)=>{const need=auNeed(t,p);return auTile(p,i,`<div class="au-tag">Value ${auMoney(DR.val.get(p.i))}${need?`<em>Fills ${need}</em>`:''}</div><button class="y" data-aun="${p.i}">Nominate</button>`)}).join('')||'<p>No players match.</p>';
+}
+const auHud=t=>{const g=auGaps(t);return`<div class="au-hud" style="--tc:${t.color}"><div><small>Manager</small>${auName(t.idx)}</div><div><small>Budget</small><b>${auMoney(t.budget)}</b></div><div><small>Spots open</small><b>${drSize()-t.squad.length}</b></div><div><small>Max single bid</small><b>${auMoney(auMaxBid(t))}</b></div><div class="au-gaps"><small>Starters needed</small>${g.length?g.map(x=>`<i>${x}</i>`).join(''):'<b>XI complete</b>'}</div></div>`};
+function auBar(){
+ const el=$('#au-total');if(!el)return;
+ const t=DR.teams[DR.ar.users[DR.ar.u]],v=[...document.querySelectorAll('#au [data-bid]')].map(i=>Math.max(0,+i.value||0)),sum=v.reduce((a,b)=>a+b,0);
+ el.innerHTML=`${v.filter(x=>x).length} bids · ${auMoney(sum)} of ${auMoney(t.budget)}${sum>t.budget?' <em>Lowest bids may be cancelled</em>':''}`;
+}
+function rAuction(){
+ if(DR.phase!=='draft'||!DR.ar)return;
+ const A=DR.ar;let main;
+ const grid=(html,id='')=>`<div class="dr-cgrid${id?'':' au-open'}"${id?` id="${id}"`:''}>${html}</div>`;
+ const opt=(o,cur)=>Object.entries(o).map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${l}</option>`).join('');
+ if(A.stage==='nom'){
+  const t=DR.teams[A.queue[0]];
+  const track=[...A.lots.map(l=>`<span class="done">${auName(l.by)}<small>${esc(P[l.pid].ln)}</small></span>`),...A.queue.map((i,k)=>`<span class="${k?'':'now'}">${auName(i)}<small>${k?'Waiting':'Choosing'}</small></span>`)].join('');
+  main=`<div class="au-track">${track}</div>${auHud(t)}<div class="tools"><input id="au-q" placeholder="Search name" value="${esc(DR.auQ)}"><select id="au-pos" aria-label="Position group">${opt({'':'All positions',GK:'GK',DF:'DF',MF:'MF',FW:'FW'},DR.auPos)}</select><select id="au-sort" aria-label="Sort by">${opt(AU_SORT,DR.auSort||'ovr')}</select></div>${grid(auList(t),'au-list')}`;
+ }else if(A.stage==='bid'){
+  const t=DR.teams[A.users[A.u]];
+  if(A.users.length>1&&!A.shown)main=`<div class="au-pass"><h2>Pass the device to ${auName(t.idx)}</h2><p>${A.lots.length} players are up this round. Everyone else look away.</p><button class="y" data-au="show">Show my bids</button></div>`;
+  else{
+   AU_SHOWN=A.lots.map(l=>P[l.pid]);
+   main=auHud(t)+grid(A.lots.map((l,i)=>{
+    const p=P[l.pid],ok=auEligible(t,p),mine=l.by===t.idx,need=auNeed(t,p),val=DR.val.get(p.i);
+    if(mine&&A.draft[p.i]==null)A.draft[p.i]=1;
+    const chip=(v,txt)=>`<button class="swb" data-adj="${p.i}" data-to="${Math.min(v,auMaxBid(t))}">${txt}</button>`;
+    return auTile(p,i,`<div class="au-tag">Value ${auMoney(val)}${need?`<em>Fills ${need}</em>`:''}</div><small>Nominated by ${auName(l.by)}</small>${ok?`<div class="au-step"><button class="swb" data-adj="${p.i}" data-by="-5" aria-label="Lower bid by 5">−5</button><input class="au-bid" type="number" inputmode="numeric" min="0" max="${auMaxBid(t)}" data-bid="${p.i}" value="${A.draft[p.i]??''}" placeholder="£M" aria-label="Bid for ${esc(p.n)}"><button class="swb" data-adj="${p.i}" data-by="5" aria-label="Raise bid by 5">+5</button></div><div class="au-chips">${chip(val,'Value')}${chip(Math.round(val*1.25),'+25%')}${chip(mine?1:0,mine?'Min':'Clear')}</div>`:'<div class="au-tag"><em>You can’t sign this player</em></div>'}`);
+   }).join(''))+`<div class="au-bar"><span id="au-total"></span><label>Win at most <select id="au-cap">${[0,1,2,3].map(v=>`<option value="${v}"${(A.cap[t.idx]||0)===v?' selected':''}>${v||'any number'}</option>`).join('')}</select></label><button class="y" data-au="lock">Lock in bids</button></div>`;
+  }
+ }else{
+  AU_SHOWN=A.lots.map(l=>P[l.pid]);
+  main=grid(A.lots.map((l,i)=>{
+   const b=A.all.filter(x=>x.pid===l.pid),w=b.find(x=>x.win),top=b.length?b[0].v:1;
+   const ladder=b.map(x=>`<div class="au-lad${x.win?' win':''}" style="--tc:${x.t.color}"><i style="width:${x.v/top*100}%"></i><span>${esc(x.t.name)}${x.why?` (${x.why})`:''}</span><b>${auMoney(x.v)}</b></div>`).join('')||'<small>No bids</small>';
+   return auTile(P[l.pid],i,`<div class="au-sold" style="--tc:${w?w.t.color:'#888'}">${w?`SOLD ${auMoney(w.v)}<small>${esc(w.t.name)}</small>`:'UNSOLD'}</div>${ladder}`,A.seen?'':'au-in',`animation-delay:${Math.min(i*.18,2)}s`);
+  }).join(''))+`<div class="au-bar"><span></span><button class="y" data-au="next">${DR.teams.every(auFull)?'Finish auction':'Next round'} ▶</button></div>`;
+  A.seen=true;
+ }
+ const teams=DR.teams.map(t=>`<details data-aut="${t.idx}"${DR.auOpen===t.idx?' open':''} style="--tc:${t.color}"><summary>${auName(t.idx)} ${auMoney(t.budget)} · ${t.squad.length}/${drSize()} · GK ${drGkCount(t)}<span class="au-meter"><i style="width:${t.budget/DR.budget*100}%"></i></span></summary>${t.squad.map(x=>`<div>${x.draftedAs} ${esc(P[x.pid].n)}</div>`).join('')||'<div>No players yet</div>'}</details>`).join('');
+ const stage={nom:'Nominations',bid:'Sealed bids',reveal:'The reveal'}[A.stage];
+ $('#dr-board').innerHTML=`<div id="au"><div class="card"><div class="cv-head-top"><h2>Round ${A.n}: ${stage}</h2><div class="tools" style="margin:0"><button class="swb" data-au="sim">Sim rest of auction</button><button class="r" data-au="new">New draft</button></div></div><div class="au-meter big"><i style="width:${DR.pickIdx/DR.order.length*100}%"></i></div><small>${DR.pickIdx}/${DR.order.length} squad places filled</small>${main}</div><div class="card"><h2>Teams</h2>${teams}</div></div>`;
+ auBar();
+}
+$('#dr-board').addEventListener('click',e=>{
+ if(DR.type!=='auction')return;
+ const el=e.target,n=el.closest('[data-aun]'),a=el.closest('[data-au]'),sm=el.closest('summary');
+ if(sm){const i=+sm.parentElement.dataset.aut;DR.auOpen=DR.auOpen===i?null:i;e.preventDefault();rAuction();return}
+ if(n){auNom(P[+n.dataset.aun]);DR.auQ='';auStep();sfx('click');rAuction();return}
+ const st=el.closest('[data-aus]')||el.closest('.fc'),adj=el.closest('[data-adj]');
+ if(st){const i=AU_SHOWN.findIndex(p=>p.i===+(st.dataset.aus??st.dataset.p));if(i>=0){DR.filteredPool=AU_SHOWN;DR.viewIdx=i;openModal('dr-player')}return}
+ if(adj){
+  const id=adj.dataset.adj,inp=document.querySelector(`#au [data-bid="${id}"]`),max=+inp.max;
+  const v=adj.dataset.to!=null?+adj.dataset.to:Math.max(0,Math.min(max,(+inp.value||0)+ +adj.dataset.by));
+  inp.value=DR.ar.draft[id]=v||'';auBar();sfx('click');return;
+ }
+ if(!a)return;
+ const k=a.dataset.au,A=DR.ar;
+ if(k==='sim'){auSimRest();return}
+ if(k==='new'){drReset(true);return}
+ if(k==='show')A.shown=true;
+ if(k==='lock'){
+  const t=DR.teams[A.users[A.u]],bids=A.bids[t.idx]={};
+  document.querySelectorAll('#au [data-bid]').forEach(i=>{const pid=+i.dataset.bid,mine=A.lots.some(l=>l.pid===pid&&l.by===t.idx),v=Math.max(mine?1:0,Math.min(auMaxBid(t),Math.floor(+i.value)||0));if(v)bids[pid]=v});
+  A.u++;A.shown=false;A.draft={};sfx('place');
+  if(A.u>=A.users.length)auReveal();
+ }
+ if(k==='next'){if(DR.teams.every(auFull)){drFinishDraft();rDraft();return}auNewRound()}
+ rAuction();scrollTo(0,0);
+});
+$('#dr-board').addEventListener('input',e=>{
+ if(DR.type!=='auction')return;
+ if(e.target.id==='au-q'){DR.auQ=e.target.value;$('#au-list').innerHTML=auList(DR.teams[DR.ar.queue[0]])}
+ else if(e.target.dataset.bid){DR.ar.draft[e.target.dataset.bid]=e.target.value;auBar()}
+});
+$('#dr-board').addEventListener('change',e=>{
+ if(DR.type!=='auction')return;
+ if(e.target.id==='au-pos'){DR.auPos=e.target.value;$('#au-list').innerHTML=auList(DR.teams[DR.ar.queue[0]])}
+ else if(e.target.id==='au-sort'){DR.auSort=e.target.value;$('#au-list').innerHTML=auList(DR.teams[DR.ar.queue[0]])}
+ else if(e.target.id==='au-cap')DR.ar.cap[DR.ar.users[DR.ar.u]]=+e.target.value;
+});
+$('#dr-setup').addEventListener('change',e=>{
+ if(e.target.id==='au-budget'){DR.budget=+e.target.value;rDrSetup()}
+ if(e.target.id==='au-size'){DR.squadSize=+e.target.value;rDrSetup()}
+});
+
 nav();show('data');
 fetch('players.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{load(t);if(P.length>=11)show(location.hash==='#cards'?'cards':'home')}).catch(()=>{$('.ldbar').hidden=true;$('#dmsg').innerHTML='<span class="warn">Could not read players.csv. Put it in the same folder as this HTML file and open the page through a local server: run python3 -m http.server in that folder, then visit http://localhost:8000/pixel-premier.html. Browsers block file access when you double-click the HTML.</span>'});
 </script><script>
@@ -4541,6 +4743,7 @@ fetch('players.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{load(t
    proxy($id('cv-dir').textContent,'#cv-dir')];
   if(active('draft')){
    const on=i=>!$id(i).hidden;
+   if(on('dr-board')&&$id('au'))return[];
    if(on('dr-board'))return[
     [has('x-sq')?'✕ Squad':'Squad',()=>flip('x-sq')],
     ['Filters',()=>{B.classList.remove('x-sq');flip('x-df','#dr-board .cv-row1')}],
