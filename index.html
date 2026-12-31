@@ -1145,7 +1145,44 @@ nav button:not([data-t="home"]){display:none!important}
 .crpick{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;padding:12px;min-height:140px;align-content:center}
 .crgoal{border:6px solid #fff;border-bottom-color:var(--g);background:repeating-linear-gradient(90deg,#fff2 0 2px,transparent 2px 16px),repeating-linear-gradient(#fff2 0 2px,transparent 2px 16px)}
 .crnew{max-width:420px;margin:12px auto;display:grid;gap:12px}.crnew h2{margin:0}.crnew label{display:grid;gap:4px}
-.crfaces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.crfaces button{padding:8px;aspect-ratio:1}.crfaces button.sel{background:var(--y)}
+.crfaces{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  max-height:300px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:8px;
+  margin-top:6px;
+  background:#0a0d17;
+  box-shadow:inset 0 0 0 2px var(--ln);
+  scrollbar-width:thin;
+  scrollbar-color:var(--c) var(--pn2);
+}
+
+.crfaces button{
+  padding:8px;
+  aspect-ratio:1;
+  min-width:0;
+  background:var(--pn2);
+  border:2px solid transparent;
+  transition:background .15s ease,transform .15s ease;
+}
+
+.crfaces button:hover{
+  background:#35436a;
+  transform:scale(1.05);
+}
+
+.crfaces button.sel{
+  background:var(--y);
+  border-color:#fff;
+  box-shadow:0 0 0 2px var(--y);
+}
+
+.crfaces button svg{
+  image-rendering:pixelated;
+}
 .modes .mode[data-go=career]{grid-column:1/-1}
 @media(max-width:500px){.crof{grid-template-columns:repeat(3,minmax(0,1fr))}.crtile{overflow-wrap:anywhere}.crnums:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.crt{font-size:13px}.crwon{margin-bottom:10px}.crwon span{color:var(--y)}
@@ -4833,15 +4870,124 @@ function crCreate(name,pos,nat){
 }
 function crStats(){const p=CR.p;return CR.pos=='GK'?{GK:p.gk,SP:p.spd,DR:p.dri,PA:p.pas,DE:p.def}:{SP:p.spd,SH:p.sho,DR:p.dri,PA:p.pas,DE:p.def}}
 let crFc=0;
-const FACES=[['#f2c7a0','#3b2314',0],['#f2c7a0','#e8c25a',1],['#d9a066','#111111',2],['#8d5524','#111111',3],['#5c3a21','#111111',4],['#f2c7a0','#b5451b',5],['#d9a066','#2a1a0e',1,1],['#8d5524','#111111',0,1]];
+const FACES=[
+ // Original skin tones and hairstyles
+ ['#f2c7a0','#3b2314',0],
+ ['#f2c7a0','#e8c25a',1],
+ ['#d9a066','#111111',2],
+ ['#8d5524','#111111',3],
+ ['#5c3a21','#111111',4],
+ ['#f2c7a0','#b5451b',5],
+ ['#d9a066','#2a1a0e',1,1],
+ ['#8d5524','#111111',0,1],
+
+ // New hairstyles and colors
+ ['#f2c7a0','#111111',6],
+ ['#d9a066','#e8c25a',7],
+ ['#8d5524','#3b2314',2,1],
+ ['#5c3a21','#b5451b',3],
+ ['#f2c7a0','#777777',4],
+ ['#d9a066','#111111',5,1],
+ ['#8d5524','#e8c25a',6],
+ ['#5c3a21','#3b2314',7,1],
+
+ // Additional distinctive combinations
+ ['#f2c7a0','#777777',0,1],
+ ['#d9a066','#b5451b',1],
+ ['#8d5524','#2a1a0e',2],
+ ['#5c3a21','#e8c25a',3,1],
+ ['#f2c7a0','#2a1a0e',6,1],
+ ['#d9a066','#777777',7],
+ ['#8d5524','#b5451b',4,1],
+ ['#5c3a21','#111111',5],
+
+ // Final set
+ ['#f2c7a0','#e8c25a',7,1],
+ ['#d9a066','#3b2314',0],
+ ['#8d5524','#777777',1,1],
+ ['#5c3a21','#b5451b',2],
+ ['#f2c7a0','#111111',3,1],
+ ['#d9a066','#2a1a0e',4],
+ ['#8d5524','#3b2314',5,1],
+ ['#5c3a21','#777777',6]
+];
 function crFace(i,shirt='#3ddc84'){
- const[s,c,t,b]=FACES[i],r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
- let p=r(2,12,12,4,shirt)+r(3,11,10,1,shirt)+r(6,11,4,1,'#fff')+r(7,10,2,2,s)+r(5,4,6,6,s)+r(4,6,8,2,s)+r(6,6,1,1,'#141824')+r(9,6,1,1,'#141824')+r(7,8,2,1,'#8c5848');
- const hair=[[[5,3,6,2],[4,4,1,2],[11,4,1,2]],[[4,3,8,2],[5,2,6,1],[3,4,2,7],[11,4,2,7]],[[7,1,2,4],[5,4,6,1]],[[3,1,10,4],[2,2,12,3],[3,5,2,2],[11,5,2,2]],[[5,4,6,1]],[[4,2,8,2],[3,3,10,2],[8,5,3,1]]][t];
- p+=hair.map(a=>r(...a,c)).join('');
- if(t==1)p+=r(4,4,8,1,'#fff');
- if(b)p+=r(5,8,2,2,c)+r(9,8,2,2,c)+r(5,9,6,1,c);
- return`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" style="width:100%;height:100%">${p}</svg>`;
+  const [s,c,t,b,g]=FACES[i];
+  const r=(x,y,w,h,f)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+
+  // Head and body
+  let p=
+    r(2,12,12,4,shirt)+
+    r(3,11,10,1,shirt)+
+    r(6,11,4,1,'#fff')+
+    r(7,10,2,2,s)+
+    r(5,4,6,6,s)+
+    r(4,6,1,2,s)+
+    r(11,6,1,2,s);
+
+  // Facial features
+  p+=
+    r(6,6,1,1,'#141824')+
+    r(9,6,1,1,'#141824')+
+    r(7,8,2,1,'#8c5848');
+
+  // Eight different hairstyles
+  const hair=[
+    // Short classic
+    [[5,3,6,2],[4,4,1,2],[11,4,1,2]],
+
+    // Full swept hair
+    [[4,3,8,2],[5,2,6,1],[3,4,2,7],[11,4,2,7]],
+
+    // Mohawk
+    [[7,1,2,4],[5,4,6,1]],
+
+    // Thick curly hair
+    [[3,1,10,4],[2,2,12,3],[3,5,2,2],[11,5,2,2]],
+
+    // Receding hair
+    [[5,4,6,1]],
+
+    // Fringe
+    [[4,2,8,2],[3,3,10,2],[8,5,3,1]],
+
+    // Spiky hair
+    [[5,2,2,2],[7,1,2,3],[9,2,2,2],[4,4,8,2]],
+
+    // Long hair
+    [[4,2,8,2],[3,3,2,8],[11,3,2,8],[5,4,6,1]]
+  ][t];
+
+  p+=hair.map(a=>r(...a,c)).join('');
+
+  // Light hair highlight
+  if(t==1 || t==6){
+    p+=r(4,4,8,1,'#ffffff');
+  }
+
+  // Beard and moustache variations
+  if(b){
+    p+=
+      r(5,8,2,2,c)+
+      r(9,8,2,2,c)+
+      r(5,9,6,1,c)+
+      r(6,10,4,1,c);
+  }
+
+  // Glasses on selected portraits
+  if(g){
+    p+=
+      r(5,5,3,2,'#252b38')+
+      r(9,5,3,2,'#252b38')+
+      r(8,5,1,1,'#252b38')+
+      r(6,6,1,1,'#ffffff')+
+      r(10,6,1,1,'#ffffff');
+  }
+
+  return `<svg viewBox="0 0 16 16"
+    shape-rendering="crispEdges"
+    style="width:100%;height:100%">${p}</svg>`;
 }
 const FL='+fff,c8102e|x005eb8,fff|offf,00ab39,c8102e|v169b62,fff,ff883e|v0055a4,fff,ef4135|haa151b,f1bf00,aa151b|h000,d00,ffce00|v009246,fff,ce2b37|v060,f00,f00|hae1c28,fff,21468b|v000,fdda24,ef3340|hf00,fff,171796|nc8102e,fff|nba0c2f,00205b|n006aa7,fecc00|hfff,dc143c|o009b3a,fedf00|h74acdf,fff,74acdf|hfff,0038a8,fff,0038a8,fff|hfcd116,fcd116,003893,ce1126|hb22234,fff,b22234,fff,b22234|vd80621,fff,d80621|v006847,fff,ce1126|v008751,fff,008751|hce1126,fcd116,006b3f|v00853f,fdef42,e31b23|oc1272d,006233|hce1126,fff,000|vf77f00,fff,009e60|offf,bc002d|offf,cd2e3a|o012169,fff|o012169,c8102e'.split('|');
 function crFlag(n){
