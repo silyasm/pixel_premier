@@ -1,0 +1,64 @@
+Nation,Rating,Region
+England,88,Europe
+Scotland,76,Europe
+Wales,74,Europe
+Ireland,73,Europe
+France,90,Europe
+Spain,90,Europe
+Germany,86,Europe
+Italy,83,Europe
+Portugal,87,Europe
+Netherlands,85,Europe
+Belgium,83,Europe
+Croatia,83,Europe
+Denmark,81,Europe
+Norway,81,Europe
+Sweden,77,Europe
+Poland,76,Europe
+Austria,80,Europe
+Switzerland,81,Europe
+Turkey,79,Europe
+Brazil,87,South America
+Argentina,89,South America
+Uruguay,82,South America
+Colombia,82,South America
+Ecuador,80,South America
+Paraguay,76,South America
+Chile,72,South America
+Peru,72,South America
+Venezuela,72,South America
+Bolivia,66,South America
+Morocco,84,Africa
+Senegal,81,Africa
+Ivory Coast,78,Africa
+Nigeria,78,Africa
+Egypt,77,Africa
+Algeria,77,Africa
+Ghana,74,Africa
+Cameroon,75,Africa
+Tunisia,74,Africa
+Mali,74,Africa
+Japan,81,Asia
+South Korea,77,Asia
+Iran,76,Asia
+Australia,75,Asia
+Uzbekistan,72,Asia
+Saudi Arabia,69,Asia
+Qatar,68,Asia
+Iraq,69,Asia
+Mexico,78,North America
+USA,77,North America
+Canada,76,North America
+Panama,73,North America
+Costa Rica,69,North America
+Jamaica,69,North America
+Honduras,67,North America
+Haiti,65,North America
+New Zealand,66,Oceania
+New Caledonia,52,Oceania
+Solomon Islands,50,Oceania
+Tahiti,49,Oceania
+Fiji,49,Oceania
+Vanuatu,48,Oceania
+Papua New Guinea,47,Oceania
+Samoa,42,Oceania
