@@ -5179,8 +5179,8 @@ const crHash=s=>[...s].reduce((t,ch)=>(t*31+ch.charCodeAt(0))>>>0,7);
 const crRec=n=>({apps:320+crHash(n)%160,g:130+crHash(n+'goals')%110});
 function crAwards(x,games){
  const share=Math.min(1,CR.club.g/games),A=x.awards=[];
- if(Math.round(x.g*share)>30)A.push('Golden Boot');
- if(Math.round(x.a*share)>15)A.push('Playmaker Award');
+ if(Math.round(x.g*share)>22)A.push('Golden Boot');
+ if(Math.round(x.a*share)>10)A.push('Playmaker Award');
  if(crGiant(CR.club)&&x.o>=88&&x.r>=7.6)A.push("Ballon d'Or");
  const all=crSum(CR.seasons.filter(s=>s.club==x.club)),m=crRec(x.club);
  if(all[0]>=m.apps&&all[0]-x.apps<m.apps)A.push(`${x.club} appearance record`);
