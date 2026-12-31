@@ -1130,9 +1130,31 @@ nav button:not([data-t="home"]){display:none!important}
 #season .cols.wide{grid-template-columns:minmax(0,1fr)}
 .xs{overflow:auto;max-height:70vh}.xs th,.xs td{white-space:nowrap;padding:5px 7px}
 .xs th{position:sticky;top:0;background:var(--pn2);cursor:pointer}.xs th.on{color:var(--y)}.xs tr[data-team]{cursor:pointer}
+.crg{display:grid;grid-template-columns:290px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}.crg>div{min-width:0}.crg .card{margin:0 0 12px}@media(max-width:800px){.crg{grid-template-columns:minmax(0,1fr)}}
+.crside{text-align:center}.crcard{width:220px;margin:0 auto 12px}.crcard .fc{width:100%}.crflag{width:30px;height:20px;vertical-align:-5px;margin-right:8px}
+.crmedia{border-top:2px solid var(--ln);padding-top:12px;margin:12px 0 0;color:var(--m)}
+.crnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;text-align:center}.crnums>div{background:#0f121b;padding:12px 4px;clip-path:var(--cp)}.crnums b{display:block;font:13px 'Press Start 2P',monospace;margin-bottom:8px}.crnums span{display:block;color:var(--m);font-size:12px}
+.crnext{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.crnext>div{flex:1}.crnext h2{margin:0 0 4px}
+.crof{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.crtile{background:#0f121b;color:var(--t);display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 8px}.crtile small{color:var(--m);font-weight:400}
+.crchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.crchips span{background:#0f121b;padding:3px 8px}.up{color:var(--g)}.dn{color:var(--r)}
+.crrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.crt{width:100%;border-collapse:collapse;text-align:center;margin-top:10px}.crt th{font:8px 'Press Start 2P',monospace;color:var(--y);background:var(--pn2);padding:9px 6px}.crt td{padding:7px 6px;border-bottom:1px solid var(--ln)}
+#crpop{position:fixed;inset:0;z-index:999;background:#05070dd9;display:grid;place-items:center;padding:12px;overflow:auto}
+.crbox{background:var(--pn);border-top:4px solid var(--y);width:min(440px,100%);padding:20px;text-align:center;clip-path:var(--cp)}
+.crbar{height:10px;background:#0f121b;margin-bottom:12px}.crbar i{display:block;height:100%;background:var(--g)}
+.crpick{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;padding:12px;min-height:140px;align-content:center}
+.crgoal{border:6px solid #fff;border-bottom-color:var(--g);background:repeating-linear-gradient(90deg,#fff2 0 2px,transparent 2px 16px),repeating-linear-gradient(#fff2 0 2px,transparent 2px 16px)}
+.crnew{max-width:420px;margin:12px auto;display:grid;gap:12px}.crnew h2{margin:0}.crnew label{display:grid;gap:4px}
+.crfaces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.crfaces button{padding:8px;aspect-ratio:1}.crfaces button.sel{background:var(--y)}
+.modes .mode[data-go=career]{grid-column:1/-1}
+@media(max-width:500px){.crof{grid-template-columns:repeat(3,minmax(0,1fr))}.crtile{overflow-wrap:anywhere}.crnums:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.crt{font-size:13px}.crwon{margin-bottom:10px}.crwon span{color:var(--y)}
+@media(max-width:500px){.crof:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}.crg .seg button{padding:8px;font-size:11px}.crg .seg{gap:4px}}
+.crmatches{margin:12px 0;font-size:12px}.crmatches div{display:grid;grid-template-columns:1fr 1.2fr 1.3fr 44px;gap:6px;padding:5px 0;border-bottom:1px solid var(--ln);text-align:left}.crmatches em{font-style:normal;color:var(--y);text-align:right}
+.crviz{display:flex;justify-content:center;align-items:center;gap:8px}.crviz span{width:44px;height:44px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="logo" id="logo" role="button" tabindex="0" title="Main menu"><span class="ball">⚽</span>PIXEL <span>PREMIER</span></div>
-<nav id="nav"><button data-t="home"><b>M</b>Menu</button><button data-t="squad"><b>1</b>Squad</button><button data-t="roulette"><b>2</b>Roulette</button><button data-t="season"><b>3</b>Season</button><button data-t="cards"><b>4</b>Cards</button><button data-t="draft"><b>5</b>Draft</button></nav>
+<nav id="nav"><button data-t="home"><b>M</b>Menu</button><button data-t="squad"><b>1</b>Squad</button><button data-t="roulette"><b>2</b>Roulette</button><button data-t="season"><b>3</b>Season</button><button data-t="cards"><b>4</b>Cards</button><button data-t="draft"><b>5</b>Draft</button><button data-t="career"><b>6</b>Career</button></nav>
 <div class="chip" id="status" hidden></div><button class="smute" id="smute" aria-pressed="false" title="Toggle sound effects">SFX ON</button></header>
 
 <section class="sec" id="home">
@@ -1202,6 +1224,7 @@ nav button:not([data-t="home"]){display:none!important}
 <div class="pane" id="p-pl"><div class="tools"><select id="pf-club" aria-label="Club"></select><select id="pf-pos" aria-label="Position"><option value="">All positions</option><option value="GK">Goalkeepers</option><option value="DF">Defenders</option><option value="MF">Midfielders</option><option value="FW">Forwards</option></select><input id="pf-q" placeholder="Search player" aria-label="Search player"></div><div class="xs" id="plstat"></div></div></div>
 </div></section>
 
+<section class="sec" id="career"><div id="crbody"></div></section>
 <section class="sec" id="cards">
 <div class="card cv-head">
 <div class="cv-head-top">
@@ -1671,10 +1694,11 @@ function show(id){
  if(id==='cards'){rCardFilters();rCards()}
  if(id==='draft'&&typeof rDraft==='function')rDraft();
  if(id==='home')rHome();
+ if(id==='career')crRender();
  try{history.replaceState(null,'',navKey==='cards'?'#cards':location.pathname+location.search)}catch(_){}
  window.scrollTo(0,0);
 }
-function nav(){document.querySelectorAll('#nav button').forEach(b=>{const t=b.dataset.t;b.disabled=((t=='squad'||t=='roulette'||t=='season'||t=='cards'||t=='draft')&&P.length<11)||(t=='season'&&!TEAMS.length)})}
+function nav(){document.querySelectorAll('#nav button').forEach(b=>{const t=b.dataset.t;b.disabled=((t=='squad'||t=='roulette'||t=='season'||t=='cards'||t=='draft'||t=='career')&&P.length<11)||(t=='season'&&!TEAMS.length)})}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t&&!b.disabled)show(b.dataset.t)};
 $('#stabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#stabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('#season .pane').forEach(p=>p.classList.toggle('on',p.id=='p-'+b.dataset.s));$('#season .cols').classList.toggle('wide',b.dataset.s=='tm'||b.dataset.s=='pl');rStats()};
 $('#season').addEventListener('click',e=>{if(e.target.id=='again')show(LAST_BUILD);if(e.target.id=='replay')startSeason();if(e.target.id=='tomenu')show('home');const th=e.target.closest('[data-sqsort]');if(th){SQSORT=th.dataset.sqsort;rSquadStats()}});
@@ -2800,7 +2824,7 @@ function rHome(){
  if(TEAMS.length){const rows=table(),pos=rows.findIndex(r=>r.i==0),NR=ROUNDS.length,dn=R>=NR;
   c=`<div class="cont"><div class="ci">${dn?'🏆':'⚽'}</div><div class="ct"><small>${dn?'SEASON COMPLETE':'SEASON IN PROGRESS'}</small><b>${esc(ME.name)} · ${pos+1}${ordSuf(pos)} · ${rows[pos].Pts} PTS</b><em>Matchday ${Math.min(R,NR)}/${NR}</em></div><button class="y" data-go="season">${dn?'VIEW RESULTS':'CONTINUE SEASON'} ▶</button></div>`}
  $('#hcont').innerHTML=c;
- rHomeCards();
+ rHomeCards();crHome();
 }
 $('#home').addEventListener('click',e=>{
  const rs=e.target.closest('[data-reset]');
@@ -4775,6 +4799,255 @@ $('#dr-setup').addEventListener('change',e=>{
  if(e.target.id==='au-size'){DR.squadSize=+e.target.value;rDrSetup()}
 });
 
+/* ---------- player career ---------- */
+let CR=null;
+const NATS='England,Scotland,Wales,Ireland,France,Spain,Germany,Italy,Portugal,Netherlands,Belgium,Croatia,Denmark,Norway,Sweden,Poland,Brazil,Argentina,Uruguay,Colombia,USA,Canada,Mexico,Nigeria,Ghana,Senegal,Morocco,Egypt,Ivory Coast,Japan,South Korea,Australia,New Zealand'.split(',');
+const GR={ST:.45,CF:.36,LW:.27,RW:.27,CAM:.2,LM:.16,RM:.16,CM:.09,CB:.05,CDM:.04,LB:.03,RB:.03,LWB:.05,RWB:.05,GK:0};
+const AR={ST:.14,CF:.2,LW:.24,RW:.24,CAM:.28,LM:.22,RM:.22,CM:.17,CB:.03,CDM:.09,LB:.11,RB:.11,LWB:.14,RWB:.14,GK:.005};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const crO=()=>Math.round(ovr(CR.p,CR.pos));
+const crYr=n=>`${26+n}/${27+n}`;
+let CDB=[];
+const crClubs=()=>CDB;
+const LEAG=l=>LG[l]||[18,'',1.15];
+const crEdge=c=>CR.age<=21?clamp((c.dev-70)/12,0,2):0,crGap=c=>c.str-crO()-crEdge(c);
+fetch('clubs.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+ const[head,...rows]=t.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(l=>l.split(',').map(x=>x.trim()));
+ const ix=k=>head.findIndex(x=>x.toLowerCase().startsWith(k)),I=['club','league','rating','rep','dev'].map(ix);
+ CDB=rows.map(x=>{const[n,lg,str,rp,dev]=I.map(i=>x[i]),[size,,e]=LEAG(lg);return{n,lg,str:+str,rep:+rp||70,dev:+dev||70,e,g:lg=='MLS'?34:(size-1)*2}}).filter(c=>c.n&&c.lg&&c.str>0);
+ if($('#career').classList.contains('on'))crRender();
+}).catch(()=>{});
+function crComp(){const p=CR.p;['dri','sho','pas','def'].forEach(k=>p[k]=calcComp(p,k))}
+function crCreate(name,pos,nat){
+ const w=W[pos]||{},spd={GK:45,CB:62,CDM:63,CM:66,ST:74,LW:78,RW:78}[pos]||72,p={i:-1,syn:true,n:name,ln:name,pos:[pos],st:'Current',se:''};
+ SUB_GROUPS.forEach(g=>g[2].forEach(([k])=>p[k]=(w[k]?66:pos=='GK'?22:43)+rnd(11)-5));
+ p.spd=spd+rnd(9)-4;
+ const target=65+rnd(6);
+ if(pos!='GK'){const d=target-ovr(p,pos);Object.keys(w).forEach(k=>p[k]=Math.round(p[k]+d))}
+ p.gk=pos=='GK'?target:10+rnd(8);
+ CR={p,pos,nat,age:17,pot:78+rnd(10)+rnd(9),seasons:[],club:null,phase:'pick',last:{}};
+ if(pos!='GK'){let n=0;while(crO()<65&&n++<9)Object.keys(w).forEach(k=>p[k]++);while(crO()>70&&n++<18)Object.keys(w).forEach(k=>p[k]--)}
+ crComp();
+ const pl=crClubs().filter(c=>c.lg=='Premier League');CR.offers=[];
+ while(CR.offers.length<3&&pl.length)CR.offers.push(pl.splice(rnd(pl.length),1)[0]);
+}
+function crStats(){const p=CR.p;return CR.pos=='GK'?{GK:p.gk,SP:p.spd,DR:p.dri,PA:p.pas,DE:p.def}:{SP:p.spd,SH:p.sho,DR:p.dri,PA:p.pas,DE:p.def}}
+let crFc=0;
+const FACES=[['#f2c7a0','#3b2314',0],['#f2c7a0','#e8c25a',1],['#d9a066','#111111',2],['#8d5524','#111111',3],['#5c3a21','#111111',4],['#f2c7a0','#b5451b',5],['#d9a066','#2a1a0e',1,1],['#8d5524','#111111',0,1]];
+function crFace(i,shirt='#3ddc84'){
+ const[s,c,t,b]=FACES[i],r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+ let p=r(2,12,12,4,shirt)+r(3,11,10,1,shirt)+r(6,11,4,1,'#fff')+r(7,10,2,2,s)+r(5,4,6,6,s)+r(4,6,8,2,s)+r(6,6,1,1,'#141824')+r(9,6,1,1,'#141824')+r(7,8,2,1,'#8c5848');
+ const hair=[[[5,3,6,2],[4,4,1,2],[11,4,1,2]],[[4,3,8,2],[5,2,6,1],[3,4,2,7],[11,4,2,7]],[[7,1,2,4],[5,4,6,1]],[[3,1,10,4],[2,2,12,3],[3,5,2,2],[11,5,2,2]],[[5,4,6,1]],[[4,2,8,2],[3,3,10,2],[8,5,3,1]]][t];
+ p+=hair.map(a=>r(...a,c)).join('');
+ if(t==1)p+=r(4,4,8,1,'#fff');
+ if(b)p+=r(5,8,2,2,c)+r(9,8,2,2,c)+r(5,9,6,1,c);
+ return`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" style="width:100%;height:100%">${p}</svg>`;
+}
+const FL='+fff,c8102e|x005eb8,fff|offf,00ab39,c8102e|v169b62,fff,ff883e|v0055a4,fff,ef4135|haa151b,f1bf00,aa151b|h000,d00,ffce00|v009246,fff,ce2b37|v060,f00,f00|hae1c28,fff,21468b|v000,fdda24,ef3340|hf00,fff,171796|nc8102e,fff|nba0c2f,00205b|n006aa7,fecc00|hfff,dc143c|o009b3a,fedf00|h74acdf,fff,74acdf|hfff,0038a8,fff,0038a8,fff|hfcd116,fcd116,003893,ce1126|hb22234,fff,b22234,fff,b22234|vd80621,fff,d80621|v006847,fff,ce1126|v008751,fff,008751|hce1126,fcd116,006b3f|v00853f,fdef42,e31b23|oc1272d,006233|hce1126,fff,000|vf77f00,fff,009e60|offf,bc002d|offf,cd2e3a|o012169,fff|o012169,c8102e'.split('|');
+function crFlag(n){
+ const f=FL[NATS.indexOf(n)],t=f[0],c=f.slice(1).split(',').map(x=>'#'+x),r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+ let s='';const k=t=='o'?c.length-1:c.length;
+ if(t=='v')s=c.map((x,i)=>r(i*30/k,0,30/k,20,x)).join('');
+ else if(t=='h'||t=='o')s=c.slice(0,k).map((x,i)=>r(0,i*20/k,30,20/k,x)).join('');
+ else s=r(0,0,30,20,c[0]);
+ if(t=='o')s+=`<circle cx="15" cy="10" r="6" fill="${c[k]}"/>`;
+ if(t=='+')s+=r(12,0,6,20,c[1])+r(0,7,30,6,c[1]);
+ if(t=='n')s+=r(8,0,5,20,c[1])+r(0,8,30,4,c[1]);
+ if(t=='x')s+=`<path d="M0 0L30 20M30 0L0 20" stroke="${c[1]}" stroke-width="4"/>`;
+ return`<svg class="crflag" viewBox="0 0 30 20" role="img" aria-label="${n}">${s}</svg>`;
+}
+const CRP=document.body.appendChild(Object.assign(document.createElement('div'),{id:'crpop',hidden:true}));
+function crPop(title,body){CRP.innerHTML=`<div class="crbox" role="dialog" aria-modal="true"><h2>${title}</h2>${body}</div>`;CRP.hidden=false}
+const crB=(k,t,cl='y')=>`<button class="${cl}" data-cr="${k}">${t}</button>`;
+let SIM=null,crT=null;
+function crPlay(){
+ document.activeElement.blur();
+ const c=CR.club,o=crO(),diff=o-c.str,form=(Math.random()+Math.random()-1)*.55;
+ const eu=/MLS|Saudi|Champ/.test(c.lg)?0:c.str>=83?12+rnd(6):c.str>=80?8+rnd(5):c.str>=78?6+rnd(3):0;
+ const games=c.g+eu;
+ const gap=Math.max(0,-diff-crEdge(c)),share=clamp((gap<=0?.93:gap<=3?.93-.11*gap:Math.max(.06,.32-(gap-4)*.045))*(diff>=3?1:Math.min(1,.7+(CR.age-17)*.1+(CR.age<=21?clamp((c.dev-70)/125,0,.2):0)))+(Math.random()-.5)*.08,.03,.97)
+ const apps=Math.round(games*share*(Math.random()<.1?.55+Math.random()*.3:1));
+ const exG=GR[CR.pos]/.45*.75*Math.exp((o-92)/18),exA=AR[CR.pos]*Math.exp((o-85)/22);
+ const boost=(1+form*.4)*(1+(c.str-79)*.008)*(1+(c.e-1)*.4)*(.65+.35*share);
+ const g=Math.min(pois(apps*Math.min(.82,exG*boost)),Math.round(apps*.95)),a=pois(apps*exA*boost);
+ const bonus=apps?clamp(((g+a)/apps-exG-exA)*.5,-.3,.5):0;
+ const r=clamp(6.78+clamp(diff*.025,-.25,.35)+form+bonus+(c.e-1)*.3,5.8,8.9);
+ SIM={apps,games,g,a,r,t:0,m:0,w:0,l:0,eg:0,ea:0,at:apps<5?[]:rnd(2)?[20,42]:[30]};
+ crRun();
+}
+function crTick(){
+ const s=SIM,f=s.t/60,n=(l,v)=>`<div><b>${v}</b><span>${l}</span></div>`;
+ crPop(`Simulating ${crYr(CR.seasons.length)}`,`<div class="crbar"><i style="width:${f*100}%"></i></div><div class="crnums">${n('Apps',Math.round(s.apps*f))}${n('Goals',Math.round(s.g*f)+s.eg)}${n('Assists',Math.round(s.a*f)+s.ea)}${n('Avg rating',f?(6.5+(s.r-6.5)*f+(s.w-s.l)*.05).toFixed(2):'-')}</div>`);
+}
+function crRun(){
+ clearInterval(crT);crTick();
+ crT=setInterval(()=>{
+  SIM.t++;
+  if(SIM.t==SIM.at[SIM.m]){clearInterval(crT);crMoment();return}
+  crTick();
+  if(SIM.t>=60){clearInterval(crT);setTimeout(crFinish,700)}
+ },110);
+}
+function crMoment(){
+ const p=CR.pos,L=['Left','Middle','Right'];
+ const pen=['Take a penalty',['Top left','Top middle','Top right','Low left','Low middle','Low right'],'g'];
+ const set=p=='GK'?[['Save the penalty',['Dive left','Stay central','Dive right'],'d'],['One on one: which way will he go?',['Left','Right'],'d']]
+ :/ST|CF/.test(p)?[pen,['One on one with the keeper',['Chip','Round him','Slot it low'],'g']]
+ :/W$|LM|RM/.test(p)&&!/WB/.test(p)?[['Beat your full back',['Cut inside','Go outside','Cross early'],'a'],pen]
+ :/CAM|^CM/.test(p)?[['Pick the killer pass',L,'a'],['Free kick on the edge of the box',['Top left','Over the wall','Top right'],'g']]
+ :p=='CB'?[['The striker runs at you. Which way?',['Left','Right'],'d'],['Cross coming in: where do you head it off?',['Near post','Far post'],'d']]
+ :p=='CDM'?[['Cut out the pass',L,'d'],['The playmaker turns. Which way?',['Left','Right'],'d']]
+ :[['Which way will the winger go?',['Inside','Outside'],'d'],['Overlap and deliver',['Near post','Far post','Cut back'],'a']];
+ const m=set[SIM.m%set.length];SIM.cur=m;
+ crPop('Big moment!',`<p>${m[0]}</p><div class="${m[2]=='d'&&p!='GK'?'pitch':'crgoal'} crpick" style="--n:${m[1].length==2?2:3}">${m[1].map((x,i)=>`<button class="swb" data-cr="shot" data-i="${i}">${x}</button>`).join('')}</div>`);
+}
+function crShot(i){
+ const[,o,t]=SIM.cur,x=rnd(o.length==6?3:o.length),pen=o.length==6;
+ const ok=t=='d'?i==x:(pen?i%3:i)!=x;
+ SIM.m++;ok?SIM.w++:SIM.l++;
+ if(ok&&t=='g')SIM.eg++;if(ok&&t=='a')SIM.ea++;
+ const msg=t=='d'?(ok?'You read it perfectly.':`Wrong call. It was ${o[x].toLowerCase()}.`):t=='g'?(ok?'Goal!':pen?'Saved! The keeper guessed right.':'Saved!'):(ok?'Assist! Perfectly done.':'Read and blocked.');
+ crPop(ok?'Brilliant!':'Denied',`<p class="${ok?'up':'dn'}">${msg}</p>${crB('resume','Continue season')}`);
+}
+function crSubs(){return Object.fromEntries((CR.pos=='GK'?[['gk','goalkeeping'],['spd','speed']]:[['spd','speed'],...SUB_GROUPS.flatMap(g=>g[2].map(x=>[x[0],x[1].toLowerCase()]))]).map(([k,n])=>[n,CR.p[k]]))}
+function crFinish(){
+ const S=SIM,age=CR.age,o=crO(),m=S.w-S.l,r=+clamp(S.r+m*.05,5.5,9.2).toFixed(2),before=crSubs();
+ let d=(age<=20?3.1:age<=23?2.4:age<=26?1.2:age<=29?.2:age<=31?-.8:age<=33?-1.6:-2.6)+(r-6.75)*(r<6.75?5:2.5)+m*.35+(S.apps<S.games*.35?-1.6*(age<=23?clamp((90-CR.club.dev)/30,0,1):1):0)+(age<=23?(CR.club.dev-78)/18:0)+(Math.random()-.5)*2.4,note='';
+ const roll=Math.random();
+ if(age<=27&&d>0&&roll<.2){d=0;note='Your development stalled this year.'}else if(age<=23&&r>=7&&roll>.9){d+=1.8;note='A breakthrough year.'}
+ if(d>0)d*=clamp((CR.pot-o)/8,0,1);
+ d=clamp(d,-4,4);
+ (CR.pos=='GK'?['gk','spd']:Object.keys(W[CR.pos])).forEach(k=>CR.p[k]=clamp(Math.round(CR.p[k]+d+Math.random()-.5-(k=='spd'&&age>30?1.5:0)),20,99));
+ crComp();
+ const team=crTeam(S,r),T=crIntl(S);
+ if(T&&T.res=='Winners')team.won.push(T.name);
+ CR.seasons.push({yr:crYr(CR.seasons.length),age,club:CR.club.n,apps:S.apps,g:Math.min(S.g+S.eg,Math.round(S.apps*.85)),a:S.a+S.ea,r,o:crO(),v:0,lg:CR.club.lg,pos:team.pos,won:team.won,T});
+ const giant=crGiant(CR.club)&&age>=19&&(S.apps<S.games*.45||r<6.65);
+ CR.released=giant||r<6.2||(age>20&&(r<6.5||S.apps<10||crO()<CR.club.str-8));
+ CR.age++;CR.phase=CR.age>=39?'done':'end';
+ CR.seasons.at(-1).v=parseFloat(crVal().slice(1));
+ if(CR.phase=='end')crOffers(r);
+ const after=crSubs();
+ CR.review={dv:crO()-o,note,ch:Object.keys(after).map(k=>[k,after[k]-before[k]]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1])};
+ if(T&&T.res){CR.tour=T;crPop('Called up!',`${crFlag(CR.nat)}<p>You are in the ${CR.nat} squad for the ${T.name}.</p>${crB('tour','Play the tournament')}`)}else crDone();
+}
+const crGiant=c=>c.rep>=85&&!/MLS|Saudi|Champ/.test(c.lg);
+function crOffers(r){
+ const o=crO(),a=CR.age,reach=o+(a<=21?8:a<=25?6:a<=30?4:2)+Math.round((r-6.8)*4)-(CR.released?4:0);
+ const all=crClubs().filter(c=>c.n!=CR.club.n).sort((x,y)=>x.str-y.str);
+ const rank=(l,t)=>l.map(c=>[-Math.abs(c.str-t)+Math.random()*7+(a<=22?(c.dev-70)/4:0)+(a>=31&&/MLS|Saudi|Serie A/.test(c.lg)?9:0),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+ let play=rank(all.filter(c=>crGap(c)<=3),o);if(!play.length)play=all.slice(0,3);
+ const rest=rank(all.filter(c=>c!==play[0]&&c.str+Math.max(0,c.rep-85)/5<=Math.max(reach,play[0].str)),reach-2);
+ const picks=[play[0],...rest.slice(0,1+rnd(2))];if(picks.length<2)picks.push(all.find(c=>c!==play[0]));
+ CR.offers=picks.sort(()=>Math.random()-.5);
+}
+const LG={'Premier League':[20,'FA Cup',1],'La Liga':[20,'Copa del Rey',1],'Serie A':[20,'Coppa Italia',1],'Bundesliga':[18,'DFB-Pokal',1.08],'Ligue 1':[18,'Coupe de France',1.08],'Primeira Liga':[18,'Taça de Portugal',1.15],'Eredivisie':[18,'KNVB Cup',1.22],'Saudi Pro League':[18,"King's Cup",1.25],'MLS':[30,'US Open Cup',1.28],'Championship':[24,'',1.12]};
+function crTeam(S,r){
+ const c=CR.club,[size,cup]=LEAG(c.lg),lift=(r-6.8)*2*S.apps/S.games,roll=()=>(Math.random()+Math.random()-1)*4;
+ const rivals=crClubs().filter(x=>x.lg==c.lg&&x.n!=c.n).map(x=>x.str),low=Math.min(c.str,...rivals);
+ while(rivals.length<size-1)rivals.push(low-rnd(7));
+ const mine=c.str+lift+roll(),pos=1+rivals.filter(x=>x+roll()>mine).length,won=[],top=Math.max(c.str,...rivals);
+ if(S.apps){
+  if(pos==1)won.push(c.lg=='MLS'?'MLS Cup':c.lg);
+  if(cup&&Math.random()<.28*Math.exp((c.str+lift-top)/3))won.push(cup);
+  if(!/MLS|Saudi|Champ/.test(c.lg)&&c.str>=77&&Math.random()<(c.str>=80?.22*Math.exp((c.str+lift-87)/3):.08))won.push(c.str>=80?'Champions League':'Europa League');
+ }
+ return{pos,won};
+}
+function crIntl(S){
+ const year=2027+CR.seasons.length,n=CR.nat,o=crO();if(year%2)return null;
+ const P2={'Copa América':'Brazil,Argentina,Uruguay,Colombia,Chile,Peru,Ecuador,Paraguay,Venezuela','Africa Cup of Nations':'Nigeria,Ghana,Senegal,Morocco,Egypt,Ivory Coast,Cameroon,Algeria,Mali,Tunisia','Asian Cup':'Japan,South Korea,Australia,Iran,Saudi Arabia,Qatar,Iraq,Uzbekistan','Gold Cup':'USA,Mexico,Canada,Jamaica,Panama,Costa Rica,Honduras,Haiti','OFC Nations Cup':'New Zealand,Fiji,Tahiti,Solomon Islands,Vanuatu,New Caledonia,Samoa,Papua New Guinea',Euros:'England,France,Spain,Germany,Italy,Portugal,Netherlands,Belgium,Croatia,Denmark,Sweden,Poland,Norway,Scotland,Wales,Ireland'};
+ const reg=Object.keys(P2).find(k=>P2[k].split(',').includes(n))||'Euros',comp=year%4==2?'World Cup':reg;
+ const big=/England|France|Spain|Brazil|Argentina|Germany|Portugal/.test(n),mid=/Netherlands|Italy|Belgium|Croatia|Uruguay|Colombia|Morocco/.test(n),th=big?81:mid?77:n=='New Zealand'?68:73;
+ const T={year,name:`${comp} ${year}`,caps:0,g:0,a:0,res:'',matches:[]};
+ if(o<th||S.apps<10)return T;
+ const rounds=['Last 16','Quarter-final','Semi-final','Final'].slice(comp=='OFC Nations Cup'?2:/Copa|Gold/.test(comp)?1:0),R=rounds.length;
+ const x=Math.random()+(comp=='OFC Nations Cup'?.4:big?.18:mid?0:-.18)+clamp((o-th)*.015,0,.15),k=x>.93?R+1:Math.floor(clamp((x-.2)/.74,0,.99)*(R+1));
+ T.res=!k?'Group stage':k>R?'Winners':k==R?'Runners-up':rounds[k-1];
+ const opp=(comp=='World Cup'?[...new Set(Object.values(P2).join().split(','))]:P2[comp].split(',')).filter(c=>c!=n).sort(()=>Math.random()-.5);
+ const group=(k?['W',pick(['W','D']),pick(['W','D','L'])]:['L',pick(['L','D']),pick(['D','W'])]).map(r=>['Group',r]);
+ const list=group.concat(rounds.slice(0,Math.min(k,R)).map((name,i)=>[name,i<k-1?'W':'L']));
+ let sum=0;
+ T.matches=list.map(([round,res],i)=>{
+  let f,a;if(res=='D')f=a=rnd(3);else{const hi=1+rnd(3),lo=rnd(Math.min(hi,3));[f,a]=res=='W'?[hi,lo]:[lo,hi]}
+  const played=o>=th+2||Math.random()<.6,g=played?Math.min(f,pois(GR[CR.pos]/.45*.75*Math.exp((o-92)/18))):0,as=played?Math.min(f-g,pois(AR[CR.pos]*Math.exp((o-85)/22))):0;
+  const pens=round!='Group'&&Math.random()<.15,score=pens?`1-1, ${res=='W'?'won':'lost'} on pens`:`${f}-${a}`;
+  const G=pens?Math.min(g,1):g,A=pens?Math.min(as,1-G):as,rt=played?6.6+G*.8+A*.5+(res=='W'?.3:res=='L'?-.3:0)+Math.random()*.6-.3:0;
+  if(played){T.caps++;T.g+=G;T.a+=A;sum+=rt}
+  return{round,opp:opp[i%opp.length],res,score,played,g:G,a:A,rt};
+ });
+ T.r=T.caps?+(sum/T.caps).toFixed(2):0;
+ const C=CR.caps;C.c+=T.caps;C.g+=T.g;C.list.push(T);
+ return T;
+}
+function crDone(){CRP.hidden=true;crRender();scrollTo(0,0)}
+function crTour(i){
+ const T=CR.tour,m=T.matches.slice(0,i),on=m.filter(x=>x.played),sum=k=>on.reduce((t,x)=>t+x[k],0),end=i>=T.matches.length;
+ crPop(T.name,`<div class="crnums">${crNum(on.length,'Caps')}${crNum(sum('g'),'Goals')}${crNum(sum('a'),'Assists')}${crNum(on.length?(sum('rt')/on.length).toFixed(2):'-','Rating')}</div><div class="crmatches">${m.map(x=>`<div><span>${x.round}</span><b class="${x.res=='W'?'up':x.res=='L'?'dn':''}">${x.score}</b><span>${x.opp}</span><em>${!x.played?'Bench':[x.g&&`${x.g}G`,x.a&&`${x.a}A`].filter(Boolean).join(' ')}</em></div>`).join('')}</div>${end?`<p>${T.res=='Winners'?`🏆 ${CR.nat} are champions!`:T.res=='Group stage'?'Out in the group stage.':T.res=='Runners-up'?'Beaten in the final.':`Knocked out: ${T.res}.`}</p>${crB('done','Continue')}`:''}`);
+ if(!end)crT=setTimeout(()=>crTour(i+1),1100);
+}
+const crVal=()=>{const a=CR.age,s=CR.seasons.at(-1),v=1.2*Math.exp((crO()-65)*.19)*(a<=21?1.6:a<=25?1.35:a<=29?1:a<=31?.65:a<=33?.35:.15)*(s?clamp(1+(s.r-6.8)*.4,.6,1.6):1);return'£'+(v<10?v.toFixed(1):Math.round(v))+'M'};
+function crMedia(){
+ const Z=CR.seasons,s=Z.at(-1),a=CR.age,n=CR.p.ln,v=l=>l[((CR.seed||0)+Z.length)%l.length],st=crStats(),[x,y]=Object.keys(st).sort((p,q)=>st[q]-st[p]);
+ const ADJ={GK:'shot-stopping',SP:'lightning-quick',SH:'ruthless',DR:'silky',PA:'inventive',DE:'hard-tackling'},p=CR.pos;
+ const role={GK:'goalkeeper',CB:'centre-back',CDM:'holding midfielder',CM:'midfielder',CAM:'playmaker',LW:'winger',RW:'winger',LM:'wide man',RM:'wide man',ST:'striker',CF:'forward'}[p]||'full-back';
+ const who=`${ADJ[x]}, ${ADJ[y]} ${role}`;
+ if(!s)return`${n} arrives as a ${who} from ${CR.nat}, aged ${a}. ${v(['Scouts whisper about the potential; now it has to show on a Saturday.','No reputation yet, just a pair of boots and plenty of nerve.','Coaches like what they see in training. The fans have never heard the name.'])}`;
+ if(CR.phase=='done'){const t=crSum(Z),w=Z.flatMap(z=>z.won).length,peak=Math.max(...Z.map(z=>z.o));return`${n} hangs up the boots after ${Z.length} seasons, ${t[0]} games, ${t[1]} goals and ${w} trophies. ${peak>=87?`${CR.nat} may not see another like this ${role} for a generation.`:peak>=80?`A ${role} who graced big stages and will be remembered fondly.`:`Never a superstar, but an honest professional to the last.`}`}
+ const c=s.club,prev=Z.at(-2),lead=!prev?`A debut season at ${c}`:prev.club!=c?`The first year at ${c}`:`Another campaign at ${c}`;
+ const nums=p=='GK'||p=='CB'?`${s.apps} appearances`:`${s.g} goals and ${s.a} assists in ${s.apps} games`;
+ const body=s.apps<10?v([`was spent mostly warming the bench, with just ${s.apps} appearances`,`offered only scraps: ${s.apps} appearances all year`]):s.r>=7.5?v([`turned the ${who} into must-watch television: ${nums}`,`was sensational, with ${nums} and defenders left chasing shadows`]):s.r>=7?v([`showed real quality, delivering ${nums}`,`cemented a place, with ${nums}`]):s.r>=6.65?v([`brought ${nums}: tidy, if rarely thrilling`,`was steady, with ${nums} and a few flashes of the ${ADJ[x]} best`]):v([`never got going, with ${nums} and plenty of groans from the stands`,`was one to forget: ${nums}`]);
+ const T=s.T,cup=T?(T.res=='Winners'?` Then came the summer of a lifetime as ${CR.nat} won the ${T.name}.`:T.res?` At the ${T.name}, ${n} added ${T.g} goals in ${T.caps} caps.`:''):'';
+ const medal=s.won.filter(w=>w!=T?.name),silver=medal.length?` There is silverware too: ${medal.join(' and ')}.`:'';
+ const dv=CR.review.dv,next=CR.released?` ${c} have seen enough.`:dv>=3?` At ${a}, the rise is frightening.`:dv<0?(a>=31?' The legs are starting to go.':' Some wonder if the hype came too soon.'):a>=33?' Retirement talk is getting louder.':a<=21?v([' The ceiling is still a mystery.',' Bigger clubs are taking notes.']):'';
+ return`${lead} ${body}.${silver}${cup}${next}`;
+}
+function crTable(head,rows){return`<div class="xs"><table class="crt"><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function crSum(l){const apps=l.reduce((t,s)=>t+s.apps,0);return[apps,l.reduce((t,s)=>t+s.g,0),l.reduce((t,s)=>t+s.a,0),apps?(l.reduce((t,s)=>t+s.r*s.apps,0)/apps).toFixed(2):'-']}
+const crTile=(k,i,name,sub,club)=>`<button class="crtile" data-cr="${k}" data-i="${i}"><span>${crest({name:club,color:col(club)},48)}</span><b>${name}</b><small>${sub}</small></button>`;
+const crSg=v=>v>0?'+'+v:v,crCl=v=>v>0?'up':v<0?'dn':'',crNum=(v,l,c='')=>`<div><b class="${c}">${v}</b><span>${l}</span></div>`,crBox=(t,x,c='')=>`<div class="card ${c}">${t?`<h2>${t}</h2>`:''}${x}</div>`;
+const crClubTile=(c,i)=>crTile('join',i,esc(c.n),`${c.lg}${crGap(c)>3?'<br>Minutes will be scarce':''}`,c.n);
+function crRender(){
+ const el=$('#crbody');
+ if(!CR){el.innerHTML=!CDB.length?crBox('Career mode','<p>clubs.csv did not load. Put it in the same folder as this page, then reload.</p>','crnew'):crBox('Create your player',`<label>Last name<input id="crn" maxlength="14" autocomplete="off"></label><label>Position<select id="crp">${POS.map(x=>`<option${x=='ST'?' selected':''}>${x}</option>`).join('')}</select></label><label>Nation<select id="crc">${NATS.map(x=>`<option>${x}</option>`).join('')}</select></label><span>Headshot</span><div class="crfaces">${FACES.map((_,i)=>`<button data-cr="face" data-i="${i}" class="swb${i==crFc?' sel':''}" aria-label="Headshot ${i+1}" aria-pressed="${i==crFc}">${crFace(i)}</button>`).join('')}</div>${crB('create','Create player')}`,'crnew');return}
+ const club=CR.club?CR.club.n:'Free agent',Z=CR.seasons,C=CR.caps,s=Z.at(-1),t=crSum(Z),R=CR.review;
+ const pc=card({...CR.p,cl:club},CR.pos,false,0,undefined,false).replace('<div class="ph"></div>',`<div class="ph">${crFace(CR.face,col(club))}</div>`).replace('>26/27<',`>${crYr(Z.length-(CR.phase=='play'||!s?0:1))}<`);
+ let act='';
+ if(CR.phase=='pick')act=crBox('Choose your first club',`<div class="crof">${CR.offers.map(crClubTile).join('')}</div>`);
+ if(CR.phase=='play')act=crBox('',`${crest({name:club,color:col(club)},48)}<div><h2>${crYr(Z.length)} season</h2>${esc(club)}, ${CR.club.lg}</div>${crB('play','Play season')}`,'crnext');
+ if(CR.phase=='end'||CR.phase=='done')act=crBox(`${s.yr} season review`,`<div class="crnums">${crNum(s.apps,'Apps')}${crNum(s.g,'Goals')}${crNum(s.a,'Assists')}${crNum(s.r.toFixed(2),'Rating')}${crNum(crSg(R.dv),'Overall',crCl(R.dv))}</div><p>Finished ${s.pos}${ordSuf(s.pos-1)} in the ${s.lg}.${s.T?` ${s.T.name}: ${s.T.res?`${s.T.res}, ${s.T.caps} caps, ${s.T.g} goals`:'not selected'}.`:''}</p>${s.won.length?`<div class="crchips crwon">${s.won.map(w=>`<span>🏆 ${w}</span>`).join('')}</div>`:''}${R.note?`<p>${R.note}</p>`:''}<div class="crchips">${R.ch.map(([k,v])=>`<span class="${crCl(v)}">${crSg(v)} ${k}</span>`).join('')||'<span>No attribute changes</span>'}</div>`);
+ if(CR.phase=='end'){const all=crClubs().filter(c=>c.n!=CR.club.n);
+  act+=crBox('Your next move',`${CR.released?`<p class="dn">${esc(club)} are letting you go.</p>`:''}<div class="crof">${CR.released?'':crTile('stay',0,'Stay',esc(club),club)}${CR.offers.map(crClubTile).join('')}</div>${CR.age>=32?`<div class="crrow">${crB('retire','Retire','r')}</div>`:''}`)}
+ if(CR.phase=='done')act+=crBox('Career complete','Your full record is below.');
+ const H=['Apps','Goals','Ast','Rating'];let head,rows;
+ if(CR.tab==1){head=['Club',...H];rows=[...new Set(Z.map(x=>x.club))].map(n=>[esc(n),...crSum(Z.filter(x=>x.club==n))])}
+ else if(CR.tab==2){const mx=k=>Math.max(...Z.map(x=>x[k]));head=['Career high','Best'];rows=s?[['Apps in a season',mx('apps')],['Goals in a season',mx('g')],['Assists in a season',mx('a')],['Season rating',mx('r')],['Overall',mx('o')],['Market value','£'+mx('v')+'M']]:[]}
+ else if(CR.tab==3){head=['Season','Club','Trophy'];rows=Z.flatMap(x=>x.won.map(w=>[x.yr,cd({name:x.club}),w]))}
+ else if(CR.tab==4){head=['Tournament','Result','Caps','Goals','Ast'];rows=C.list.map(x=>[x.name,x.res,x.caps,x.g,x.a])}
+ else{head=['Season','Club','Pos',...H];rows=Z.map(x=>[x.yr,cd({name:x.club}),x.pos,x.apps,x.g,x.a,x.r.toFixed(2)])}
+ el.innerHTML=`<div class="crg"><div>${crBox('',`<div class="crcard">${pc}</div><div>${crFlag(CR.nat)}${CR.nat}, age ${CR.age}</div><p class="crmedia">${esc(crMedia())}</p>`,'crside')}</div><div>${act}${crBox('',`<div class="crnums">${crNum(CR.phase=='done'?'-':crVal(),'Market value')}${crNum(t[0],'Career apps')}${crNum(t[1],'Career goals')}${crNum(C.c,`Caps (${C.g} goals)`)}</div>`)}${crBox('',`<div class="seg">${['Seasons','Clubs','Highs','Trophies','Country'].map((n,i)=>`<button class="${i==CR.tab?'on':''}" data-cr="tab" data-i="${i}">${n}</button>`).join('')}</div>${rows.length?crTable(head,rows):`<p>${CR.tab==3?'No trophies yet.':CR.tab==4?'No tournaments yet. They come every two years.':'Play your first season to start your record.'}</p>`}`)}<div class="crrow">${crB('new','New career','swb')}</div></div></div>`;
+}
+function crHome(){
+ $('#hmodes').insertAdjacentHTML('beforeend',`<div class="mode mc-c" data-go="career" role="button" tabindex="0" aria-label="Player career"><div class="tag">MODE 5</div><h3>PLAYER CAREER</h3><div class="viz crviz">${[0,1,3,5].map(i=>`<span>${crFace(i)}</span>`).join('')}</div><ul><li>Create a 17-year-old in any position</li><li>Grow or decline with every season</li><li>Move clubs across the world</li></ul><div class="mfoot"><button class="cta y">${CR?'CONTINUE':'PLAY'} ▶</button></div></div>`);
+}
+function crAct(e){
+ const b=e.target.closest('[data-cr]');if(!b)return;
+ const k=b.dataset.cr,i=+b.dataset.i,shut=()=>CRP.hidden=true;
+ if(k=='face'){crFc=i;document.querySelectorAll('.crfaces button').forEach((x,j)=>{x.classList.toggle('sel',j==i);x.setAttribute('aria-pressed',j==i)});return}
+ if(k=='create'){const n=$('#crn').value.replace(/[^\p{L} '-]/gu,'').trim();if(!n){$('#crn').focus();return}crCreate(n,$('#crp').value,$('#crc').value);Object.assign(CR,{seed:rnd(99),face:crFc,tab:0,caps:{c:0,g:0,list:[]}});crRender();scrollTo(0,0);return}
+ if(k=='join'){CR.club=CR.offers[i];CR.phase='play';shut()}
+ if(k=='stay'){CR.phase='play';shut()}
+ if(k=='play'){crPlay();return}
+ if(k=='tour'){crTour(0);return}
+ if(k=='done'){crDone();return}
+ if(k=='shot'){crShot(i);return}
+ if(k=='resume'){crRun();return}
+ if(k=='retire'){CR.phase='done';shut()}
+ if(k=='tab')CR.tab=i;
+ if(k=='new'){if(b.textContent!='Erase this career?'){b.textContent='Erase this career?';return}CR=null}
+ crRender();
+}
+$('#career').addEventListener('click',crAct);CRP.addEventListener('click',crAct);
 nav();show('data');
 fetch('players.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{load(t);if(P.length>=11)show(location.hash==='#cards'?'cards':'home')}).catch(()=>{$('.ldbar').hidden=true;$('#dmsg').innerHTML='<span class="warn">Could not read players.csv. Put it in the same folder as this HTML file and open the page through a local server: run python3 -m http.server in that folder, then visit http://localhost:8000/pixel-premier.html. Browsers block file access when you double-click the HTML.</span>'});
 </script><script>

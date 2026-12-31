@@ -1,0 +1,152 @@
+Club,League,Rating,Reputation,Development
+PSG,Ligue 1,88,99,80
+Real Madrid,La Liga,87,99,82
+Bayern Munich,Bundesliga,87,99,82
+Barcelona,La Liga,86,99,96
+Manchester City,Premier League,86,92,84
+Liverpool,Premier League,84,92,78
+Manchester United,Premier League,81,91,82
+Arsenal,Premier League,86,90,85
+Juventus,Serie A,81,90,75
+AC Milan,Serie A,81,89,74
+Inter,Serie A,85,88,68
+Atletico Madrid,La Liga,83,86,70
+Chelsea,Premier League,82,86,86
+Borussia Dortmund,Bundesliga,81,83,94
+Tottenham Hotspur,Premier League,80,83,78
+Napoli,Serie A,82,81,62
+Benfica,Primeira Liga,79,81,94
+Ajax,Eredivisie,76,81,97
+Aston Villa,Premier League,81,80,74
+Porto,Primeira Liga,79,80,89
+Roma,Serie A,79,80,70
+Bayer Leverkusen,Bundesliga,81,79,87
+Newcastle United,Premier League,80,79,70
+Marseille,Ligue 1,79,79,68
+Sporting CP,Primeira Liga,79,78,95
+RB Leipzig,Bundesliga,79,76,95
+Athletic Club,La Liga,79,76,91
+PSV,Eredivisie,78,76,90
+Lazio,Serie A,78,76,68
+Lyon,Ligue 1,77,76,89
+Sevilla,La Liga,75,76,78
+Monaco,Ligue 1,78,75,93
+Everton,Premier League,76,75,74
+Valencia,La Liga,75,75,85
+Al Hilal,Saudi Pro League,80,74,50
+Atalanta,Serie A,79,74,89
+Feyenoord,Eredivisie,76,74,87
+Leeds United,Premier League,75,74,73
+Villarreal,La Liga,79,73,82
+Brighton & Hove Albion,Premier League,78,73,93
+Real Betis,La Liga,78,73,70
+Al Nassr,Saudi Pro League,78,73,45
+VfB Stuttgart,Bundesliga,78,72,86
+Real Sociedad,La Liga,77,72,90
+Lille,Ligue 1,77,72,90
+Eintracht Frankfurt,Bundesliga,77,72,88
+Nottingham Forest,Premier League,77,72,66
+West Ham United,Championship,73,72,80
+Hamburger SV,Bundesliga,73,72,76
+Borussia Monchengladbach,Bundesliga,74,71,78
+Crystal Palace,Premier League,77,70,82
+Fiorentina,Serie A,76,70,72
+Werder Bremen,Bundesliga,74,70,76
+Inter Miami,MLS,74,70,66
+RC Lens,Ligue 1,77,69,82
+Fulham,Premier League,76,69,68
+Torino,Serie A,75,69,76
+Sunderland,Premier League,74,69,81
+AFC Bournemouth,Premier League,77,68,84
+Bologna,Serie A,77,68,78
+Al Ittihad,Saudi Pro League,77,68,45
+Brentford,Premier League,76,68,83
+OGC Nice,Ligue 1,76,68,80
+1. FC Koln,Bundesliga,73,68,79
+Schalke,Bundesliga,71,68,84
+Wolverhampton Wanderers,Championship,71,68,72
+Al Ahli,Saudi Pro League,77,66,48
+Rennes,Ligue 1,74,66,91
+Espanyol,La Liga,73,66,82
+Celta Vigo,La Liga,75,65,80
+Parma,Serie A,73,65,78
+Southampton,Championship,71,65,90
+Deportivo La Coruna,La Liga,71,65,76
+Freiburg,Bundesliga,75,64,85
+Strasbourg,Ligue 1,74,64,86
+Braga,Primeira Liga,74,64,82
+Osasuna,La Liga,74,64,80
+Udinese,Serie A,74,64,80
+Union Berlin,Bundesliga,74,64,68
+Malaga,La Liga,71,64,78
+LA Galaxy,MLS,69,64,62
+TSG Hoffenheim,Bundesliga,75,63,84
+Mainz 05,Bundesliga,74,63,80
+AZ Alkmaar,Eredivisie,72,63,93
+Como,Serie A,77,62,80
+Brest,Ligue 1,75,62,72
+Toulouse,Ligue 1,74,62,84
+Getafe,La Liga,73,62,68
+Vitoria SC,Primeira Liga,72,62,82
+Cagliari,Serie A,72,62,72
+Ipswich Town,Premier League,72,62,70
+LAFC,MLS,72,62,68
+Sassuolo,Serie A,73,61,82
+Paris FC,Ligue 1,73,61,78
+FC Augsburg,Bundesliga,73,61,72
+Rayo Vallecano,La Liga,73,61,70
+AJ Auxerre,Ligue 1,72,61,80
+Levante,La Liga,71,61,75
+Burnley,Championship,71,61,65
+Alaves,La Liga,72,60,74
+Genoa,Serie A,72,60,70
+Coventry City,Premier League,71,60,72
+Sheffield United,Championship,69,60,68
+Monza,Serie A,73,59,72
+FC Lorient,Ligue 1,72,59,78
+Norwich City,Championship,68,59,80
+Lecce,Serie A,72,58,76
+Le Havre,Ligue 1,71,58,82
+Twente,Eredivisie,70,58,80
+FC Utrecht,Eredivisie,70,58,78
+Racing Santander,La Liga,70,58,74
+Elche,La Liga,70,58,72
+Seattle Sounders,MLS,69,58,75
+Middlesbrough,Championship,69,58,72
+Angers,Ligue 1,71,57,74
+Venezia,Serie A,71,57,70
+SC Heerenveen,Eredivisie,70,57,82
+Hull City,Premier League,70,57,66
+Atlanta United,MLS,68,57,70
+Frosinone,Serie A,71,56,74
+Troyes,Ligue 1,70,56,76
+SC Paderborn,Bundesliga,70,56,74
+FC Groningen,Eredivisie,69,56,80
+New York City FC,MLS,68,56,74
+Stoke City,Championship,66,56,67
+Famalicao,Primeira Liga,70,55,84
+Rio Ave,Primeira Liga,69,55,76
+Sparta Rotterdam,Eredivisie,68,55,76
+NEC Nijmegen,Eredivisie,69,54,74
+Le Mans,Ligue 1,69,54,72
+Maritimo,Primeira Liga,67,54,72
+Chicago Fire,MLS,67,54,65
+Willem II,Eredivisie,66,54,75
+Gil Vicente,Primeira Liga,69,53,75
+Go Ahead Eagles,Eredivisie,68,53,72
+ADO Den Haag,Eredivisie,65,53,72
+SV Elversberg,Bundesliga,70,52,75
+Estoril Praia,Primeira Liga,68,52,78
+Santa Clara,Primeira Liga,68,52,72
+PEC Zwolle,Eredivisie,66,52,74
+Moreirense,Primeira Liga,69,51,72
+Casa Pia,Primeira Liga,68,51,72
+Nacional,Primeira Liga,67,51,72
+Estrela da Amadora,Primeira Liga,67,51,72
+Fortuna Sittard,Eredivisie,67,51,70
+Arouca,Primeira Liga,68,50,70
+Excelsior,Eredivisie,67,50,74
+SC Cambuur,Eredivisie,66,50,72
+Academico de Viseu,Primeira Liga,65,48,70
+Alverca,Primeira Liga,65,48,70
+Telstar,Eredivisie,64,48,68
