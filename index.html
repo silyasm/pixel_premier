@@ -1192,6 +1192,7 @@ nav button:not([data-t="home"]){display:none!important}
 .crviz{display:flex;justify-content:center;align-items:center;gap:8px}.crviz span{width:44px;height:44px}
 .crct b{font-size:10px;line-height:1.5}.crnote{color:var(--m);font-size:13px}.crx{background:#2d250d;box-shadow:inset 0 0 0 2px #7a5c14;padding:6px 12px;margin:10px 0;text-align:left;color:var(--y);font-size:13px}.crx p{margin:6px 0}.crctx{color:var(--m);font-size:13px;margin:0 0 6px}.crstake{font-weight:600;margin:0 0 10px}.crspark{display:block;width:100%;height:56px;margin-top:12px;background:#0f121b}
 .crmeter{position:relative;height:28px;background:#0f121b;margin:12px 0;box-shadow:inset 0 0 0 2px var(--ln)}.crzone{position:absolute;top:0;bottom:0;background:#3ddc8466;box-shadow:inset 0 0 0 2px var(--g)}.crmark{position:absolute;top:-4px;bottom:-4px;left:0;width:6px;margin-left:-3px;background:var(--y)}.crtag{font:400 8px/1.6 'Press Start 2P',monospace;color:var(--c);margin:0 0 6px}.crpick button small{display:block;margin-top:4px;font-weight:400;opacity:.75}
+.crbox.wide{width:min(940px,100%);text-align:left;max-height:90vh;overflow:auto}.crbox.wide h2{justify-content:flex-start}.crbox .sm{text-align:left}.crbox .sgrid{margin:10px 0}.crcard .fc{cursor:pointer}.crsty{display:grid;gap:6px;justify-items:center;margin-top:12px;padding-top:12px;border-top:2px solid var(--ln)}.crsty small{font:400 7px 'Press Start 2P',monospace;color:var(--c)}.crsty b{font:400 10px 'Press Start 2P',monospace;color:var(--y)}.crsty button{padding:8px 12px;font-size:12px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="logo" id="logo" role="button" tabindex="0" title="Main menu"><span class="ball">⚽</span>PIXEL <span>PREMIER</span></div>
 <nav id="nav"><button data-t="home"><b>M</b>Menu</button><button data-t="squad"><b>1</b>Squad</button><button data-t="roulette"><b>2</b>Roulette</button><button data-t="season"><b>3</b>Season</button><button data-t="cards"><b>4</b>Cards</button><button data-t="draft"><b>5</b>Draft</button><button data-t="career"><b>6</b>Career</button></nav>
@@ -4867,7 +4868,7 @@ function crCreate(name,pos,nat){
  const target=65+rnd(6);
  if(pos!='GK'){const d=target-ovr(p,pos);Object.keys(w).forEach(k=>p[k]=Math.round(p[k]+d))}
  p.gk=pos=='GK'?target:10+rnd(8);
- CR={p,pos,nat,age:17,pot:78+rnd(10)+rnd(9),seasons:[],club:null,phase:'pick',last:{}};
+ CR={p,pos,nat,arch:(ARCH[AKEY[pos]||pos]||ARCH.ST)[0].n,age:17,pot:78+rnd(10)+rnd(9),seasons:[],club:null,phase:'pick',last:{}};
  if(pos!='GK'){let n=0;while(crO()<65&&n++<9)Object.keys(w).forEach(k=>p[k]++);while(crO()>70&&n++<18)Object.keys(w).forEach(k=>p[k]--)}
  crComp();
  const all=crClubs(),pl=all.filter(c=>c.lg=='Premier League');let home=all.filter(c=>c.co==nat);CR.offers=[];CR.cts={};
@@ -5073,7 +5074,7 @@ function crPlay(){
  const games=c.g+eu;
  const gap=Math.max(0,-diff-crEdge(c)),share0=clamp((gap<=0?.93:gap<=3?.93-.11*gap:Math.max(.06,.32-(gap-4)*.045))*(diff>=3?1:Math.min(1,.7+(CR.age-17)*.1+(CR.age<=21?clamp((c.dev-70)/125,0,.2):0)))+(Math.random()-.5)*.08,.03,.97),share=clamp(Math.max(share0,CR.contract&&CR.contract.club==c.n?CR.contract.f*(.9+Math.random()*.1):0)*(CR.ptMod||1),.02,.97);
  const apps=Math.round(games*share*clamp(1+form*.6,.7,1.15)*(Math.random()<.1?.55+Math.random()*.3:1));
- const exG=GR[CR.pos]/.45*.75*Math.exp((o-92)/18),exA=AR[CR.pos]*Math.exp((o-85)/22);
+ const exG=GR[CR.pos]/.45*.75*Math.exp((o-92)/18)*crArch().g,exA=AR[CR.pos]*Math.exp((o-85)/22)*crArch().a;
  const boost=(1+form*.4)*(1+(c.str-79)*.008)*(1+(c.e-1)*.4)*(.65+.35*share);
  const g=Math.min(pois(apps*Math.min(.82,exG*boost)),Math.round(apps*.95)),a=pois(apps*exA*boost);
  const base=6.55+clamp(diff*.025,-.25,.35)+form*.25+(c.e-1)*.3,r=base;
@@ -5252,7 +5253,7 @@ const CR_EV={
    for(let k=0;k<c.length;k++){t-=wt[k];if(t<=0){alt=c[k];break}}
    const o=crO(),no=Math.round(ovr(CR.p,alt)),nm=crMgr(),old=CR.pos;
    return{title:'New manager, new role',text:`${nm} has taken charge at ${esc(CR.club.n)} and sees you as a ${alt}, not a ${old}. In that role your stats would rate you ${no} overall, against ${o} now.`,opts:[
-    {t:`Become a ${alt}`,sub:`Overall ${o} to ${no}`,fn:()=>{CR.pos=alt;CR.p.pos=[alt];crComp();CR.devBoost=true;return`You retrain as a ${alt}. Your overall is now ${crO()}.`}},
+    {t:`Become a ${alt}`,sub:`Overall ${o} to ${no}`,fn:()=>{CR.pos=alt;CR.p.pos=[alt];CR.arch=(ARCH[AKEY[alt]||alt]||ARCH.ST)[0].n;crComp();CR.devBoost=true;return`You retrain as a ${alt}. Your overall is now ${crO()}.`}},
     {t:`Stay a ${old}`,sub:'The manager is unhappy: fewer minutes',fn:()=>{CR.ptMod=.82;return`${nm} is not pleased. Expect fewer minutes this season.`}}]};
   }},
   {w:2,build(){
@@ -5310,6 +5311,57 @@ function crLeagueMove(pos){
  CR.promo=true;CR.seasons.at(-1).won.push(`Promotion to the ${to}`);
  return`${c.n} finished ${crOrd(pos)} in the ${from} and are promoted to the ${to}.`;
 }
+
+/* ---------- playing styles and stat growth ---------- */
+const KN={bc:'Ball Control',bal:'Balance',car:'Carrying',com:'Composure',fin:'Finishing',lsh:'Long Shots',cro:'Crossing',spa:'Short Passing',vis:'Vision',hed:'Heading',tck:'Tackling',awr:'Awareness',spd:'Speed',gk:'Goalkeeping'};
+const AKEY={RB:'LB',RWB:'LWB',RM:'LM',RW:'LW'};
+const PHYS={spd:1,bal:.7,car:.4,bc:.2};
+const _A=(n,d,g,a,f)=>({n,d,g,a,f});
+const ARCH={
+ GK:[_A('Shot Stopper','Reflexes and positioning. Goalkeeping keeps climbing.',1,1,{gk:1.25,spd:.3}),_A('Sweeper Keeper','Rushes off the line and plays with his feet. Speed holds up longer.',1,1,{gk:1,spd:1.8})],
+ CB:[_A('Stopper','Wins tackles and aerial battles.',1,1,{tck:1.7,hed:1.7,awr:1.2,spd:1,spa:.4,vis:.4}),_A('Ball-Playing CB','Starts attacks from the back.',.9,1.2,{spa:1.9,vis:1.9,awr:1.2,car:1.4,com:1.3,bc:1.3,hed:.8,tck:.8}),_A('Sweeper','Reads the game and cleans up behind the line.',1,1,{awr:1.8,spd:1.5,tck:1.2,hed:.8,spa:1.1}),_A('Aerial Dominator','A giant in both boxes.',1.2,.8,{hed:2,bal:1.4,tck:1.2,awr:1.3,spd:.3})],
+ LB:[_A('Attacking Full-back','Overlaps and delivers.',1,1.3,{cro:1.8,spd:1.5,car:1.4,bc:1.3,spa:1.1,tck:.8,awr:.9}),_A('Defensive Full-back','Locks down his flank.',.8,.8,{tck:1.7,awr:1.7,hed:1.4,spd:1,cro:.4,car:.6}),_A('Inverted Full-back','Steps into midfield to control play.',.9,1.2,{spa:1.8,vis:1.7,awr:1.2,bc:1.4,car:1.1,cro:.6})],
+ LWB:[_A('Crossing Wing-back','Bombs up and down the touchline.',1,1.3,{cro:1.8,spd:1.4,car:1.4,spa:1,tck:1}),_A('Two-way Wing-back','Covers every blade of grass.',1,1,{tck:1.4,awr:1.4,spd:1.4,car:1.3,cro:1.2,spa:1}),_A('Attacking Wing-back','Plays almost as a winger.',1.2,1.15,{car:1.6,bc:1.5,spd:1.3,cro:1.3,tck:.7,awr:.8})],
+ CDM:[_A('Anchor','Screens the back four.',.8,.9,{tck:1.6,awr:1.7,hed:1.3,spa:.9,vis:.8}),_A('Regista','Dictates play from deep.',.9,1.3,{spa:1.8,vis:1.8,com:1.5,lsh:1.2,tck:.7}),_A('Ball Winner','Hunts the ball in packs.',.9,.9,{tck:1.8,spd:1.3,car:1.2,awr:1.2,bal:1.2,spa:.7})],
+ CM:[_A('Box-to-Box','Tireless in both boxes.',1.1,1,{awr:1.3,tck:1.3,car:1.3,spd:1.2,lsh:1.2,spa:1,fin:.8}),_A('Deep-Lying Playmaker','Passes open defences.',.8,1.3,{spa:1.7,vis:1.8,com:1.4,lsh:.9,tck:.8,spd:.5}),_A('Ball Winner','Breaks up play.',.8,.9,{tck:1.8,awr:1.6,bal:1.3,hed:1.5,spa:.8,vis:.6}),_A('Advanced Playmaker','Creates from the half spaces.',1,1.25,{vis:1.7,spa:1.3,bc:1.4,car:1.4,com:1.2,tck:.6})],
+ CAM:[_A('Playmaker','Sees passes others do not.',.85,1.4,{vis:1.9,spa:1.6,bc:1.3,com:1.2,fin:.6}),_A('Shadow Striker','Arrives late and scores.',1.25,.8,{fin:1.7,lsh:1.5,com:1.3,spd:1.2,vis:.8}),_A('Dribbling Trequartista','Beats players for fun.',1,1.1,{bc:1.7,car:1.7,bal:1.4,spd:1.1,vis:1.1})],
+ LM:[_A('Wide Midfielder','Stretches play and crosses.',.9,1.2,{cro:1.6,spa:1.2,spd:1,car:1.2}),_A('Wide Playmaker','Drifts inside to create.',.9,1.3,{vis:1.6,spa:1.5,bc:1.4,lsh:1.2,cro:.5}),_A('Tracking Winger','Works both ways.',.8,1,{tck:1.6,awr:1.6,spd:1.4,cro:1.0})],
+ LW:[_A('Inside Forward','Cuts in and shoots.',1.15,.9,{fin:1.6,com:1.3,lsh:1.3,car:1.2,bc:1.2,cro:.4}),_A('Traditional Winger','Hits the byline and crosses.',.8,1.3,{cro:1.9,spd:1.5,car:1.3,bc:1.2,spa:1,fin:.5}),_A('Playmaking Winger','Creates from wide.',.85,1.3,{vis:1.7,spa:1.6,bc:1.4,car:1.1,cro:1.2,spd:.8}),_A('Speedster','Runs in behind.',1,1,{spd:1.9,car:1.6,bal:1.2,bc:1})],
+ ST:[_A('Poacher','Lives in the box.',1.12,.8,{fin:1.8,com:1.5,lsh:.8,hed:1,bc:.6,car:.5,spd:.8,spa:.6,vis:.6}),_A('Target Man','Wins everything in the air.',1.05,1,{hed:2,fin:1.2,bal:1.6,com:1,spd:.3,bc:.7,car:.4,spa:1.1}),_A('Pacey Striker','Runs the channels.',1.05,1.1,{spd:1.8,car:1.6,bc:1.3,fin:1,com:.7,hed:.4,bal:.8}),_A('Complete Forward','Good at everything.',1,1.15,{fin:1.2,com:1.2,bc:1.2,vis:1.4,spa:1.4,lsh:1.1,spd:.9,hed:.9})],
+ CF:[_A('Second Striker','Plays off the main man.',1.08,1,{fin:1.5,lsh:1.4,spd:1.2,bc:1.2,car:1.2}),_A('Deep-Lying Forward','Drops deep to link play.',.85,1.35,{vis:1.8,spa:1.7,bc:1.4,com:1.2,fin:.8,spd:.5}),_A('Advanced Forward','Attacks the last line.',1.12,.85,{fin:1.4,com:1.3,spd:1.3,hed:1})]
+};
+const crArch=()=>{const L=ARCH[AKEY[CR.pos]||CR.pos]||ARCH.ST;return L.find(a=>a.n==CR.arch)||L[0]};
+const crStyleTags=a=>{const e=Object.entries(a.f),up=e.filter(x=>x[1]>=1.3).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>KN[x[0]]),dn=e.filter(x=>x[1]<=.6).map(x=>KN[x[0]]);return[up,dn]};
+function crGrow(d,age){
+ const A=crArch(),pos=CR.pos,gk=pos=='GK';
+ const keys=gk?['gk','spd']:[...new Set([...Object.keys(W[pos]),...Object.keys(A.f)])];
+ const wt=k=>gk?(k=='gk'?.9:.1):(W[pos][k]||.04),am=k=>A.f[k]??1;
+ const norm=keys.reduce((s,k)=>s+wt(k),0)/keys.reduce((s,k)=>s+wt(k)*am(k),0);
+ keys.forEach(k=>{
+  const ph=PHYS[k]||0;let m=am(k)*norm;
+  if(d>0)m*=age>=26?(1-.75*ph)+.25*(1-ph):age<=21?1+.3*ph:1;
+  else m*=1+1.2*ph-.35*(1-ph);
+  const nz=(Math.random()+Math.random()-1)*1.1;
+  CR.p[k]=clamp(Math.round(CR.p[k]+d*m+nz-(k=='spd'&&age>30?.8:0)),20,99);
+ });
+}
+function crPopW(title,body){CRP.innerHTML=`<div class="crbox wide" role="dialog" aria-modal="true"><h2>${title}</h2>${body}</div>`;CRP.hidden=false}
+function crStylePop(){
+ const L=ARCH[AKEY[CR.pos]||CR.pos]||ARCH.ST,cur=crArch().n;
+ const pct=v=>(v>=1?'+':'')+Math.round((v-1)*100)+'%';
+ crPopW(`Player style: ${CR.pos}`,`<p class="crnote">Your style steers which stats grow each season and how you play. You can change it at the start of every season.</p><div class="sgrid">${L.map((a,i)=>{const[up,dn]=crStyleTags(a);return`<button class="sm${a.n==cur?' on':''}" data-cr="setstyle" data-i="${i}"><div><b>${a.n}</b><p>${a.d}</p></div><div class="fitcol"><small>Grows: ${up.join(', ')||'evenly'}</small><small>Slower: ${dn.join(', ')||'none'}</small><small>Goals ${pct(a.g)}, assists ${pct(a.a)}</small></div></button>`}).join('')}</div><div class="crrow">${crB('pclose','Close','swb')}</div>`);
+}
+function crDetail(){
+ const club=CR.club?CR.club.n:'Free agent',Z=CR.seasons,s=Z.at(-1),p={...CR.p,cl:club},pos=CR.pos,o=Math.round(ovr(p,pos)),t=tier(o,p);
+ const barCol=v=>v>=85?'var(--y)':v>=75?'var(--g)':v>=65?'var(--c)':v>=55?'var(--o)':'var(--r)';
+ const stList=pos=='GK'?[['GK',p.gk],['SPD',p.spd],['DRI',p.dri],['PAS',p.pas],['DEF',p.def]]:[['SPD',p.spd],['DRI',p.dri],['SHO',p.sho],['PAS',p.pas],['DEF',p.def]];
+ const bar=v=>`style="width:${Math.max(0,Math.min(100,v))}%;background:${barCol(v)}"`;
+ const sub=`<div class="pdet-sec"><h3>SUB-ATTRIBUTES</h3><div class="pdet-subgrid">${SUB_GROUPS.map(([lbl,key,subs])=>`<div class="pdet-subbox"><div class="pdet-subhead"><span>${lbl}</span><b>${p[key]}</b></div>${subs.map(([k,name])=>{const v=p[k]??p[key];return`<div class="pdet-subrow"><span>${name}</span><em>${v}</em><i><b ${bar(v)}></b></i></div>`}).join('')}</div>`).join('')}</div></div>`;
+ const chips=[pos,...(ALT[pos]||[])].filter(x=>x=='GK'||W[x]).map(x=>`<span class="pdet-pos g-${PG[x]}"><b>${x}</b><em>${Math.round(ovr(p,x))}</em></span>`).join('');
+ const card0=card(p,pos,false,0,'',false).replace('<div class="ph"></div>',`<div class="ph">${crFace(CR.face,col(club))}</div>`).replace('>26/27<',`>${crYr(Z.length-(CR.phase=='play'||!s?0:1))}<`);
+ const A=crArch(),ch=CR.review&&CR.review.ch&&CR.review.ch.length?`<div class="pdet-sec"><h3>LAST SEASON'S CHANGES</h3><div class="crchips">${CR.review.ch.map(([k,v])=>`<span class="${v>0?'up':'dn'}">${esc(k)} ${v>0?'+':''}${v}</span>`).join('')}</div></div>`:'';
+ crPopW(esc(CR.p.n),`<div class="pdet"><div class="pdet-card">${card0}</div><div class="pdet-info"><div class="pdet-club">${crest({name:club,color:col(club)},28)}<div><strong>${esc(club)}</strong><small>${CR.nat} · age ${CR.age}</small></div><span class="pdet-tier t-${t}">${t.toUpperCase()}</span></div><div class="pdet-sec"><h3>STYLE: ${A.n.toUpperCase()}</h3><p class="crnote">${A.d}</p></div><div class="pdet-sec"><h3>ATTRIBUTES</h3><div class="pdet-stats">${stList.map(([k,v])=>`<span>${k}</span><i><b ${bar(v)}></b></i><em>${v}</em>`).join('')}</div></div>${sub}<div class="pdet-sec"><h3>POSITION RATINGS</h3><div class="pdet-posgrid">${chips}</div></div>${ch}</div></div><div class="crrow">${crB('pclose','Close','swb')}</div>`);
+}
 function crFinish(){
  const S=SIM,age=CR.age,o=crO(),m=S.w-S.l,r=+clamp(S.r+m*.05,5.5,9.2).toFixed(2),before=crSubs();
  let d=(age<=20?3.1:age<=23?2.4:age<=26?1.2:age<=29?.2:age<=31?-.8:age<=33?-1.6:-2.6)+(r-6.75)*(r<6.75?5:2.5)+m*.35+(S.apps<S.games*.35?-1.6*(age<=23?clamp((90-CR.club.dev)/30,0,1):1):0)+(age<=23?(CR.club.dev-78)/18:0)+(Math.random()-.5)*2.4,note='';
@@ -5318,7 +5370,7 @@ function crFinish(){
  if(d>0)d*=clamp((CR.pot-o)/8,0,1);
  if(CR.devBoost){d+=1.8;CR.devBoost=false}
  d=clamp(d,-4,4);
- (CR.pos=='GK'?['gk','spd']:Object.keys(W[CR.pos])).forEach(k=>CR.p[k]=clamp(Math.round(CR.p[k]+d+Math.random()-.5-(k=='spd'&&age>30?1.5:0)),20,99));
+ crGrow(d,age);
  crComp();
  const team=crTeam(S,r),{I,T}=crIntl(S);
  if(T&&T.res=='Winners')team.won.push(T.name);
@@ -5483,7 +5535,7 @@ function crRender(){
  const el=$('#crbody');
  if(!CR){el.innerHTML=!CDB.length||!Object.keys(NDB).length?crBox('Career mode','<p>clubs.csv or nations.csv did not load. Put both in the same folder as this page, then reload.</p>','crnew'):crBox('Create your player',`<label>Last name<input id="crn" maxlength="14" autocomplete="off"></label><label>Position<select id="crp">${POS.map(x=>`<option${x=='ST'?' selected':''}>${x}</option>`).join('')}</select></label><label>Nation<select id="crc">${NATS.map(x=>`<option>${x}</option>`).join('')}</select></label><span>Headshot</span><div class="crfaces">${FACES.map((_,i)=>`<button data-cr="face" data-i="${i}" class="swb${i==crFc?' sel':''}" aria-label="Headshot ${i+1}" aria-pressed="${i==crFc}">${crFace(i)}</button>`).join('')}</div>${crB('create','Create player')}`,'crnew');return}
  const club=CR.club?CR.club.n:'Free agent',Z=CR.seasons,C=CR.caps,s=Z.at(-1),t=crSum(Z),R=CR.review;
- const pc=card({...CR.p,cl:club},CR.pos,false,0,undefined,false).replace('<div class="ph"></div>',`<div class="ph">${crFace(CR.face,col(club))}</div>`).replace('>26/27<',`>${crYr(Z.length-(CR.phase=='play'||!s?0:1))}<`);
+ const pc=card({...CR.p,cl:club},CR.pos,false,0,undefined,false).replace('<div class="ph"></div>',`<div class="ph">${crFace(CR.face,col(club))}</div>`).replace('>26/27<',`>${crYr(Z.length-(CR.phase=='play'||!s?0:1))}<`).replace('<button class="fc','<button data-cr="card" title="See detailed stats" class="fc');
  let act='';
  if(CR.phase=='pick')act=crBox('Choose your first club',`<div class="crof">${CR.offers.map(crClubTile).join('')}</div>`);
  if(CR.phase=='play')act=crBox('',`${crest({name:club,color:col(club)},48)}<div><h2>${crYr(Z.length)} season</h2>${esc(club)}, ${CR.club.lg}${CR.contract?`<br><small>${crCtLine(CR.contract)}</small>`:''}</div>${crB('play','Play season')}`,'crnext');
@@ -5498,7 +5550,7 @@ function crRender(){
  else if(CR.tab==4){more=Z.length?crTable(['Season','Regular','Tourney','Total','Goals'],Z.map(x=>[x.yr,x.I.caps,x.I.tc,x.I.caps+x.I.tc,x.I.g+x.I.tg])):'';head=['Tournament','Result','Caps','Goals','Ast'];rows=C.list.map(x=>[x.name,x.res,x.caps,x.g,x.a])}
  else{head=['Season','Club','Pos',...H];rows=Z.map(x=>[x.yr,cd({name:x.club}),x.pos,x.apps,x.g,x.a,x.r.toFixed(2)])}
  if(CR.tab==2&&s){const tot=crSum(Z.filter(x=>x.club==s.club)),m=crRec(s.club);rows.push([`${esc(s.club)} apps record`,`${tot[0]} of ${m.apps}`],[`${esc(s.club)} goals record`,`${tot[1]} of ${m.g}`])}
- el.innerHTML=`<div class="crg"><div>${crBox('',`<div class="crcard">${pc}</div><div>${crFlag(CR.nat)}${CR.nat}, age ${CR.age}</div><p class="crmedia">${esc(crMedia())}</p>`,'crside')}</div><div>${act}${crBox('',`<div class="crnums">${crNum(CR.phase=='done'?'-':crVal(),'Market value')}${crNum(t[0],'Career apps')}${crNum(t[1],'Career goals')}${crNum(C.c,`Caps (${C.g} goals)`)}</div>`)}${crBox('',`<div class="seg">${['Seasons','Clubs','Highs','Trophies','Country'].map((n,i)=>`<button class="${i==CR.tab?'on':''}" data-cr="tab" data-i="${i}">${n}</button>`).join('')}</div>${more}${rows.length?crTable(head,rows):`<p>${CR.tab==3?'No trophies yet.':CR.tab==4?'No tournaments yet. They come every two years.':'Play your first season to start your record.'}</p>`}`)}<div class="crrow">${crB('new','New career','swb')}</div></div></div>`;
+ el.innerHTML=`<div class="crg"><div>${crBox('',`<div class="crcard">${pc}</div><div>${crFlag(CR.nat)}${CR.nat}, age ${CR.age}</div><div class="crsty"><small>STYLE</small><b>${esc(crArch().n)}</b><button class="swb" data-cr="style"${CR.phase=='play'||CR.phase=='pick'?'':' disabled'}>Change style</button>${CR.phase=='play'||CR.phase=='pick'?'':'<small>Change it at the start of the season</small>'}</div><p class="crmedia">${esc(crMedia())}</p>`,'crside')}</div><div>${act}${crBox('',`<div class="crnums">${crNum(CR.phase=='done'?'-':crVal(),'Market value')}${crNum(t[0],'Career apps')}${crNum(t[1],'Career goals')}${crNum(C.c,`Caps (${C.g} goals)`)}</div>`)}${crBox('',`<div class="seg">${['Seasons','Clubs','Highs','Trophies','Country'].map((n,i)=>`<button class="${i==CR.tab?'on':''}" data-cr="tab" data-i="${i}">${n}</button>`).join('')}</div>${more}${rows.length?crTable(head,rows):`<p>${CR.tab==3?'No trophies yet.':CR.tab==4?'No tournaments yet. They come every two years.':'Play your first season to start your record.'}</p>`}`)}<div class="crrow">${crB('new','New career','swb')}</div></div></div>`;
 }
 function crHome(){
  $('#hmodes').insertAdjacentHTML('beforeend',`<div class="mode mc-c" data-go="career" role="button" tabindex="0" aria-label="Player career"><div class="tag">MODE 5</div><h3>PLAYER CAREER</h3><div class="viz crviz">${[0,1,3,5].map(i=>`<span>${crFace(i)}</span>`).join('')}</div><ul><li>Create a 17-year-old in any position</li><li>Grow or decline with every season</li><li>Move clubs across the world</li></ul><div class="mfoot"><button class="cta y">${CR?'CONTINUE':'PLAY'} ▶</button></div></div>`);
@@ -5518,6 +5570,10 @@ function crAct(e){
  if(k=='ev'){const ev=CREV,o=ev.opts[i];CREV=null;const res=o.fn();if(res===null)return;crPop(ev.title,`<p>${res}</p>${crB('evdone','Continue')}`);return}
  if(k=='evdone')shut()
  if(k=='stop'){crStop();return}
+ if(k=='style'){crStylePop();return}
+ if(k=='setstyle'){const L=ARCH[AKEY[CR.pos]||CR.pos]||ARCH.ST;CR.arch=L[i].n;shut()}
+ if(k=='card'){crDetail();return}
+ if(k=='pclose')shut()
  if(k=='play'){crPlay();return}
  if(k=='tour'){crTour(0);return}
  if(k=='done'){crDone();return}
