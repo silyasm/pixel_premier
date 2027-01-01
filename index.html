@@ -5437,7 +5437,9 @@ function crFinish(){
  if(s90>=2)d=Math.min(d,.2)-.9*(s90-1);
  if(s90>=3){d=Math.min(d,0)-(1.5+Math.random()*1.5);note=(note+' The years at the very top are taking their toll.').trim()}
  else if(wear>.6&&age>=27&&!note)note='Years of heavy minutes are starting to catch up with you.';
- d=clamp(d,-4,bo||el?5:4);
+ if(age>=31&&age<=32)d=Math.min(d,.5);
+ if(age>=33){const cap=age>=36?-2.2:age>=35?-1.6:age>=34?-1:-.4;d=Math.min(d,cap-Math.random()*.8);if(!note)note=age>=35?'Father Time is catching up with you.':'You are not the player you once were.'}
+ d=clamp(d,age>=36?-5:-4,bo||el?5:4);
  crGrow(d,age);
  crComp();
  const team=crTeam(S,r),{I,T}=crIntl(S);
