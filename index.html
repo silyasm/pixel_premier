@@ -5366,10 +5366,16 @@ function crFinish(){
  const S=SIM,age=CR.age,o=crO(),m=S.w-S.l,r=+clamp(S.r+m*.05,5.5,9.2).toFixed(2),before=crSubs();
  let d=(age<=20?3.1:age<=23?2.4:age<=26?1.2:age<=29?.2:age<=31?-.8:age<=33?-1.6:-2.6)+(r-6.75)*(r<6.75?5:2.5)+m*.35+(S.apps<S.games*.35?-1.6*(age<=23?clamp((90-CR.club.dev)/30,0,1):1):0)+(age<=23?(CR.club.dev-78)/18:0)+(Math.random()-.5)*2.4,note='';
  const roll=Math.random();
- if(age<=27&&d>0&&roll<.2){d=0;note='Your development stalled this year.'}else if(age<=23&&r>=7&&roll>.9){d+=1.8;note='A breakthrough year.'}
+ const tp=!!TOP5[CR.club.lg]&&crGiant(CR.club)&&S.apps>=S.games*.5,bo=tp&&age<=24&&r>=7.6,sm=!tp&&age<=24&&r>=7.6&&S.apps>=S.games*.5;
+ CR.elite=tp&&r>=7.8?(CR.elite||0)+1:0;
+ const el=CR.elite>=2&&age<=29;
+ if(age<=27&&d>0&&roll<.2&&!bo&&!sm){d=0;note='Your development stalled this year.'}else if(age<=23&&r>=7&&roll>.9){d+=1.8;note='A breakthrough year.'}
+ if(bo){d+=(r-7.4)*2.5;CR.pot=Math.min(95,Math.max(CR.pot,o+(r>=8?10:6)));note='A breakout season at the top. Scouts call you a future star.'}
+ if(sm){d+=(r-7.4)*1.2;CR.pot=Math.max(CR.pot,Math.min(86,o+4));note='A strong season. Clubs are starting to notice you.'}
+ if(el){d+=.5+(CR.elite-2)*.3;CR.pot=Math.min(97,Math.max(CR.pot,o+8,CR.elite>=3?94:92));note=(note+' You are now among the best players in the world.').trim()}
  if(d>0)d*=clamp((CR.pot-o)/8,0,1);
  if(CR.devBoost){d+=1.8;CR.devBoost=false}
- d=clamp(d,-4,4);
+ d=clamp(d,-4,bo||el?5:4);
  crGrow(d,age);
  crComp();
  const team=crTeam(S,r),{I,T}=crIntl(S);
@@ -5404,7 +5410,7 @@ function crAwards(x,games){
  const share=Math.min(1,CR.club.g/games),A=x.awards=[];
  if(Math.round(x.g*share)>22)A.push('Golden Boot');
  if(Math.round(x.a*share)>10)A.push('Playmaker Award');
- if(crGiant(CR.club)&&x.o>=92&&x.r>=7.9)A.push("Ballon d'Or");
+ if(crGiant(CR.club)&&x.o>=90&&x.r>=7.8)A.push("Ballon d'Or");
  const all=crSum(CR.seasons.filter(s=>s.club==x.club)),m=crRec(x.club);
  if(all[0]>=m.apps&&all[0]-x.apps<m.apps)A.push(`${x.club} appearance record`);
  if(all[1]>=m.g&&all[1]-x.g<m.g)A.push(`${x.club} scoring record`);
