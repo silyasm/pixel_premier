@@ -1191,6 +1191,7 @@ nav button:not([data-t="home"]){display:none!important}
 .crg h3{font:9px 'Press Start 2P',monospace;color:var(--m);margin:18px 0 0}
 .crviz{display:flex;justify-content:center;align-items:center;gap:8px}.crviz span{width:44px;height:44px}
 .crct b{font-size:10px;line-height:1.5}.crnote{color:var(--m);font-size:13px}.crx{background:#2d250d;box-shadow:inset 0 0 0 2px #7a5c14;padding:6px 12px;margin:10px 0;text-align:left;color:var(--y);font-size:13px}.crx p{margin:6px 0}.crctx{color:var(--m);font-size:13px;margin:0 0 6px}.crstake{font-weight:600;margin:0 0 10px}.crspark{display:block;width:100%;height:56px;margin-top:12px;background:#0f121b}
+.crmeter{position:relative;height:28px;background:#0f121b;margin:12px 0;box-shadow:inset 0 0 0 2px var(--ln)}.crzone{position:absolute;top:0;bottom:0;background:#3ddc8466;box-shadow:inset 0 0 0 2px var(--g)}.crmark{position:absolute;top:-4px;bottom:-4px;left:0;width:6px;margin-left:-3px;background:var(--y)}.crtag{font:400 8px/1.6 'Press Start 2P',monospace;color:var(--c);margin:0 0 6px}.crpick button small{display:block;margin-top:4px;font-weight:400;opacity:.75}
 </style></head><body><div class="wrap">
 <header class="top"><div class="logo" id="logo" role="button" tabindex="0" title="Main menu"><span class="ball">⚽</span>PIXEL <span>PREMIER</span></div>
 <nav id="nav"><button data-t="home"><b>M</b>Menu</button><button data-t="squad"><b>1</b>Squad</button><button data-t="roulette"><b>2</b>Roulette</button><button data-t="season"><b>3</b>Season</button><button data-t="cards"><b>4</b>Cards</button><button data-t="draft"><b>5</b>Draft</button><button data-t="career"><b>6</b>Career</button></nav>
@@ -4847,7 +4848,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const crO=()=>Math.round(ovr(CR.p,CR.pos));
 const crYr=n=>`${26+n}/${27+n}`;
 let CDB=[];
-const crClubs=()=>CDB;
+const crClubs=()=>CR&&CR.ovObj?CDB.map(c=>CR.ovObj[c.n]||c):CDB;
 const CO_ALIAS={'united states':'USA','united states of america':'USA','us':'USA','korea republic':'South Korea','republic of korea':'South Korea','korea':'South Korea','republic of ireland':'Ireland','cote d\'ivoire':'Ivory Coast','côte d\'ivoire':'Ivory Coast','holland':'Netherlands','the netherlands':'Netherlands','uk':'England'};
 const crCo=v=>{v=(v||'').trim();return CO_ALIAS[v.toLowerCase()]||v};
 const LEAG=l=>LG[l]||[18,'',1.15];
@@ -5032,16 +5033,19 @@ function crLoanPitch(c){
 }
 const crLocked=()=>!!(CR.contract&&CR.contract.lock&&CR.contract.left>0&&!CR.released);
 const crCtLine=ct=>`£${ct.wage}K/wk · ${ct.role} · ${ct.left} yr${ct.left==1?'':'s'} left${ct.lock&&ct.left>0?' · locked in':''}`;
+function crLockP(c){
+ const di=clamp((c.dev-68)/25,0,1),lo=clamp((84-c.str)/22,0,1);
+ return clamp(.08+.16*di+.14*lo+.25*di*lo+(CR.age<=23?.08:0),.08,.65);
+}
 function crContract(c){
  const o=crO(),a=CR.age,g=crGap(c),ri=g<=-2?0:g<=1?1:g<=4?2:g<=7?3:4,R=CR_ROLES[ri];
  const lgm=c.lg=='Saudi Pro League'?1.5:c.lg=='MLS'?.9:c.lg=='Championship'?.6:1;
  let wage=4*Math.exp((o-65)*.1)*(.55+c.rep/100)*lgm*(a<=18?.7:1)*(.9+Math.random()*.2);
  let years=a>=34?1+rnd(2):a>=31?1+rnd(3):a<=20?3+rnd(3):2+rnd(4);
  const ct={club:c.n,lg:c.lg,role:R.n,rt:R.t,f:R.f,years};
- if(Math.random()<1/3){
-  const kind=pick(['sign','perf','lock']);
-  if(kind=='lock'){ct.lock=true;wage*=1.15;if(years<2)years=2}
-  else if(kind=='sign')ct.sign=Math.max(1,Math.round(wage*(6+rnd(5))));
+ if(Math.random()<crLockP(c)){ct.lock=true;wage*=1.15;if(years<2)years=2}
+ if(Math.random()<.2){
+  if(Math.random()<.5)ct.sign=Math.max(1,Math.round(wage*(6+rnd(5))));
   else ct.pb=GR[CR.pos]>=.16||AR[CR.pos]>=.2?{u:'goal or assist',v:Math.max(1,Math.round(wage*.12))}:{u:'appearance',v:Math.max(1,Math.round(wage*.08))};
  }
  ct.wage=Math.max(1,Math.round(wage));ct.years=ct.left=years;
@@ -5058,21 +5062,22 @@ function crPitch(c){
  const row=(l,v)=>`<div><b>${v}</b><span>${l}</span></div>`,x=[];
  if(ct.sign)x.push(`Signing bonus: £${ct.sign}K paid on signing.`);
  if(ct.pb)x.push(`Performance bonus: £${ct.pb.v}K per ${ct.pb.u}.`);
- if(ct.lock)x.push(`Release clause: you are locked in for all ${ct.years} years unless the club decides to release you. Wage includes a 15% premium for the commitment.`);
+ if(ct.lock)x.push(`Release clause: you are locked in for all ${ct.years} years unless the club decides to release you. Wage includes a 15% premium for the commitment.${c.dev>=80?' They back their development and want you for the long term.':''}`);
+ if(ct.mgr)x.push(`${ct.mgr} is in charge there and wants you. Your playing time has been upgraded.`);
  crPop('Contract offer',`<div>${crest({name:c.n,color:col(c.n)},48)}</div><p>${esc(c.n)}, ${esc(c.lg)}</p><div class="crnums crct">${row('Wage','£'+ct.wage+'K/wk')}${row('Playing time',ct.role)}${row('Length',ct.years+(ct.years==1?' year':' years'))}</div><p class="crnote">${ct.rt}</p>${x.length?`<div class="crx">${x.map(t=>`<p>${t}</p>`).join('')}</div>`:''}<div class="crrow">${crB('sign','Sign contract')}${crB('decline','Decline','r')}</div>`);
 }
 function crPlay(){
  document.activeElement.blur();
  const c=CR.club,o=crO(),diff=o-c.str,form=(Math.random()+Math.random()-1)*.55;
- const eu=/MLS|Saudi|Champ/.test(c.lg)?0:c.str>=83?12+rnd(6):c.str>=80?8+rnd(5):c.str>=78?6+rnd(3):0;
+ const eu=LOWL.test(c.lg)?0:c.str>=83?12+rnd(6):c.str>=80?8+rnd(5):c.str>=78?6+rnd(3):0;
  const games=c.g+eu;
- const gap=Math.max(0,-diff-crEdge(c)),share0=clamp((gap<=0?.93:gap<=3?.93-.11*gap:Math.max(.06,.32-(gap-4)*.045))*(diff>=3?1:Math.min(1,.7+(CR.age-17)*.1+(CR.age<=21?clamp((c.dev-70)/125,0,.2):0)))+(Math.random()-.5)*.08,.03,.97),share=Math.max(share0,CR.contract&&CR.contract.club==c.n?CR.contract.f*(.9+Math.random()*.1):0);
+ const gap=Math.max(0,-diff-crEdge(c)),share0=clamp((gap<=0?.93:gap<=3?.93-.11*gap:Math.max(.06,.32-(gap-4)*.045))*(diff>=3?1:Math.min(1,.7+(CR.age-17)*.1+(CR.age<=21?clamp((c.dev-70)/125,0,.2):0)))+(Math.random()-.5)*.08,.03,.97),share=clamp(Math.max(share0,CR.contract&&CR.contract.club==c.n?CR.contract.f*(.9+Math.random()*.1):0)*(CR.ptMod||1),.02,.97);
  const apps=Math.round(games*share*clamp(1+form*.6,.7,1.15)*(Math.random()<.1?.55+Math.random()*.3:1));
  const exG=GR[CR.pos]/.45*.75*Math.exp((o-92)/18),exA=AR[CR.pos]*Math.exp((o-85)/22);
  const boost=(1+form*.4)*(1+(c.str-79)*.008)*(1+(c.e-1)*.4)*(.65+.35*share);
  const g=Math.min(pois(apps*Math.min(.82,exG*boost)),Math.round(apps*.95)),a=pois(apps*exA*boost);
  const base=6.55+clamp(diff*.025,-.25,.35)+form*.25+(c.e-1)*.3,r=base;
- SIM={apps,games,g,a,r,r0:r,base,t:0,m:0,w:0,l:0,eg:0,ea:0,cg:0,ca:0,adj:0,mom:0,pg:apps*exG,pa:apps*exA,hist:[],marks:[],at:apps<5?[]:apps<15?[20,42]:[14,30,46]};
+ SIM={apps,games,g,a,r,r0:r,base,t:0,m:0,w:0,l:0,eg:0,ea:0,cg:0,ca:0,adj:0,mom:CR.startMom||0,pg:apps*exG,pa:apps*exA,hist:[],marks:[],at:apps<5?[]:apps<15?[20,42]:[14,30,46]};CR.startMom=0;
  crRun();
 }
 const crForm=m=>m>=1.5?['On fire','up']:m>=.5?['Good','up']:m>-.5?['Steady','']:m>-1.5?['Poor','dn']:['Slump','dn'];
@@ -5116,37 +5121,202 @@ function crRun(){
   if(SIM.t>=60){clearInterval(crT);crSettle();setTimeout(crFinish,700)}
  },110);
 }
+const crAt=k=>clamp(((CR.p[k]??60)-45)/50,0,1);
+const L3=['Left','Middle','Right'],P6=['Top left','Top middle','Top right','Low left','Low middle','Low right'];
+const ATN={sho:'shooting',pas:'passing',def:'defending',dri:'dribbling',gk:'goalkeeping',spd:'speed'};
+const crTri=x=>{x=x%2;return x<1?x:2-x};
+function crPool(){
+ const p=CR.pos,M=(q,type,o,k,a)=>({q,type,o,k,a});
+ const pen=M('Take a penalty','hint',P6,'g'),tm=(q,a,k)=>M(q,'time',null,k,a);
+ if(p=='GK')return[M('Save the penalty','hint',L3,'d'),M('One on one: which way will he go?','luck',['Left','Right'],'d'),tm('A shot is fired at the corner','gk','d'),M('A cross comes in. What do you do?','choice',[['Punch it clear',.72,'gk',.2,.8],['Claim it',.5,'gk',.6,1.3],['Stay on your line',.62,'gk',.3,1]],'d')];
+ if(/ST|CF/.test(p))return[pen,tm('Through on goal. Time your shot','sho','g'),M('One on one with the keeper','luck',['Chip','Round him','Slot it low'],'g'),M('Half a chance on the edge of the area','choice',[['Shoot first time',.42,'sho',.5,1.3],['Take a touch and pick your spot',.5,'sho',.3,1],['Lay it off to the runner',.7,'pas',.2,.8,'a']],'g'),tm('Free header at the back post','sho','g')];
+ if(/W$|LM|RM/.test(p)&&!/WB/.test(p))return[M('Beat your full back','choice',[['Take him on',.4,'dri',.6,1.4],['Play a one-two',.62,'pas',.3,1],['Cross early',.55,'pas',.3,.9]],'a'),tm('Whip in the cross','pas','a'),pen,M('Which way will the full back jockey you?','luck',['Cut inside','Go outside','Cross early'],'a'),tm('Cut inside and curl one','sho','g')];
+ if(/CAM|^CM/.test(p))return[tm('Weight the killer pass','pas','a'),M('Pick the killer pass','luck',L3,'a'),tm('Free kick on the edge of the box','sho','g'),M('Space opens up 25 yards out','choice',[['Shoot',.22,'sho',.6,1.6,'g'],['Thread the pass',.5,'pas',.5,1.2],['Recycle possession',.8,'pas',.1,.6]],'a')];
+ if(p=='CB')return[M('The striker runs at you. Which way?','luck',['Left','Right'],'d'),M('Cross coming in: where do you head it off?','hint',['Near post','Far post'],'d'),tm('Last-ditch tackle','def','d'),M('The striker gets in behind','choice',[['Step up for offside',.45,'def',.5,1.3],['Drop and track him',.62,'def',.3,1],['Foul him tactically',.78,'def',.05,.6]],'d')];
+ if(p=='CDM')return[M('Cut out the pass','luck',L3,'d'),M('The playmaker turns. Which way?','hint',['Left','Right'],'d'),tm('Break up the attack','def','d'),M('Counter attack: you win the ball','choice',[['Hoof it forward',.6,'pas',.2,.7],['Play the quick pass',.5,'pas',.5,1.2,'a'],['Carry it yourself',.42,'dri',.5,1.3,'a']],'d')];
+ return[M('Which way will the winger go?','luck',['Inside','Outside'],'d'),tm('Overlap and deliver','pas','a'),M('The winger is isolated against you','choice',[['Show him inside',.58,'def',.3,1],['Show him outside',.52,'def',.3,1],['Tackle now',.4,'def',.6,1.4]],'d'),M('Cross coming in: near or far post?','hint',['Near post','Far post','Cut back'],'d')];
+}
 function crMoment(){
- const p=CR.pos,L=['Left','Middle','Right'];
- const pen=['Take a penalty',['Top left','Top middle','Top right','Low left','Low middle','Low right'],'g'];
- const set=p=='GK'?[['Save the penalty',['Dive left','Stay central','Dive right'],'d'],['One on one: which way will he go?',['Left','Right'],'d']]
- :/ST|CF/.test(p)?[pen,['One on one with the keeper',['Chip','Round him','Slot it low'],'g']]
- :/W$|LM|RM/.test(p)&&!/WB/.test(p)?[['Beat your full back',['Cut inside','Go outside','Cross early'],'a'],pen]
- :/CAM|^CM/.test(p)?[['Pick the killer pass',L,'a'],['Free kick on the edge of the box',['Top left','Over the wall','Top right'],'g']]
- :p=='CB'?[['The striker runs at you. Which way?',['Left','Right'],'d'],['Cross coming in: where do you head it off?',['Near post','Far post'],'d']]
- :p=='CDM'?[['Cut out the pass',L,'d'],['The playmaker turns. Which way?',['Left','Right'],'d']]
- :[['Which way will the winger go?',['Inside','Outside'],'d'],['Overlap and deliver',['Near post','Far post','Cut back'],'a']];
- const m=set[SIM.m%set.length];SIM.cur=m;
- crPop('Big moment!',`${crStakes()}<p>${m[0]}</p><div class="${m[2]=='d'&&p!='GK'?'pitch':'crgoal'} crpick" style="--n:${m[1].length==2?2:3}">${m[1].map((x,i)=>`<button class="swb" data-cr="shot" data-i="${i}">${x}</button>`).join('')}</div>`);
+ const p=CR.pos,pool=crPool(),S=SIM;S.used=S.used||[];
+ let c=pool.map((_,i)=>i).filter(i=>!S.used.includes(i));if(!c.length){S.used=[];c=pool.map((_,i)=>i)}
+ const pref=c.filter(i=>pool[i].type!=S.last),i=pick(pref.length?pref:c),m=pool[i];S.used.push(i);S.last=m.type;S.cur=m;
+ const tag={luck:'LUCK: pure guess',hint:'READ THE PLAY: use the scouting report',choice:'DECISION: your stats set the odds',time:'TIMING: your stats set the zone'}[m.type];
+ let body='';
+ if(m.type=='time'){m.a=m.a.trim();m.c=.2+Math.random()*.6;m.w=.12+crAt(m.a)*.24;
+  body=`<div class="crmeter"><i class="crzone" style="left:${((m.c-m.w/2)*100).toFixed(1)}%;width:${(m.w*100).toFixed(1)}%"></i><b class="crmark"></b></div><p class="crnote">Stop the marker in the green zone. Your ${ATN[m.a]} sets its size (${Math.round(m.w*100)}%).</p><button class="y" data-cr="stop">${m.k=='g'?'Strike!':m.k=='a'?'Play it!':'Commit!'}</button>`}
+ else if(m.type=='choice')body=`<div class="crpick" style="--n:1">${m.o.map((o,j)=>`<button class="swb" data-cr="shot" data-i="${j}">${o[0]} (${Math.round(clamp(o[1]+(crAt(o[2])-.5)*o[3],.08,.92)*100)}%)</button>`).join('')}</div>`;
+ else{
+  if(m.type=='hint'){const n=m.o.length==6?3:m.o.length;m.h=rnd(n);const sd=m.o.length==6?L3[m.h]:m.o[m.h];body=`<p class="crnote">Scouting report: ${m.k=='g'?'the keeper has gone':'he has favoured'} ${sd.toLowerCase()} in 3 of his last 4.</p>`}
+  body+=`<div class="${m.k=='d'&&p!='GK'?'pitch':'crgoal'} crpick" style="--n:${m.o.length==2?2:3}">${m.o.map((x,j)=>`<button class="swb" data-cr="shot" data-i="${j}">${x}</button>`).join('')}</div>`}
+ crPop('Big moment!',`${crStakes()}<p class="crtag">${tag}</p><p>${m.q}</p>${body}`);
+ if(m.type=='time')crMeterStart();
+}
+function crMeterStart(){
+ const M=SIM.cur,mk=document.querySelector('#crpop .crmark');if(!mk)return;M.t0=performance.now();
+ const step=()=>{if(M.done||CRP.hidden||!mk.isConnected)return;M.pos=crTri((performance.now()-M.t0)/1100);mk.style.left=M.pos*100+'%';M.raf=requestAnimationFrame(step)};step();
+}
+function crStop(){
+ const M=SIM.cur;if(!M||M.done)return;M.done=true;cancelAnimationFrame(M.raf);
+ const pos=crTri((performance.now()-M.t0)/1100),d=Math.abs(pos-M.c),ok=d<=M.w/2,pf=d<=M.w*.15;
+ crOutcome(ok,M.k,ok?(pf?'Perfect timing! ':'Good timing. ')+(M.k=='g'?'Goal!':M.k=='a'?'Assist!':'You win it.'):'Mistimed. '+(M.k=='g'?'It goes wide.':M.k=='a'?'The pass is cut out.':'You are beaten.'),ok&&pf?1.3:1);
 }
 function crShot(i){
- const[,o,t]=SIM.cur,x=rnd(o.length==6?3:o.length),pen=o.length==6;
- const ok=t=='d'?i==x:(pen?i%3:i)!=x;
+ const m=SIM.cur;let ok,msg,w=1,kind=m.k;
+ if(m.type=='choice'){
+  const o=m.o[i],p=clamp(o[1]+(crAt(o[2])-.5)*o[3],.08,.92);kind=o[5]||m.k;w=o[4];ok=Math.random()<p;
+  msg=ok?(kind=='g'?'It flies in! Goal!':kind=='a'?'Perfect. Assist!':'Superb. You win it.'):(kind=='g'?'It does not come off. No goal.':kind=='a'?'The ball never reaches him.':'Beaten. It did not work.');
+ }else{
+  const n=m.o.length==6?3:m.o.length,col=j=>m.o.length==6?j%3:j,opp=m.type=='hint'&&Math.random()<.62?m.h:rnd(n),nm=m.o.length==6?L3[opp]:m.o[opp];
+  ok=kind=='d'?col(i)==opp:col(i)!=opp;
+  msg=kind=='d'?(ok?'You read it perfectly.':`Wrong call. It was ${nm.toLowerCase()}.`):kind=='g'?(ok?'Goal!':m.o.length==6?'Saved! The keeper guessed right.':'Saved!'):(ok?'Assist! Perfectly done.':'Read and blocked.');
+ }
+ crOutcome(ok,kind,msg,w);
+}
+function crOutcome(ok,t,msg,w=1){
  SIM.m++;ok?SIM.w++:SIM.l++;
  if(ok&&t=='g')SIM.eg++;if(ok&&t=='a')SIM.ea++;
  const rb=crRt(SIM),bd=rb<6.6,gd=rb>=7.1;
- SIM.mom=clamp(ok?Math.max(SIM.mom,0)+(bd?1.4:gd?1.1:1):Math.min(SIM.mom,0)-(gd?.7:bd?1.1:.9),-2,2.5);
+ SIM.mom=clamp(ok?Math.max(SIM.mom,0)+(bd?1.4:gd?1.1:1)*w:Math.min(SIM.mom,0)-(gd?.7:bd?1.1:.9)*w,-2,2.5);
  SIM.adj=clamp(SIM.adj+(ok?.08:-.08),-1.1,1.1);SIM.marks.push([SIM.t,ok]);
- const msg=t=='d'?(ok?'You read it perfectly.':`Wrong call. It was ${o[x].toLowerCase()}.`):t=='g'?(ok?'Goal!':pen?'Saved! The keeper guessed right.':'Saved!'):(ok?'Assist! Perfectly done.':'Read and blocked.');
  crPop(ok?'Brilliant!':'Denied',`<p class="${ok?'up':'dn'}">${msg}</p>${crFx(ok,bd,gd)}${crB('resume','Continue season')}`);
 }
 function crSubs(){return Object.fromEntries((CR.pos=='GK'?[['gk','goalkeeping'],['spd','speed']]:[['spd','speed'],...SUB_GROUPS.flatMap(g=>g[2].map(x=>[x[0],x[1].toLowerCase()]))]).map(([k,n])=>[n,CR.p[k]]))}
+
+/* ---------- rare career events ---------- */
+let CREV=null;
+const crMgr=()=>pick(['M.','R.','J.','A.','L.','T.'])+' '+pick(['Halvorsen','Brandt','Okonkwo','Valdez','Moretti','Lindqvist','Carrow','Duvall','Tanaka','Ferreira']);
+const crKeys=()=>CR.pos=='GK'?['gk','spd']:Object.keys(W[CR.pos]);
+const crBump=d=>{crKeys().forEach(k=>CR.p[k]=clamp(Math.round(CR.p[k]+d),20,99));crComp()};
+const ALT={ST:['CF','LW','RW','CAM'],CF:['ST','CAM','LW'],LW:['RW','ST','CAM','LM'],RW:['LW','ST','CAM','RM'],CAM:['CM','CF','LW','RW'],CM:['CDM','CAM'],CDM:['CM','CB'],CB:['CDM','LB','RB'],LB:['LWB','CB','LM'],RB:['RWB','CB','RM'],LM:['LW','CM'],RM:['RW','CM'],LWB:['LB','LM'],RWB:['RB','RM']};
+function crBoostRole(ct){
+ const i=Math.max(0,CR_ROLES.findIndex(x=>x.n==ct.role)-1),R=CR_ROLES[i];
+ ct.role=R.n;ct.f=Math.min(.95,Math.max(ct.f,R.f)+.05);ct.rt=R.t;
+}
+const CR_EV={
+ forced:{build(){
+  return{title:'Relegation fire sale',text:`${esc(CR.club.n)} were relegated and must cut costs. They are listening to offers for you, but you could stay if you take a pay cut.`,opts:[
+   {t:'Take a 40% pay cut and stay',sub:'Lower wage, but you stay',fn:()=>{
+    let ct=CR.contract;
+    if(ct&&ct.left>0){ct.wage=Math.max(1,Math.round(ct.wage*.6));ct.lock=false}
+    else{ct=crContract(CR.club);ct.wage=Math.max(1,Math.round(ct.wage*.6));delete ct.lock;CR.contract=ct}
+    return`You accept a pay cut to £${ct.wage}K a week and stay to help the club bounce back.`}},
+   {t:'Leave the club',sub:'See who comes in for you',fn:()=>{CR.released=true;crOffers(CR.seasons.at(-1).r);return`${esc(CR.club.n)} will sell you. Clubs are already asking about you.`}}]};
+ }},
+ end:[
+  {w:3,build(){
+   const o=crO(),L=crClubs().filter(c=>c.n!=CR.club.n&&crGap(c)<=4&&c.str>=o-3&&c.str<=o+8);
+   if(!L.length||crLocked())return null;
+   const t=pick(L),nm=crMgr();
+   return{title:'Manager sacked',text:`${esc(CR.club.n)} have sacked ${nm}. He has taken over at ${esc(t.n)} (${esc(t.lg)}) and wants you to follow him.`,opts:[
+    {t:`Follow ${nm}`,sub:'Likely a bigger role at his new club',fn:()=>{const ct=crContract(t);crBoostRole(ct);ct.mgr=nm;CR.cts[t.n]=ct;crPitch(t);return null}},
+    {t:'Stay and look around',sub:'Keep your options open',fn:()=>`You turn him down politely and look at what else is out there.`}]};
+  }},
+  {w:2,build(){
+   const s=CR.seasons.at(-1);if(!s||s.r<7||crLocked()||CR.loan||CR.released)return null;
+   const L=crClubs().filter(c=>c.lg==CR.club.lg&&c.n!=CR.club.n&&Math.abs(c.str-CR.club.str)<=5);if(!L.length)return null;
+   const rv=pick(L);
+   return{title:'Rival club interested',text:`Your agent calls with a secret message. ${esc(rv.n)} want to sign you and have asked him to keep it quiet. Nobody at ${esc(CR.club.n)} knows.`,opts:[
+    {t:'Say no outright',sub:'Tell them you are not interested',fn:()=>'You turn them down and the secret stays between you and your agent.'},
+    {t:'Use it as leverage',sub:`Ask ${esc(CR.club.n)} for a better deal`,fn:()=>{
+     if(Math.random()<clamp(.42+(s.r-6.9)*.4,.3,.75)){
+      let ct=CR.contract;if(!ct||ct.left<=0)ct=CR.contract=crContract(CR.club);
+      ct.wage=Math.round(ct.wage*1.3);ct.left=Math.max(ct.left,3);crBoostRole(ct);
+      return`${esc(CR.club.n)} do not want to lose you. They offer a better contract: £${ct.wage}K a week, a bigger role and ${ct.left} more seasons.`;
+     }
+     CR.released=true;
+     crOffers(s.r);
+     const lim=CR.club.str-3;let O=CR.offers.filter(c=>c.str<=lim&&c.n!=rv.n);
+     if(O.length<2)O=O.concat(crClubs().filter(c=>c.n!=CR.club.n&&c.n!=rv.n&&c.str<=lim&&!O.includes(c)&&crGap(c)<=4).sort((x,y)=>y.str-x.str).slice(0,3-O.length));
+     if(!O.length)O=crClubs().filter(c=>c.n!=CR.club.n&&c.n!=rv.n).sort((x,y)=>x.str-y.str).slice(0,2);
+     CR.offers=O;
+     return`The story leaks. The fans turn on you and ${esc(CR.club.n)} freeze you out. You have to leave, and ${esc(rv.n)} no longer want to touch you. Only lesser clubs are calling now.`;
+    }}]};
+  }},
+  {w:2,build(){
+   return{title:'Summer training camp',text:'You have three weeks before the new season. How hard do you push?',opts:[
+    {t:'Intensive camp',sub:'Big gains, but a risk of a knock',fn:()=>{if(Math.random()<.6){crBump(2);return'You come back sharper. Your key stats rise by 2.'}crBump(-1);return'You pick up a knock and lose some sharpness. Your key stats drop by 1.'}},
+    {t:'Steady program',sub:'Small safe gain',fn:()=>{crBump(1);return'A solid summer. Your key stats rise by 1.'}}]};
+  }},
+  {w:1,build(){
+   const ct=CR.contract,s=CR.seasons.at(-1);if(!ct||ct.left<=0||ct.lock||!s||s.r<7||CR.released||CR.loan)return null;
+   return{title:'Agent wants a new deal',text:`Your agent thinks ${esc(CR.club.n)} are underpaying you.`,opts:[
+    {t:'Push for a new deal',sub:'55% they agree. Otherwise relations sour',fn:()=>{if(Math.random()<.55){ct.wage=Math.round(ct.wage*1.35);ct.left=Math.max(ct.left,3);return`The club agrees. You now earn £${ct.wage}K a week on a contract running ${ct.left} more seasons.`}ct.f=Math.max(0,ct.f-.12);return'The club refuses and the manager is annoyed. Expect fewer minutes.'}},
+    {t:'Keep quiet',sub:'No change',fn:()=>'You get on with it.'}]};
+  }}
+ ],
+ start:[
+  {w:3,build(){
+   if(CR.pos=='GK'||!ALT[CR.pos])return null;
+   const c=ALT[CR.pos].filter(x=>W[x]);if(!c.length)return null;
+   const wt=c.map((_,k)=>c.length-k);let t=Math.random()*wt.reduce((x,y)=>x+y,0),alt=c[0];
+   for(let k=0;k<c.length;k++){t-=wt[k];if(t<=0){alt=c[k];break}}
+   const o=crO(),no=Math.round(ovr(CR.p,alt)),nm=crMgr(),old=CR.pos;
+   return{title:'New manager, new role',text:`${nm} has taken charge at ${esc(CR.club.n)} and sees you as a ${alt}, not a ${old}. In that role your stats would rate you ${no} overall, against ${o} now.`,opts:[
+    {t:`Become a ${alt}`,sub:`Overall ${o} to ${no}`,fn:()=>{CR.pos=alt;CR.p.pos=[alt];crComp();CR.devBoost=true;return`You retrain as a ${alt}. Your overall is now ${crO()}.`}},
+    {t:`Stay a ${old}`,sub:'The manager is unhappy: fewer minutes',fn:()=>{CR.ptMod=.82;return`${nm} is not pleased. Expect fewer minutes this season.`}}]};
+  }},
+  {w:2,build(){
+   if(!CR.seasons.length||CR.loan)return null;
+   return{title:'Rival signed',text:`${esc(CR.club.n)} have signed a highly rated ${CR.pos} to compete for your place.`,opts:[
+    {t:'Train harder',sub:'+1 to key stats, slightly fewer minutes',fn:()=>{crBump(1);CR.ptMod=.92;return'You put in extra work. Your key stats rise by 1, but the new man takes some minutes.'}},
+    {t:'Demand guarantees',sub:'Risky: 55% he promises you minutes',fn:()=>{if(Math.random()<.55){CR.ptMod=1.05;return'The manager promises you a big role. Expect extra minutes.'}CR.ptMod=.8;return'The manager does not appreciate the pressure. Expect fewer minutes.'}}]};
+  }},
+  {w:2,build(){
+   return{title:'Pre-season push',text:'The pre-season friendlies are your chance to set the tone for the year.',opts:[
+    {t:'Go all out',sub:'65% you start on fire. Otherwise a slow start',fn:()=>{if(Math.random()<.65){CR.startMom=.9;return'You look sharp and start the season in great form.'}CR.startMom=-.5;return'You overdo it and pick up a niggle. The season starts slowly.'}},
+    {t:'Build gradually',sub:'Small safe boost',fn:()=>{CR.startMom=.25;return'You ease into the year and start with a little momentum.'}}]};
+  }}
+ ]
+};
+function crEvPick(ph){
+ const bag=CR_EV[ph].flatMap(e=>Array(e.w).fill(e)).sort(()=>Math.random()-.5),seen=new Set();
+ for(const e of bag){if(seen.has(e))continue;seen.add(e);const b=e.build();if(b)return b}
+ return null;
+}
+function crEvShow(ev){
+ CREV=ev;
+ crPop(ev.title,`<p>${ev.text}</p><div class="crpick" style="--n:1">${ev.opts.map((o,i)=>`<button class="swb" data-cr="ev" data-i="${i}">${o.t}<small>${o.sub}</small></button>`).join('')}</div>`);
+}
+function crEndEvent(){
+ if(CR.phase!='end'||CR.loanTo||CR.recall||CR.evDone==CR.seasons.length)return;
+ CR.evDone=CR.seasons.length;
+ if(CR.rel&&!CR.released&&Math.random()<.65){const ev=CR_EV.forced.build();if(ev){crEvShow(ev);return}}
+ if(Math.random()>.16)return;
+ const ev=crEvPick('end');if(ev)crEvShow(ev);
+}
+function crStart(){
+ if(!CR.seasons.length||Math.random()>.16)return false;
+ const ev=crEvPick('start');if(!ev)return false;
+ crEvShow(ev);return true;
+}
+
+const TOP5={'Premier League':'Championship','La Liga':'La Liga 2','Serie A':'Serie B','Bundesliga':'Bundesliga 2','Ligue 1':'Ligue 2'};
+const UPL=Object.fromEntries(Object.entries(TOP5).map(([a,b])=>[b,a]));
+const crOrd=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+function crSetLg(c,lg,ds,dr){
+ const[size,,e]=LEAG(lg),o={...c,lg,str:c.str+ds,rep:clamp(c.rep+dr,40,99),e,g:lg=='MLS'?34:(size-1)*2};
+ CR.ovObj=CR.ovObj||{};CR.ovObj[c.n]=o;return o;
+}
+function crLeagueMove(pos){
+ const c=CR.club,[size]=LEAG(c.lg);CR.rel=false;CR.promo=false;
+ let to=null,dir=0;
+ if(TOP5[c.lg]&&pos>size-3){to=TOP5[c.lg];dir=-1}
+ else if(UPL[c.lg]&&pos<=3){to=UPL[c.lg];dir=1}
+ if(!to)return'';
+ const from=c.lg,pool=crClubs().filter(x=>x.n!=c.n&&x.lg==to).sort((x,y)=>dir<0?y.str-x.str:x.str-y.str);
+ if(pool[0])crSetLg(pool[0],from,dir<0?2:-3,dir<0?1:-2);
+ CR.club=crSetLg(c,to,dir<0?-3:2,dir<0?-2:1);
+ if(dir<0){CR.rel=true;return`${c.n} finished ${crOrd(pos)} in the ${from} and are relegated to the ${to}.`}
+ CR.promo=true;CR.seasons.at(-1).won.push(`Promotion to the ${to}`);
+ return`${c.n} finished ${crOrd(pos)} in the ${from} and are promoted to the ${to}.`;
+}
 function crFinish(){
  const S=SIM,age=CR.age,o=crO(),m=S.w-S.l,r=+clamp(S.r+m*.05,5.5,9.2).toFixed(2),before=crSubs();
  let d=(age<=20?3.1:age<=23?2.4:age<=26?1.2:age<=29?.2:age<=31?-.8:age<=33?-1.6:-2.6)+(r-6.75)*(r<6.75?5:2.5)+m*.35+(S.apps<S.games*.35?-1.6*(age<=23?clamp((90-CR.club.dev)/30,0,1):1):0)+(age<=23?(CR.club.dev-78)/18:0)+(Math.random()-.5)*2.4,note='';
  const roll=Math.random();
  if(age<=27&&d>0&&roll<.2){d=0;note='Your development stalled this year.'}else if(age<=23&&r>=7&&roll>.9){d+=1.8;note='A breakthrough year.'}
  if(d>0)d*=clamp((CR.pot-o)/8,0,1);
+ if(CR.devBoost){d+=1.8;CR.devBoost=false}
  d=clamp(d,-4,4);
  (CR.pos=='GK'?['gk','spd']:Object.keys(W[CR.pos])).forEach(k=>CR.p[k]=clamp(Math.round(CR.p[k]+d+Math.random()-.5-(k=='spd'&&age>30?1.5:0)),20,99));
  crComp();
@@ -5156,7 +5326,7 @@ function crFinish(){
  crAwards(CR.seasons.at(-1),S.games);
  const ct=CR.contract,earn=ct?crPay(ct,S):0;CR.seasons.at(-1).earn=earn;CR.earn=(CR.earn||0)+earn;if(ct)ct.left--;
  const giant=crGiant(CR.club)&&age>=18&&(S.apps<S.games*.45||r<6.65),onLoan=!!CR.loan,first=!onLoan&&CR.seasons.length-(CR.since||0)==1,lc=giant&&first?crLoanClub():null;
- CR.loanTo=lc;CR.recall=null;
+ CR.loanTo=lc;CR.recall=null;CR.ptMod=1;
  CR.released=onLoan||lc?false:(giant||r<6.2||(age>20&&(r<6.5||S.apps<10||crO()<CR.club.str-8)));
  CR.age++;CR.phase=CR.age>=39?'done':'end';
  CR.seasons.at(-1).v=parseFloat(crVal().slice(1));
@@ -5168,6 +5338,7 @@ function crFinish(){
   if(good){CR.recall=L;ln=`Your loan at ${CR.club.n} went well. ${L.parent.n} want you back, and your value is now £${v}M.`}
   else{CR.released=true;ln=`${L.parent.n} have sold you after the loan: value £${v}M against £${L.buy}M paid, ${pf>=0?'a profit':'a loss'} of £${Math.abs(pf)}M for them.`}
  }
+ if(CR.phase=='end'){const mv=crLeagueMove(team.pos);if(mv)ln=(ln+' '+mv).trim()}
  if(CR.phase=='end')crOffers(r);
  note=(note+' '+ln).trim();
  const after=crSubs();
@@ -5186,17 +5357,22 @@ function crAwards(x,games){
  if(all[0]>=m.apps&&all[0]-x.apps<m.apps)A.push(`${x.club} appearance record`);
  if(all[1]>=m.g&&all[1]-x.g<m.g)A.push(`${x.club} scoring record`);
 }
-const crGiant=c=>c.rep>=85&&!/MLS|Saudi|Champ/.test(c.lg);
+const LOWL=/MLS|Saudi|Champ|Serie B|La Liga 2|Bundesliga 2|Ligue 2/;
+const crGiant=c=>c.rep>=85&&!LOWL.test(c.lg);
 function crOffers(r){
  const o=crO(),a=CR.age,reach=o+(a<=21?8:a<=25?6:a<=30?4:2)+Math.round((r-6.8)*4)-(CR.released?4:0);
  const all=crClubs().filter(c=>c.n!=CR.club.n).sort((x,y)=>x.str-y.str);CR.cts={};
- const rank=(l,t)=>l.map(c=>[-Math.abs(c.str-t)+Math.random()*7+(a<=22?(c.dev-70)/4:0)+(a>=31&&/MLS|Saudi|Serie A/.test(c.lg)?9:0),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+ const rank=(l,t)=>l.map(c=>[-Math.abs(c.str-t)+Math.random()*7+(a<=22?(c.dev-70)/4:0)+(a>=30&&/MLS|Saudi|Serie A/.test(c.lg)?9:0)+(a>=29&&c.co&&c.co==CR.nat?(a>=31?10:6):0),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
  let play=rank(all.filter(c=>crGap(c)<=3),o);if(!play.length)play=all.slice(0,3);
  const rest=rank(all.filter(c=>c!==play[0]&&c.str+Math.max(0,c.rep-85)/5<=Math.max(reach,play[0].str)),reach-2);
  const picks=[play[0],...rest.slice(0,1+rnd(2))];if(picks.length<2)picks.push(all.find(c=>c!==play[0]));
+ if(a>=30&&Math.random()<.7&&!picks.some(c=>c.co&&c.co==CR.nat)){
+  const hm=rank(all.filter(c=>c.co&&c.co==CR.nat&&c.str<=Math.max(reach+4,o)),o);
+  if(hm.length){if(picks.length>=3)picks[picks.length-1]=hm[0];else picks.push(hm[0])}
+ }
  CR.offers=picks.sort(()=>Math.random()-.5);
 }
-const LG={'Premier League':[20,'FA Cup',1],'La Liga':[20,'Copa del Rey',1],'Serie A':[20,'Coppa Italia',1],'Bundesliga':[18,'DFB-Pokal',1.08],'Ligue 1':[18,'Coupe de France',1.08],'Primeira Liga':[18,'Taça de Portugal',1.15],'Eredivisie':[18,'KNVB Cup',1.22],'Saudi Pro League':[18,"King's Cup",1.25],'MLS':[30,'US Open Cup',1.28],'Championship':[24,'',1.12]};
+const LG={'Premier League':[20,'FA Cup',1],'La Liga':[20,'Copa del Rey',1],'Serie A':[20,'Coppa Italia',1],'Bundesliga':[18,'DFB-Pokal',1.08],'Ligue 1':[18,'Coupe de France',1.08],'Primeira Liga':[18,'Taça de Portugal',1.15],'Eredivisie':[18,'KNVB Cup',1.22],'Saudi Pro League':[18,"King's Cup",1.25],'MLS':[30,'US Open Cup',1.28],'Championship':[24,'',1.12],'La Liga 2':[22,'',1.12],'Serie B':[20,'',1.12],'Bundesliga 2':[18,'',1.12],'Ligue 2':[20,'',1.12]};
 function crTeam(S,r){
  const c=CR.club,[size,cup]=LEAG(c.lg),lift=(r-6.8)*2*S.apps/S.games,roll=()=>(Math.random()+Math.random()-1)*4;
  const rivals=crClubs().filter(x=>x.lg==c.lg&&x.n!=c.n).map(x=>x.str),low=Math.min(c.str,...rivals);
@@ -5206,7 +5382,7 @@ function crTeam(S,r){
  if(S.apps){
   if(pos==1)won.push(c.lg=='MLS'?'MLS Cup':c.lg);
   if(cup&&Math.random()<.28*Math.exp((c.str+lift-top)/3))won.push(cup);
-  if(!/MLS|Saudi|Champ/.test(c.lg)&&c.str>=77){
+  if(!LOWL.test(c.lg)&&c.str>=77){
    const top2=c.str>=80,name=top2?'Champions League':'Europa League',p=Math.min(.45,(top2?.3:.2)*Math.exp((c.str+lift-(top2?87:79))/3)),x=Math.random();
    if(x<p)won.push(name);
    euro=`${name}: ${x<p?'Winners':x<p*1.7?'Runners-up':pick(['League phase','Last 16','Quarter-final','Semi-final'])}`;
@@ -5269,7 +5445,7 @@ function crIntl(S){
  C.c+=I.caps+I.tc;C.g+=I.g+I.tg;
  return{I,T};
 }
-function crDone(){CRP.hidden=true;crRender();scrollTo(0,0)}
+function crDone(){CRP.hidden=true;crRender();scrollTo(0,0);crEndEvent()}
 function crTour(i){
  const T=CR.tour,m=T.matches.slice(0,i),on=m.filter(x=>x.played),sum=k=>on.reduce((t,x)=>t+x[k],0),end=i>=T.matches.length;
  crPop(T.name,`<div class="crnums">${crNum(on.length,'Caps')}${crNum(sum('g'),'Goals')}${crNum(sum('a'),'Assists')}${crNum(on.length?(sum('rt')/on.length).toFixed(2):'-','Rating')}</div><div class="crmatches">${m.map(x=>`<div><span>${x.round}</span><b class="${x.res=='W'?'up':x.res=='L'?'dn':''}">${x.score}</b><span>${x.opp}</span><em>${!x.played?'Bench':[x.g&&`${x.g}G`,x.a&&`${x.a}A`].filter(Boolean).join(' ')}</em></div>`).join('')}</div>${end?`<p>${T.res=='Winners'?`🏆 ${CR.nat} are champions!`:T.res=='Group stage'?'Out in the group stage.':T.res=='Runners-up'?'Beaten in the final.':`Knocked out: ${T.res}.`}</p>${crB('done','Continue')}`:''}`);
@@ -5333,12 +5509,15 @@ function crAct(e){
  if(k=='face'){crFc=i;document.querySelectorAll('.crfaces button').forEach((x,j)=>{x.classList.toggle('sel',j==i);x.setAttribute('aria-pressed',j==i)});return}
  if(k=='create'){const n=$('#crn').value.replace(/[^\p{L} '-]/gu,'').trim();if(!n){$('#crn').focus();return}crCreate(n,$('#crp').value,$('#crc').value);Object.assign(CR,{seed:rnd(99),face:crFc,tab:0,caps:{c:0,g:0,list:[]}});crRender();scrollTo(0,0);return}
  if(k=='join'){crPitch(CR.offers[i]);return}
- if(k=='stay'){if(CR.contract&&CR.contract.left<=0){crPitch(CR.club);return}CR.phase='play';shut()}
- if(k=='sign'){CR.club=CR.pend.c;CR.contract=CR.pend.ct;CR.pend=null;CR.recall=null;CR.loanTo=null;CR.since=CR.seasons.length;CR.phase='play';CR.buy=parseFloat(crVal().slice(1));shut()}
+ if(k=='stay'){if(CR.contract&&CR.contract.left<=0){crPitch(CR.club);return}CR.phase='play';crStart()||shut()}
+ if(k=='sign'){CR.club=CR.pend.c;CR.contract=CR.pend.ct;CR.pend=null;CR.recall=null;CR.loanTo=null;CR.since=CR.seasons.length;CR.phase='play';CR.buy=parseFloat(crVal().slice(1));crStart()||shut()}
  if(k=='loan'){crLoanPitch(CR.loanTo);return}
- if(k=='goloan'){CR.loan={parent:CR.club,ct:CR.contract,buy:CR.buy||0};CR.club=CR.pend.c;CR.contract=CR.pend.ct;CR.pend=null;CR.loanTo=null;CR.since=CR.seasons.length;CR.phase='play';shut()}
- if(k=='return'){const L=CR.recall;CR.recall=null;CR.club=L.parent;CR.contract=L.ct;CR.since=-99;if(L.ct.left<=0){crPitch(CR.club);return}CR.phase='play';shut()}
+ if(k=='goloan'){CR.loan={parent:CR.club,ct:CR.contract,buy:CR.buy||0};CR.club=CR.pend.c;CR.contract=CR.pend.ct;CR.pend=null;CR.loanTo=null;CR.since=CR.seasons.length;CR.phase='play';crStart()||shut()}
+ if(k=='return'){const L=CR.recall;CR.recall=null;CR.club=L.parent;CR.contract=L.ct;CR.since=-99;if(L.ct.left<=0){crPitch(CR.club);return}CR.phase='play';crStart()||shut()}
  if(k=='decline'){CR.pend=null;shut();return}
+ if(k=='ev'){const ev=CREV,o=ev.opts[i];CREV=null;const res=o.fn();if(res===null)return;crPop(ev.title,`<p>${res}</p>${crB('evdone','Continue')}`);return}
+ if(k=='evdone')shut()
+ if(k=='stop'){crStop();return}
  if(k=='play'){crPlay();return}
  if(k=='tour'){crTour(0);return}
  if(k=='done'){crDone();return}
