@@ -5074,7 +5074,7 @@ function crPlay(){
  const games=c.g+eu;
  const gap=Math.max(0,-diff-crEdge(c)),share0=clamp((gap<=0?.93:gap<=3?.93-.11*gap:Math.max(.06,.32-(gap-4)*.045))*(diff>=3?1:Math.min(1,.7+(CR.age-17)*.1+(CR.age<=21?clamp((c.dev-70)/125,0,.2):0)))+(Math.random()-.5)*.08,.03,.97),share=clamp(Math.max(share0,CR.contract&&CR.contract.club==c.n?CR.contract.f*(.9+Math.random()*.1):0)*(CR.ptMod||1),.02,.97);
  const apps=Math.round(games*share*clamp(1+form*.6,.7,1.15)*(Math.random()<.1?.55+Math.random()*.3:1));
- const exG=GR[CR.pos]/.45*.75*Math.exp((o-92)/18)*crArch().g,exA=AR[CR.pos]*Math.exp((o-85)/22)*crArch().a;
+ const exG=GR[CR.pos]/.45*.75*Math.exp((o-92)/18)*crArch().g,exA=AR[CR.pos]*Math.exp((o-85)/22)*crArch().a*.55;
  const boost=(1+form*.4)*(1+(c.str-79)*.008)*(1+(c.e-1)*.4)*(.65+.35*share);
  const g=Math.min(pois(apps*Math.min(.82,exG*boost)),Math.round(apps*.95)),a=pois(apps*exA*boost);
  const base=6.55+clamp(diff*.025,-.25,.35)+form*.25+(c.e-1)*.3,r=base;
@@ -5084,7 +5084,7 @@ function crPlay(){
 const crForm=m=>m>=1.5?['On fire','up']:m>=.5?['Good','up']:m>-.5?['Steady','']:m>-1.5?['Poor','dn']:['Slump','dn'];
 const crRt=s=>{
  const f=s.t/60,ap=s.apps*f,g=s.cg+s.eg,a=s.ca+s.ea;let pr=0;
- if(ap>=1){const B=GR[CR.pos]/.45*.3+AR[CR.pos]*.6,x=(g+.6*a)/ap/Math.max(B,.05);pr=clamp((x-.8)*1.3,-.6,1.2)*clamp(B/.25,0,1)*clamp(ap/10,0,1)}
+ if(ap>=1){const B=GR[CR.pos]/.45*.3+AR[CR.pos]*.33,x=(g+.6*a)/ap/Math.max(B,.05);pr=clamp((x-.8)*1.3,-.6,1.2)*clamp(B/.25,0,1)*clamp(ap/10,0,1)}
  return clamp(s.base+pr+(s.w-s.l)*.05+s.mom*.1,5.5,9.2);
 };
 function crAccrue(){
@@ -5204,6 +5204,30 @@ const CR_EV={
    {t:'Leave the club',sub:'See who comes in for you',fn:()=>{CR.released=true;crOffers(CR.seasons.at(-1).r);return`${esc(CR.club.n)} will sell you. Clubs are already asking about you.`}}]};
  }},
  end:[
+  {w:2,build(){
+   const ct=CR.contract,s=CR.seasons.at(-1);if(!ct||ct.left>1||ct.lock||!s||s.r<7||CR.released||CR.loan)return null;
+   return{title:'Club wants to extend you',text:`${esc(CR.club.n)} want to tie you down after your season.`,opts:[
+    {t:'Hear the offer',sub:'A new long contract',fn:()=>{const n=crContract(CR.club);n.wage=Math.round(n.wage*1.15);n.years=n.left=Math.max(3,n.years);CR.cts[CR.club.n]=n;crPitch(CR.club);return null}},
+    {t:'Not now',sub:'Keep your options open',fn:()=>'You tell them you will think about it.'}]};
+  }},
+  {w:2,build(){
+   const s=CR.seasons.at(-1);if(!s||s.apps<30)return null;
+   return{title:'Injury scare',text:'A nagging problem has flared up after a long season. The physio wants to talk.',opts:[
+    {t:'Have surgery now',sub:'Rest and recover',fn:()=>{CR.ptMod=.9;return'You have the operation and miss part of pre-season, but you will be fully fit.'}},
+    {t:'Play through it',sub:'Put it off',fn:()=>{if(Math.random()<.65)return'It settles down on its own. You get away with it.';crBump(-2);return'The problem lingers and costs you some sharpness. Your key stats drop by 2.'}}]};
+  }},
+  {w:2,build(){
+   if(CR.age<19)return null;
+   return{title:'Sponsorship offer',text:'A sportswear brand wants to make you the face of a big campaign. It will mean a lot of time away from the training ground.',opts:[
+    {t:'Sign the deal',sub:'Big money',fn:()=>{CR.earn=(CR.earn||0)+2;CR.startMom=-.4;return'You bank £2M. The distractions may show on the pitch.'}},
+    {t:'Decline',sub:'Stay focused',fn:()=>{CR.startMom=.2;return'You stay focused on football and start the new season in a good frame of mind.'}}]};
+  }},
+  {w:1,build(){
+   if(!CR.seasons.length)return null;
+   return{title:'Dressing-room row',text:'A teammate has been criticising you in the press.',opts:[
+    {t:'Confront him',sub:'Clear the air',fn:()=>{if(Math.random()<.5){CR.startMom=.5;return'It goes well. The dressing room rallies round you.'}CR.startMom=-.6;return'It turns nasty and the atmosphere stays sour.'}},
+    {t:'Make peace',sub:'Turn the other cheek',fn:()=>{CR.startMom=.2;return'You shake hands and move on.'}}]};
+  }},
   {w:3,build(){
    const o=crO(),L=crClubs().filter(c=>c.n!=CR.club.n&&crGap(c)<=4&&c.str>=o-3&&c.str<=o+8);
    if(!L.length||crLocked())return null;
@@ -5246,6 +5270,34 @@ const CR_EV={
   }}
  ],
  start:[
+  {w:2,build(){
+   const s=CR.seasons.at(-1);if(CR.age<24||CR.seasons.length<2||!s||s.r<6.9)return null;
+   return{title:'Captain\'s armband',text:`The manager wants to make you captain of ${esc(CR.club.n)}.`,opts:[
+    {t:'Accept the armband',sub:'Lead the team',fn:()=>{CR.startMom=Math.max(CR.startMom||0,.5);CR.ptMod=1.05;return'You lead the team out. The manager now builds around you.'}},
+    {t:'Politely decline',sub:'Focus on your own game',fn:()=>'You prefer to let your football do the talking.'}]};
+  }},
+  {w:3,build(){
+   const A=crArch(),ks=(CR.pos=='GK'?['gk','spd']:[...new Set([...Object.keys(W[CR.pos]),...Object.keys(A.f)])]).filter(k=>k in CR.p).sort((x,y)=>(A.f[y]??1)-(A.f[x]??1)||Math.random()-.5).slice(0,3);
+   if(ks.length<2)return null;
+   return{title:'Extra coaching',text:'A coach offers you one-to-one sessions all pre-season. What do you work on?',opts:ks.map(k=>({t:`Work on ${KN[k]}`,sub:'Individual sessions',fn:()=>{CR.p[k]=clamp(CR.p[k]+2,20,99);crComp();return`Your ${KN[k].toLowerCase()} improves by 2.`}}))};
+  }},
+  {w:2,build(){
+   if(!CR.seasons.length)return null;
+   return{title:'Media storm',text:'The papers are full of stories about your future. Reporters want a comment.',opts:[
+    {t:'Speak out',sub:'Tell your side',fn:()=>{if(Math.random()<.5){CR.startMom=.6;return'The fans love your honesty. You start the season with the crowd behind you.'}CR.startMom=-.6;return'It backfires. The fans are split and you start the season under pressure.'}},
+    {t:'Stay quiet',sub:'Let it blow over',fn:()=>{CR.startMom=.1;return'The story fades and you get on with your work.'}}]};
+  }},
+  {w:1,build(){
+   return{title:'Pre-season knock',text:'You pick up a minor injury in a friendly, just as the season is about to start.',opts:[
+    {t:'Rush back',sub:'Get out there',fn:()=>{CR.startMom=-.3;return'You play on, but you are not quite right early in the season.'}},
+    {t:'Rest properly',sub:'Take your time',fn:()=>{CR.ptMod=.93;return'You miss the first few games but come back fresh.'}}]};
+  }},
+  {w:2,build(){
+   if(CR.age>22||!CR.seasons.length)return null;
+   return{title:'Veteran mentor',text:'An experienced teammate in your position offers to take you under his wing.',opts:[
+    {t:'Take his advice',sub:'Learn from the best',fn:()=>{crBump(1);return'You pick up a lot from him. Your key stats rise by 1.'}},
+    {t:'Forge your own path',sub:'Trust your instincts',fn:()=>{CR.startMom=.4;return'You back yourself and start the season full of confidence.'}}]};
+  }},
   {w:3,build(){
    if(CR.pos=='GK'||!ALT[CR.pos])return null;
    const c=ALT[CR.pos].filter(x=>W[x]);if(!c.length)return null;
@@ -5282,11 +5334,11 @@ function crEndEvent(){
  if(CR.phase!='end'||CR.loanTo||CR.recall||CR.evDone==CR.seasons.length)return;
  CR.evDone=CR.seasons.length;
  if(CR.rel&&!CR.released&&Math.random()<.65){const ev=CR_EV.forced.build();if(ev){crEvShow(ev);return}}
- if(Math.random()>.16)return;
+ if(Math.random()>.22)return;
  const ev=crEvPick('end');if(ev)crEvShow(ev);
 }
 function crStart(){
- if(!CR.seasons.length||Math.random()>.16)return false;
+ if(!CR.seasons.length||Math.random()>.22)return false;
  const ev=crEvPick('start');if(!ev)return false;
  crEvShow(ev);return true;
 }
@@ -5375,12 +5427,22 @@ function crFinish(){
  if(el){d+=.5+(CR.elite-2)*.3;CR.pot=Math.min(97,Math.max(CR.pot,o+8,CR.elite>=3?94:92));note=(note+' You are now among the best players in the world.').trim()}
  if(d>0)d*=clamp((CR.pot-o)/8,0,1);
  if(CR.devBoost){d+=1.8;CR.devBoost=false}
+ const ca=crSum(CR.seasons)[0]+S.apps,af=GR[CR.pos]>=.16?1:['CM','CDM','LM','RM','LB','RB','LWB','RWB'].includes(CR.pos)?.6:CR.pos=='GK'?.2:.45;
+ const wear=clamp((ca-200)/350,0,1.3)*af+(S.apps>=45?.3*af:0);
+ d-=wear*1.4;
+ if(o>=88&&d>0)d*=o>=92?.3:.6;
+ const s90=o>=90?(CR.p90||0)+1:o>=86?(CR.p90||0):0;CR.p90=s90;
+ if(o>=90)CR.t90=(CR.t90||0)+1;
+ d-=.7*Math.max(0,(CR.t90||0)-2);
+ if(s90>=2)d=Math.min(d,.2)-.9*(s90-1);
+ if(s90>=3){d=Math.min(d,0)-(1.5+Math.random()*1.5);note=(note+' The years at the very top are taking their toll.').trim()}
+ else if(wear>.6&&age>=27&&!note)note='Years of heavy minutes are starting to catch up with you.';
  d=clamp(d,-4,bo||el?5:4);
  crGrow(d,age);
  crComp();
  const team=crTeam(S,r),{I,T}=crIntl(S);
  if(T&&T.res=='Winners')team.won.push(T.name);
- CR.seasons.push({yr:crYr(CR.seasons.length),age,club:CR.club.n,apps:S.apps,g:Math.min(S.g+S.eg,Math.round(S.apps*.85)),a:S.a+S.ea,r,o:crO(),v:0,lg:CR.club.lg,pos:team.pos,won:team.won,euro:team.euro,T,I});
+ CR.seasons.push({yr:crYr(CR.seasons.length),age,club:CR.club.n,apps:S.apps,g:Math.min(S.g+S.eg,Math.round(S.apps*.85)),a:Math.min(S.a+S.ea,Math.round(S.apps*.5)),r,o:crO(),v:0,lg:CR.club.lg,pos:team.pos,won:team.won,euro:team.euro,T,I});
  crAwards(CR.seasons.at(-1),S.games);
  const ct=CR.contract,earn=ct?crPay(ct,S):0;CR.seasons.at(-1).earn=earn;CR.earn=(CR.earn||0)+earn;if(ct)ct.left--;
  const giant=crGiant(CR.club)&&age>=18&&(S.apps<S.games*.45||r<6.65),onLoan=!!CR.loan,first=!onLoan&&CR.seasons.length-(CR.since||0)==1,lc=giant&&first?crLoanClub():null;
@@ -5405,12 +5467,12 @@ function crFinish(){
 }
 const crHash=s=>[...s].reduce((t,ch)=>(t*31+ch.charCodeAt(0))>>>0,7);
 /* every club has its own record marks, the same in every career */
-const crRec=n=>({apps:320+crHash(n)%160,g:130+crHash(n+'goals')%110});
+const crRec=n=>({apps:320+crHash(n)%160,g:170+crHash(n+'goals')%60});
 function crAwards(x,games){
  const share=Math.min(1,CR.club.g/games),A=x.awards=[];
  if(Math.round(x.g*share)>22)A.push('Golden Boot');
  if(Math.round(x.a*share)>10)A.push('Playmaker Award');
- if(crGiant(CR.club)&&x.o>=90&&x.r>=7.8)A.push("Ballon d'Or");
+ if(crGiant(CR.club)&&x.o>=90&&x.r>=7.8&&x.won.includes(CR.club.lg)&&LEAG(CR.club.lg)[1]&&x.won.includes(LEAG(CR.club.lg)[1]))A.push("Ballon d'Or");
  const all=crSum(CR.seasons.filter(s=>s.club==x.club)),m=crRec(x.club);
  if(all[0]>=m.apps&&all[0]-x.apps<m.apps)A.push(`${x.club} appearance record`);
  if(all[1]>=m.g&&all[1]-x.g<m.g)A.push(`${x.club} scoring record`);
@@ -5468,7 +5530,7 @@ function crMatch(opp,knockout){
 }
 function crPerform(m,starter){
  const o=crO(),played=starter||Math.random()<.6;
- const g=played?Math.min(m.f,pois(GR[CR.pos]/.45*.75*Math.exp((o-92)/18))):0,a=played?Math.min(m.f-g,pois(AR[CR.pos]*Math.exp((o-85)/22))):0;
+ const g=played?Math.min(m.f,pois(GR[CR.pos]/.45*.75*Math.exp((o-92)/18))):0,a=played?Math.min(m.f-g,pois(AR[CR.pos]*Math.exp((o-85)/22)*.55)):0;
  return{played,g,a,rt:played?6.6+g*.8+a*.5+(m.res=='W'?.3:m.res=='L'?-.3:0)+Math.random()*.6-.3:0};
 }
 function crIntl(S){
